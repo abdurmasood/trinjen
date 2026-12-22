@@ -13,7 +13,7 @@ export function SiteNav() {
         </a>
       </div>
       <div className="nav-group center">
-        <a href="#" className="nav-logo text-pure-white">
+        <a href="#top" className="nav-logo text-pure-white">
           <span>Trinjen</span>
           <span className="nav-logo-byline">By Saima</span>
         </a>
