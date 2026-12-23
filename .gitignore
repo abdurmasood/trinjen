@@ -43,3 +43,5 @@ next-env.d.ts
 # commercial fonts: licences don't allow public redistribution
 /public/fonts/Proxima Nova/
 /public/fonts/MistralMN/
+
+/docs/superpowers
