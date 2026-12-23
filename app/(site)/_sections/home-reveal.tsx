@@ -15,7 +15,6 @@ const LINE = { duration: 0.57, blur: 8 };
 const THREAD = { duration: 0.64, ease: "power2.inOut", delay: 0.23 };
 // The starting blur and opacity are repeated in globals.css for the first paint.
 const PHOTO = { duration: 1, blur: 12, opacity: 0.55, stagger: 0.11, threshold: 0.2 };
-const SYLLABLE = { duration: 0.57, blur: 10, stagger: 0.11, delay: 0.21, threshold: 0.5 };
 const CONSULTATION = { stagger: 0.1, threshold: 0.2 };
 const ROOT_MARGIN = "0px 0px -12% 0px";
 
@@ -75,9 +74,8 @@ function RevealOnce({ children }: HomeRevealProps) {
 
 function startReveal(root: HTMLElement, context: gsap.Context) {
   const paragraph = root.querySelector<HTMLElement>(".manifesto p");
-  const link = root.querySelector<HTMLElement>(".thread-link");
+  const link = root.querySelector<HTMLElement>(".manifesto .thread-link");
   const photos = gsap.utils.toArray<HTMLElement>(".card-image", root);
-  const giantTexts = gsap.utils.toArray<HTMLElement>(".card-giant-text", root);
   const consultation = gsap.utils.toArray<HTMLElement>(
     ".consultation-link",
     root,
@@ -94,7 +92,6 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
     paragraph,
     link,
     ...photos,
-    ...giantTexts,
     ...consultation,
   ]);
   const finish = (element: HTMLElement) => {
@@ -107,8 +104,7 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
   };
 
   // Inline styles take over from the CSS that hid everything until now.
-  const syllables = giantTexts.flatMap((text) => [...text.children]);
-  gsap.set([paragraph, link, ...syllables, ...consultation], { opacity: 0 });
+  gsap.set([paragraph, link, ...consultation], { opacity: 0 });
   gsap.set(photos, softPhoto());
   root.dataset.reveal = "running";
 
@@ -116,9 +112,6 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
     observeTeaser(context, paragraph, link, finish),
     whenSeen(context, photos, PHOTO.threshold, (photo, order) =>
       revealPhoto(photo, order * PHOTO.stagger, () => finish(photo)),
-    ),
-    whenSeen(context, giantTexts, SYLLABLE.threshold, (text, order) =>
-      revealSyllables(text, SYLLABLE.delay + order * PHOTO.stagger, () => finish(text)),
     ),
     whenSeen(context, consultation, CONSULTATION.threshold, (element, order) =>
       revealWhole(element, order * CONSULTATION.stagger, () => finish(element)),
@@ -226,18 +219,6 @@ function revealPhoto(photo: HTMLElement, delay: number, onFinish: () => void) {
     clearProps: "opacity,filter",
     onComplete: onFinish,
   });
-}
-
-function revealSyllables(text: HTMLElement, delay: number, onFinish: () => void) {
-  gsap.timeline({ delay, onComplete: onFinish }).fromTo(
-    text.children,
-    blurred(SYLLABLE.blur),
-    {
-      ...focused(SYLLABLE.duration),
-      stagger: SYLLABLE.stagger,
-      clearProps: "opacity,filter",
-    },
-  );
 }
 
 function revealWhole(element: HTMLElement, delay: number, onFinish: () => void) {

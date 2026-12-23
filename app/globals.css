@@ -109,7 +109,7 @@
       100% 100% / 300% 1px no-repeat;
   }
 
-  :is(.nav-logo, .nav-link, .thread-link, .btn-solid, .consultation-link, .footer-city):focus-visible {
+  :is(.nav-logo, .nav-link, .thread-link, .archive-card, .consultation-link, .footer-city):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px;
   }
@@ -345,17 +345,28 @@
 
   .archive-section {
     padding: 0 var(--space-lg) var(--space-xl);
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .archive-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: var(--space-lg);
+  }
+
+  .archive-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4vw;
-    max-width: 1600px;
-    margin: 0 auto;
   }
 
   .archive-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .card-image-wrap {
@@ -374,75 +385,17 @@
     filter: grayscale(0%);
   }
 
-  .card-overlay-text {
-    position: absolute;
-    top: var(--space-lg);
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: var(--pure-white);
-    z-index: 2;
-  }
-
-  .card-overlay-tiny {
-    font-family: var(--font-micro);
-    font-size: 8px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-bottom: 4px;
-  }
-
-  .card-overlay-title {
-    font-family: var(--font-display-italic);
-    font-size: 14px;
-    font-style: italic;
-    letter-spacing: 0.05em;
-  }
-
-  .card-giant-text {
-    position: absolute;
-    bottom: var(--space-lg);
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.9);
+  .card-title {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 6vw, 6rem);
-    line-height: 0.8;
-    font-weight: 300;
-    z-index: 2;
-    pointer-events: none;
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.15;
   }
 
-  .card-giant-text span {
-    display: block;
-  }
-
-  .card-giant-text span:nth-child(2) {
-    transform: translateX(10%);
-  }
-
-  .card-caption {
+  .card-detail {
     font-family: var(--font-display);
-    font-size: 14px;
-    color: var(--obsidian);
-    margin-bottom: var(--space-md);
-    letter-spacing: 0.02em;
-  }
-
-  .btn-solid {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--obsidian);
-    color: var(--pure-white);
-    padding: 12px 32px;
-    border: 1px solid var(--obsidian);
-    cursor: pointer;
-  }
-  .btn-solid:focus-visible {
-    outline-color: var(--obsidian);
+    font-size: 18px;
+    margin: var(--space-micro) 0 var(--space-md);
   }
 
   .consultation {
@@ -511,13 +464,9 @@
       opacity: 0.4;
     }
 
-    .thread-link:hover {
+    .thread-link:hover,
+    .archive-card:hover .thread-link {
       background-position: 0% 100%;
-    }
-
-    .btn-solid:hover {
-      background-color: var(--pure-white);
-      color: var(--obsidian);
     }
 
     /* The photo you're not looking at gives up some colour. */
@@ -568,12 +517,6 @@
       transition: background-position 0.57s cubic-bezier(0.65, 0, 0.35, 1);
     }
 
-    .btn-solid {
-      transition:
-        background-color 0.43s cubic-bezier(0.33, 0, 0.2, 1),
-        color 0.43s cubic-bezier(0.33, 0, 0.2, 1);
-    }
-
     .card-image {
       transition: filter 0.5s ease;
     }
@@ -608,7 +551,7 @@
 
     /* The reveal animates these itself, and a transition would fight it. */
     .home-reveal:not([data-reveal="done"])
-      :is(.thread-link, .card-image):not([data-revealed]) {
+      :is(.manifesto .thread-link, .card-image):not([data-revealed]) {
       transition: none;
     }
   }
@@ -619,8 +562,7 @@
     .home-reveal[data-reveal="pending"]
       :is(
         .manifesto p,
-        .thread-link,
-        .card-giant-text span,
+        .manifesto .thread-link,
         .consultation-link
       ) {
       opacity: 0;
@@ -775,7 +717,7 @@
   }
 
   @media (max-width: 900px) {
-    .archive-section {
+    .archive-grid {
       grid-template-columns: 1fr;
       gap: var(--space-xl);
     }

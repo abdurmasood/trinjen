@@ -1,25 +1,16 @@
 import Image from "next/image";
-import { ButtonLink } from "./button-link";
+import Link from "next/link";
 
-export type ArchiveCardProps = {
+type ArchiveCardProps = {
+  href: string;
   image: { src: string; alt: string };
-  eyebrow: string;
   title: string;
-  giantText: string[];
-  caption: string;
-  action: { label: string; href: string };
+  detail: string;
 };
 
-export function ArchiveCard({
-  image,
-  eyebrow,
-  title,
-  giantText,
-  caption,
-  action,
-}: ArchiveCardProps) {
+export function ArchiveCard({ href, image, title, detail }: ArchiveCardProps) {
   return (
-    <article className="archive-card">
+    <Link href={href} className="archive-card">
       <div className="card-image-wrap">
         {/* Unoptimized so the photo is served exactly as supplied. */}
         <Image
@@ -29,20 +20,10 @@ export function ArchiveCard({
           fill
           unoptimized
         />
-
-        <div className="card-overlay-text">
-          <div className="card-overlay-tiny">{eyebrow}</div>
-          <div className="card-overlay-title">{title}</div>
-        </div>
-
-        <div className="card-giant-text">
-          {giantText.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </div>
       </div>
-      <div className="card-caption">{caption}</div>
-      <ButtonLink href={action.href}>{action.label}</ButtonLink>
-    </article>
+      <h3 className="card-title">{title}</h3>
+      <p className="card-detail">{detail}</p>
+      <span className="micro-caps thread-link">View Commission</span>
+    </Link>
   );
 }
