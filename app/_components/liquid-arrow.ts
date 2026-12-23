@@ -1,5 +1,6 @@
 // Adapted from Details Vault button-06 (https://www.details.so/vault/button-06).
-// The outline maths is kept as supplied; types, GSAP timing, cleanup and reduced motion are ours.
+// The outline maths is theirs, except that it rests as a plain pill; types, GSAP timing,
+// cleanup and reduced motion are ours.
 
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -14,16 +15,22 @@ type Geometry = {
   pillPath: string;
 };
 
-const MOTION = { duration: 0.88, curve: "0.14,0.9,0.16,1", rotation: 45 } as const;
+const MOTION = { duration: 0.88, curve: "0.14,0.9,0.16,1" } as const;
 
 const format = (number: number) => Number(number.toFixed(3));
+const smoothstep = (share: number) => share ** 2 * (3 - 2 * share);
 
 export function buildPath({ radius, left, right, travel, pillPath }: Geometry, value: number) {
   const offset = travel * value;
   const distance = right + offset - left;
   const remainingConnection = Math.min(1, (1 - value) / 0.1);
+  // At rest, just enough blending to fill the dip between the two circles,
+  // easing to the supplied amount by halfway.
+  const restSmoothness = 6 * (Math.hypot((right - left) / 2, radius) - radius);
+  const restShare = smoothstep(Math.max(0, 1 - value / 0.5));
+  const suppliedSmoothness = radius * 1.05 * smoothstep(remainingConnection);
   const smoothness =
-    radius * 1.05 * remainingConnection ** 2 * (3 - 2 * remainingConnection);
+    suppliedSmoothness + (restSmoothness - suppliedSmoothness) * restShare;
 
   const circleX = right + offset;
   const circlePath = `M ${circleX} 0 A ${radius} ${radius} 0 0 1 ${circleX} ${radius * 2} A ${radius} ${radius} 0 0 1 ${circleX} 0 Z`;
@@ -67,7 +74,8 @@ export function buildPath({ radius, left, right, travel, pillPath }: Geometry, v
       continue;
     }
     let low = 0;
-    let high = radius + smoothness / 6;
+    // Never taller than the pill, however strong the blending.
+    let high = radius;
     for (let step = 0; step < 11; step += 1) {
       const y = (low + high) / 2;
       if (field(x, y) < 0) low = y;
@@ -107,7 +115,7 @@ export function attachLiquidArrow(button: HTMLElement) {
   const render = () => {
     if (!geometry) return;
     const { value } = state;
-    arrow.style.transform = `translateX(${geometry.travel * value}px) rotate(${value * MOTION.rotation}deg)`;
+    arrow.style.transform = `translateX(${geometry.travel * value}px)`;
     surface.style.clipPath = `path(nonzero, "${buildPath(geometry, value)}")`;
   };
 

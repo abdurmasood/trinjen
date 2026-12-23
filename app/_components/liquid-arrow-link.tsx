@@ -26,7 +26,7 @@ export function LiquidArrowLink({ href, className = "", children }: LiquidArrowL
       </span>
       <span className="arrow" data-arrow aria-hidden="true">
         <svg viewBox="0 0 16 16" fill="none" focusable="false">
-          <path d="M3 13 13 3M3 3h10v10" />
+          <path d="M8 1.5V14M2 8l6 6 6-6" />
         </svg>
       </span>
     </Link>
