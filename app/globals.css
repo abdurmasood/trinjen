@@ -72,27 +72,11 @@
     width: 100%;
     height: var(--nav-height);
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding: 0 var(--space-lg);
     z-index: 100;
     mix-blend-mode: difference;
     color: var(--pure-white);
-  }
-
-  .nav-group {
-    display: flex;
-    gap: var(--space-md);
-    flex: 1;
-  }
-
-  .nav-group.center {
-    justify-content: center;
-    flex: 2;
-  }
-
-  .nav-group.right {
-    justify-content: flex-end;
   }
 
   .nav-logo {
@@ -131,6 +115,8 @@
   }
 
   .hero {
+    --hero-line-size: 6.5vw;
+
     position: relative;
     height: 100vh;
     width: 100%;
@@ -185,7 +171,7 @@
     gap: 0.22em;
     color: var(--pure-white);
     font-family: var(--font-display);
-    font-size: 6.5vw;
+    font-size: var(--hero-line-size);
     font-weight: 300;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -196,6 +182,15 @@
   .hero-line span:last-child {
     font-family: var(--font-display-italic);
     font-style: italic;
+  }
+
+  /* The line is centred on the hero, so this starts from its lower edge. */
+  .hero-action {
+    position: absolute;
+    top: calc(50% + var(--hero-line-size) / 2 + 44px);
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
   }
 
   /* Dark behind the hero while the entrance scales it up. */
@@ -593,9 +588,13 @@
       animation-delay: 0.8s;
     }
 
+    .hero-action {
+      animation: hero-line-focus 0.9s 1.9s cubic-bezier(0.33, 0, 0.2, 1) backwards;
+    }
+
     /* Held back during the entrance; the animation starts once this lets go. */
     html:has(.entrance:is([data-entrance="waiting"], [data-entrance="running"]))
-      .hero-line span {
+      :is(.hero-line span, .hero-action) {
       opacity: 0;
       animation: none;
     }
@@ -652,15 +651,12 @@
     .hero-title-overlay .stacked-title {
       font-size: 25vw;
     }
-    .nav-group.left { display: none; }
     .site-footer { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 600px) {
-    .hero { grid-template-columns: 1fr; }
+    .hero { --hero-line-size: 11.5vw; grid-template-columns: 1fr; }
     .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
-    .hero-line { font-size: 11.5vw; }
-    .global-nav { padding: 0 var(--space-md); }
   }
 }
 

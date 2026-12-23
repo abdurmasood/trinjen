@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LiquidArrowLink } from "@/app/_components/liquid-arrow-link";
 import bride from "@/public/images/hero/bride.jpg";
 import forest from "@/public/images/hero/forest.jpg";
 import lace from "@/public/images/hero/lace.jpg";
@@ -30,6 +31,11 @@ export function Hero() {
       <h1 className="hero-line">
         <span>Couture,</span> <span>unhurried.</span>
       </h1>
+      <div className="hero-action">
+        <LiquidArrowLink href="/#consultation" className="micro-caps">
+          Talk To Us
+        </LiquidArrowLink>
+      </div>
     </header>
   );
 }
