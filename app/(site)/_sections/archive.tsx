@@ -1,36 +1,21 @@
-import { ArchiveCard, type ArchiveCardProps } from "@/app/_components/archive-card";
-
-const ARCHIVE_CARDS: ArchiveCardProps[] = [
-  {
-    image: {
-      src: "/images/zardozi.jpg",
-      alt: "Intricate Zardozi embroidery detail",
-    },
-    eyebrow: "Our Manifesto",
-    title: "Volume I: The Silk Route",
-    giantText: ["ZAR", "DO", "ZI"],
-    caption: "Commission, Volume I: The Bridal Trousseau",
-    action: { label: "Book a Consultation", href: "#consultation" },
-  },
-  {
-    image: {
-      src: "/images/kundan.jpg",
-      alt: "Heavy South Asian jewelry and draped fabric",
-    },
-    eyebrow: "A Study in Weight",
-    title: "Volume II: The Gold Thread",
-    giantText: ["KUN", "DAN"],
-    caption: "Commission, Volume II: The Evening Form",
-    action: { label: "Book a Consultation", href: "#consultation" },
-  },
-];
+import { ArchiveCard } from "@/app/_components/archive-card";
+import { COMMISSIONS } from "../commissions/commissions";
 
 export function Archive() {
   return (
     <section className="archive-section" id="commission">
-      {ARCHIVE_CARDS.map((card) => (
-        <ArchiveCard key={card.title} {...card} />
-      ))}
+      <h2 className="archive-title">Trinjen Spotlight</h2>
+      <div className="archive-grid">
+        {COMMISSIONS.map(({ slug, client, occasion, technique, photo }) => (
+          <ArchiveCard
+            key={slug}
+            href={`/commissions/${slug}`}
+            image={photo}
+            title={client}
+            detail={`${occasion}, ${technique}`}
+          />
+        ))}
+      </div>
     </section>
   );
 }

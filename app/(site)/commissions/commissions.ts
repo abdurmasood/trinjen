@@ -1,0 +1,50 @@
+type Photo = { src: string; alt: string };
+
+export type Commission = {
+  slug: string;
+  client: string;
+  occasion: string;
+  technique: string;
+  /** The technique, broken into the lines of the page's giant title. */
+  lettering: string[];
+  photo: Photo;
+  story: string[];
+  gallery: Photo[];
+};
+
+// PLACEHOLDERS: none of this is real client work. Replace the slugs, names,
+// photos and stories, with each client's permission, before this goes live.
+export const COMMISSIONS: Commission[] = [
+  {
+    slug: "client-one",
+    client: "Client One",
+    occasion: "Bridal",
+    technique: "Zardozi",
+    lettering: ["Zar", "do", "zi"],
+    photo: { src: "/images/hero/lace.jpg", alt: "Placeholder photo" },
+    story: [
+      "Placeholder: what the client asked for, and the occasion it was for.",
+      "Placeholder: what was made, the techniques used and how long it took.",
+    ],
+    gallery: [
+      { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
+      { src: "/images/hero/bride.jpg", alt: "Placeholder photo" },
+    ],
+  },
+  {
+    slug: "client-two",
+    client: "Client Two",
+    occasion: "Evening",
+    technique: "Kundan",
+    lettering: ["Kun", "dan"],
+    photo: { src: "/images/hero/bride.jpg", alt: "Placeholder photo" },
+    story: [
+      "Placeholder: what the client asked for, and the occasion it was for.",
+      "Placeholder: what was made, the techniques used and how long it took.",
+    ],
+    gallery: [
+      { src: "/images/hero/lace.jpg", alt: "Placeholder photo" },
+      { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
+    ],
+  },
+];
