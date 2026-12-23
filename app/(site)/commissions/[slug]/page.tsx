@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { COMMISSIONS } from "../commissions";
+import "./commission.css";
+
+type CommissionPageProps = PageProps<"/commissions/[slug]">;
+
+export function generateStaticParams() {
+  return COMMISSIONS.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: CommissionPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const commission = COMMISSIONS.find((item) => item.slug === slug);
+
+  return commission ? { title: `Trinjen By Saima | ${commission.client}` } : {};
+}
+
+export default async function CommissionPage({ params }: CommissionPageProps) {
+  const { slug } = await params;
+  const index = COMMISSIONS.findIndex((item) => item.slug === slug);
+  if (index === -1) notFound();
+
+  const commission = COMMISSIONS[index];
+  const next = COMMISSIONS[(index + 1) % COMMISSIONS.length];
+
+  return (
+    <article className="commission-page">
+      <header className="commission-header">
+        <h1>
+          <span className="sr-only">{commission.technique}</span>
+          <span className="commission-lettering" aria-hidden="true">
+            {commission.lettering.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </span>
+        </h1>
+        <p>
+          {commission.client}, {commission.occasion}
+        </p>
+      </header>
+
+      {/* Unoptimized, as on the homepage, so photos are served as supplied. */}
+      <div className="commission-photo commission-lead">
+        <Image
+          src={commission.photo.src}
+          alt={commission.photo.alt}
+          fill
+          unoptimized
+          loading="eager"
+        />
+      </div>
+
+      <div className="commission-story">
+        {commission.story.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+
+      <div className="commission-gallery">
+        {commission.gallery.map((photo) => (
+          <div key={photo.src} className="commission-photo">
+            <Image src={photo.src} alt={photo.alt} fill unoptimized />
+          </div>
+        ))}
+      </div>
+
+      <nav className="commission-next" aria-label="More commissions">
+        <p>{next.client}</p>
+        <Link
+          href={`/commissions/${next.slug}`}
+          className="micro-caps thread-link"
+        >
+          Next Commission
+        </Link>
+      </nav>
+    </article>
+  );
+}

@@ -1,0 +1,91 @@
+@layer components {
+  .commission-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) 0;
+    font-family: var(--font-display);
+  }
+
+  .commission-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    font-weight: 300;
+    text-align: center;
+  }
+
+  .commission-lettering {
+    display: block;
+    font-size: clamp(5rem, 15vw, 15rem);
+    line-height: 0.8;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .commission-lettering span {
+    display: block;
+  }
+
+  .commission-lettering span:nth-child(2) {
+    margin-left: 0.9em;
+  }
+
+  .commission-lettering span:nth-child(3) {
+    margin-left: 0.35em;
+  }
+
+  .commission-photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: var(--obsidian);
+    overflow: hidden;
+  }
+
+  .commission-photo img {
+    object-fit: cover;
+  }
+
+  .commission-lead {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .commission-story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--space-xl) 0;
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .commission-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4vw;
+  }
+
+  .commission-next {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-xl);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  @media (max-width: 900px) {
+    .commission-gallery {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+}
