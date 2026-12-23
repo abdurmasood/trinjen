@@ -122,9 +122,11 @@ export function attachLiquidArrow(button: HTMLElement) {
   };
 
   const measure = () => {
-    const { width, height } = button.getBoundingClientRect();
-    if (!width || !height) return;
+    // Not getBoundingClientRect: the entrance scales the hero, which would skew it.
     const styles = getComputedStyle(button);
+    const width = parseFloat(styles.width);
+    const height = parseFloat(styles.height);
+    if (!width || !height) return;
     const overlap = parseFloat(styles.getPropertyValue("--overlap")) || 0;
     const travel = parseFloat(styles.getPropertyValue("--travel")) || 0;
     const radius = height / 2;
