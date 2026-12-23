@@ -169,6 +169,88 @@
     z-index: 0;
   }
 
+  .hero-still {
+    object-fit: cover;
+    object-position: 58% 50%;
+    filter: grayscale(100%) contrast(1.2) brightness(0.8);
+  }
+
+  /* Dark behind the hero while the entrance scales it up. */
+  .hero-stage {
+    position: relative;
+    background-color: var(--obsidian);
+    overflow: hidden;
+  }
+
+  .hero-dim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--obsidian);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Off unless the inline script switches it on: see entrance-script.ts. */
+  .entrance {
+    display: none;
+  }
+
+  /* Never clipped itself, so it catches scrolling even through the hole. */
+  .entrance:is([data-entrance="waiting"], [data-entrance="running"]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+  }
+
+  html:has(.entrance:is([data-entrance="waiting"], [data-entrance="running"])) {
+    overflow: hidden;
+    /* Keeps the page from shifting afterwards. The gap shows this background. */
+    scrollbar-gutter: stable;
+    background-color: var(--obsidian);
+  }
+
+  .entrance-cover {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--obsidian);
+    color: var(--pure-white);
+  }
+
+  .entrance[data-entrance="waiting"] .entrance-cover > * {
+    visibility: hidden;
+  }
+
+  .entrance-word {
+    display: flex;
+    gap: 0.2em;
+    font-family: var(--font-display);
+    font-size: clamp(38px, 4.4vw, 68px);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  .entrance-mask {
+    overflow: hidden;
+  }
+
+  .entrance-letter {
+    display: block;
+  }
+
+  .entrance-byline {
+    margin-top: 14px;
+    padding-left: 0.35em;
+    font-family: var(--font-micro);
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
   .hero-title-overlay {
     position: absolute;
     inset: 0;
@@ -537,7 +619,7 @@
 
   @media (max-width: 600px) {
     .hero { grid-template-columns: 1fr; }
-    .hero-panel:nth-child(2), .hero-panel:nth-child(3) { display: none; }
+    .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
     .global-nav { padding: 0 var(--space-md); }
   }
 }
