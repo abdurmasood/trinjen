@@ -1,0 +1,76 @@
+@layer components {
+  .manifesto-page {
+    padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    /* Cancels the shared footer's top margin, which this page doesn't have. */
+    margin: 0 auto calc(-1 * var(--space-xl));
+  }
+
+  .manifesto-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    margin-bottom: var(--space-lg);
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  .manifesto-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .manifesto-content p {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    line-height: 1.5;
+    font-weight: 300;
+    text-align: justify;
+  }
+
+  .manifesto-quote {
+    font-family: var(--font-display-italic);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.3;
+    font-weight: 300;
+    text-align: center;
+    font-style: italic;
+    margin: var(--space-lg) 0;
+    position: relative;
+  }
+
+  .manifesto-quote::before,
+  .manifesto-quote::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: var(--obsidian);
+    margin: var(--space-md) auto;
+    opacity: var(--rule-opacity, 1);
+  }
+
+  /* Each split line is its own block, so justify all but a paragraph's last. */
+  .manifesto-content p .manifesto-line:not(:last-child) {
+    text-align-last: justify;
+  }
+
+  /* Hidden from first paint until the reveal starts. If the script never
+     arrives, the text shows itself after 4s. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .manifesto-page[data-reveal="pending"] :is(.manifesto-title, .manifesto-content > *) {
+      opacity: 0;
+      animation: manifesto-fallback 0s 4s forwards;
+    }
+  }
+}
+
+@keyframes manifesto-fallback {
+  to {
+    opacity: 1;
+  }
+}
