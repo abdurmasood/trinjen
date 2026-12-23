@@ -104,11 +104,30 @@
     text-transform: uppercase;
   }
 
+  /* The negative margin makes room for the underline without moving the text. */
   .nav-link {
-    transition: opacity 0.3s ease;
+    align-self: flex-start;
+    padding-bottom: 3px;
+    margin-bottom: -3px;
+    background: linear-gradient(currentColor, currentColor) 100% 100% / 0% 1px no-repeat;
   }
-  .nav-link:hover {
-    opacity: 0.5;
+
+  /* One thread three widths long: stitch, gap, stitch. Sliding it to the right
+     takes one stitch out and brings the next one in from the left. */
+  .thread-link {
+    padding-bottom: 3px;
+    background: linear-gradient(
+        to right,
+        currentColor 33.4%,
+        transparent 33.4% 66.6%,
+        currentColor 66.6%
+      )
+      100% 100% / 300% 1px no-repeat;
+  }
+
+  :is(.nav-logo, .nav-link, .thread-link, .btn-solid, .consultation-link):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
   }
 
   .hero {
@@ -252,13 +271,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(80%) contrast(1.1);
-    transition: filter 0.7s ease, transform 10s ease;
-  }
-
-  .archive-card:hover .card-image {
-    filter: grayscale(0%) contrast(1.0);
-    transform: scale(1.03);
+    filter: grayscale(0%);
   }
 
   .card-overlay-text {
@@ -327,12 +340,172 @@
     padding: 12px 32px;
     border: 1px solid var(--obsidian);
     cursor: pointer;
-    transition: all 0.3s ease;
+  }
+  .btn-solid:focus-visible {
+    outline-color: var(--obsidian);
   }
 
-  .btn-solid:hover {
-    background-color: var(--pure-white);
-    color: var(--obsidian);
+  .consultation {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    text-align: center;
+    scroll-margin-top: var(--nav-height);
+  }
+
+  .consultation-link {
+    display: flex;
+    border: 1px solid var(--obsidian);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 8.5vw, 9rem);
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .consultation-part {
+    position: relative;
+    z-index: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0.3em 0.35em 0.4em;
+  }
+
+  /* The fill, which rises from the lower edge. It covers the border too, so no
+     light seam shows between the two. */
+  .consultation-part::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background-color: var(--obsidian);
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .consultation-part.arrow {
+    flex: 0 0 15%;
+    min-width: 64px;
+    justify-content: center;
+    padding: 0;
+    border-left: 1px solid var(--obsidian);
+    --fill-delay: 0.05s;
+  }
+
+  .consultation-part svg {
+    width: 45%;
+  }
+
+  .consultation-places {
+    margin-top: var(--space-md);
+    line-height: 1.8;
+    color: #666;
+    text-wrap: balance;
+  }
+
+  /* Hover only where it exists, so taps don't leave it stuck on. */
+  @media (hover: hover) {
+    .nav-link:hover {
+      background-position: 0% 100%;
+      background-size: 100% 1px;
+    }
+
+    .footer-col:has(.nav-link:hover) .nav-link:not(:hover) {
+      opacity: 0.4;
+    }
+
+    .thread-link:hover {
+      background-position: 0% 100%;
+    }
+
+    .btn-solid:hover {
+      background-color: var(--pure-white);
+      color: var(--obsidian);
+    }
+
+    /* The photo you're not looking at gives up some colour. */
+    .archive-section:has(.archive-card:hover) .archive-card:not(:hover) .card-image {
+      filter: grayscale(60%);
+    }
+
+    .consultation-link:hover .consultation-part {
+      color: var(--pure-white);
+    }
+
+    .consultation-link:hover .consultation-part::before {
+      clip-path: inset(0);
+    }
+  }
+
+  /* Without hover, the fill answers a press instead. */
+  @media (hover: none) {
+    .consultation-link:active .consultation-part {
+      color: var(--pure-white);
+    }
+
+    .consultation-link:active .consultation-part::before {
+      clip-path: inset(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link {
+      transition:
+        background-size 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.29s ease;
+    }
+
+    .thread-link {
+      transition: background-position 0.57s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .btn-solid {
+      transition:
+        background-color 0.43s cubic-bezier(0.33, 0, 0.2, 1),
+        color 0.43s cubic-bezier(0.33, 0, 0.2, 1);
+    }
+
+    .card-image {
+      transition: filter 0.5s ease;
+    }
+
+    .consultation-part {
+      transition: color 0.25s ease calc(0.09s + var(--fill-delay, 0s));
+    }
+
+    .consultation-part::before {
+      transition: clip-path 0.43s cubic-bezier(0.33, 0, 0.2, 1) var(--fill-delay, 0s);
+    }
+
+    /* The reveal animates these itself, and a transition would fight it. */
+    .home-reveal:not([data-reveal="done"])
+      :is(.thread-link, .card-image):not([data-revealed]) {
+      transition: none;
+    }
+  }
+
+  /* Hidden from first paint until the reveal starts. If the script never
+     arrives, everything shows itself after 4s. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .home-reveal[data-reveal="pending"]
+      :is(
+        .manifesto p,
+        .thread-link,
+        .card-giant-text span,
+        .consultation-link,
+        .consultation-places
+      ) {
+      opacity: 0;
+      animation: home-reveal-fallback 0s 4s forwards;
+    }
+
+    .home-reveal[data-reveal="pending"] .card-image {
+      opacity: 0.55;
+      filter: grayscale(100%) contrast(1.1) blur(12px);
+      animation: home-reveal-fallback 0s 4s forwards;
+    }
   }
 
   .site-footer {
@@ -366,5 +539,12 @@
     .hero { grid-template-columns: 1fr; }
     .hero-panel:nth-child(2), .hero-panel:nth-child(3) { display: none; }
     .global-nav { padding: 0 var(--space-md); }
+  }
+}
+
+@keyframes home-reveal-fallback {
+  to {
+    opacity: 1;
+    filter: none;
   }
 }

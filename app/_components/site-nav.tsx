@@ -12,8 +12,8 @@ export function SiteNav() {
         </Link>
       </div>
       <div className="nav-group right">
-        <Link href="/#commission" className="micro-caps nav-link">
-          Begin a Commission
+        <Link href="/#consultation" className="micro-caps nav-link">
+          Book a Consultation
         </Link>
       </div>
     </nav>

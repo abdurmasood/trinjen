@@ -8,10 +8,7 @@ export function Manifesto() {
         mapping the topography of tradition onto the modern form through
         obsessive, unhurried handcraft.
       </p>
-      <Link
-        href="/manifesto"
-        className="micro-caps nav-link border-b border-obsidian pb-[2px]"
-      >
+      <Link href="/manifesto" className="micro-caps thread-link">
         Read Our Manifesto
       </Link>
     </section>
