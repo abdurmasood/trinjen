@@ -169,6 +169,12 @@
     z-index: 0;
   }
 
+  .hero-still {
+    object-fit: cover;
+    object-position: 58% 50%;
+    filter: grayscale(100%) contrast(1.2) brightness(0.8);
+  }
+
   .hero-title-overlay {
     position: absolute;
     inset: 0;
@@ -537,7 +543,7 @@
 
   @media (max-width: 600px) {
     .hero { grid-template-columns: 1fr; }
-    .hero-panel:nth-child(2), .hero-panel:nth-child(3) { display: none; }
+    .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
     .global-nav { padding: 0 var(--space-md); }
   }
 }
