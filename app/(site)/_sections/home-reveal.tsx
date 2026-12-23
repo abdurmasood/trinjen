@@ -14,6 +14,7 @@ const THREAD = { duration: 0.64, ease: "power2.inOut", delay: 0.23 };
 // The starting blur and opacity are repeated in globals.css for the first paint.
 const PHOTO = { duration: 1, blur: 12, opacity: 0.55, stagger: 0.11, threshold: 0.2 };
 const SYLLABLE = { duration: 0.57, blur: 10, stagger: 0.11, delay: 0.21, threshold: 0.5 };
+const CONSULTATION = { stagger: 0.1, threshold: 0.2 };
 const ROOT_MARGIN = "0px 0px -12% 0px";
 
 type HomeRevealProps = { children: ReactNode };
@@ -75,6 +76,10 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
   const link = root.querySelector<HTMLElement>(".thread-link");
   const photos = gsap.utils.toArray<HTMLElement>(".card-image", root);
   const giantTexts = gsap.utils.toArray<HTMLElement>(".card-giant-text", root);
+  const consultation = gsap.utils.toArray<HTMLElement>(
+    ".consultation-link, .consultation-places",
+    root,
+  );
 
   // Already visible means reduced motion, or the CSS fallback beat a slow
   // script. Hiding text the visitor can already read would be worse than no reveal.
@@ -88,6 +93,7 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
     link,
     ...photos,
     ...giantTexts,
+    ...consultation,
   ]);
   const finish = (element: HTMLElement) => {
     // Settle the cleared styles before hover transitions switch on, or the
@@ -100,7 +106,7 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
 
   // Inline styles take over from the CSS that hid everything until now.
   const syllables = giantTexts.flatMap((text) => [...text.children]);
-  gsap.set([paragraph, link, ...syllables], { opacity: 0 });
+  gsap.set([paragraph, link, ...syllables, ...consultation], { opacity: 0 });
   gsap.set(photos, softPhoto());
   root.dataset.reveal = "running";
 
@@ -111,6 +117,9 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
     ),
     whenSeen(context, giantTexts, SYLLABLE.threshold, (text, order) =>
       revealSyllables(text, SYLLABLE.delay + order * PHOTO.stagger, () => finish(text)),
+    ),
+    whenSeen(context, consultation, CONSULTATION.threshold, (element, order) =>
+      revealWhole(element, order * CONSULTATION.stagger, () => finish(element)),
     ),
   ];
 
@@ -227,6 +236,15 @@ function revealSyllables(text: HTMLElement, delay: number, onFinish: () => void)
       clearProps: "opacity,filter",
     },
   );
+}
+
+function revealWhole(element: HTMLElement, delay: number, onFinish: () => void) {
+  gsap.fromTo(element, blurred(LINE.blur), {
+    ...focused(LINE.duration),
+    delay,
+    clearProps: "opacity,filter",
+    onComplete: onFinish,
+  });
 }
 
 function softPhoto(): gsap.TweenVars {

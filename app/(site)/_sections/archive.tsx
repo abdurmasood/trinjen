@@ -10,7 +10,7 @@ const ARCHIVE_CARDS: ArchiveCardProps[] = [
     title: "Volume I: The Silk Route",
     giantText: ["ZAR", "DO", "ZI"],
     caption: "Commission, Volume I: The Bridal Trousseau",
-    action: { label: "Initiate Dialogue", href: "#" },
+    action: { label: "Book a Consultation", href: "#consultation" },
   },
   {
     image: {
@@ -21,7 +21,7 @@ const ARCHIVE_CARDS: ArchiveCardProps[] = [
     title: "Volume II: The Gold Thread",
     giantText: ["KUN", "DAN"],
     caption: "Commission, Volume II: The Evening Form",
-    action: { label: "Book Consultation", href: "#" },
+    action: { label: "Book a Consultation", href: "#consultation" },
   },
 ];
 

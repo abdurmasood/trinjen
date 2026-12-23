@@ -125,7 +125,7 @@
       100% 100% / 300% 1px no-repeat;
   }
 
-  :is(.nav-logo, .nav-link, .thread-link, .btn-solid):focus-visible {
+  :is(.nav-logo, .nav-link, .thread-link, .btn-solid, .consultation-link):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px;
   }
@@ -345,6 +345,66 @@
     outline-color: var(--obsidian);
   }
 
+  .consultation {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    text-align: center;
+    scroll-margin-top: var(--nav-height);
+  }
+
+  .consultation-link {
+    display: flex;
+    border: 1px solid var(--obsidian);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 8.5vw, 9rem);
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .consultation-part {
+    position: relative;
+    z-index: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0.3em 0.35em 0.4em;
+  }
+
+  /* The fill, which rises from the lower edge. It covers the border too, so no
+     light seam shows between the two. */
+  .consultation-part::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background-color: var(--obsidian);
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .consultation-part.arrow {
+    flex: 0 0 15%;
+    min-width: 64px;
+    justify-content: center;
+    padding: 0;
+    border-left: 1px solid var(--obsidian);
+    --fill-delay: 0.05s;
+  }
+
+  .consultation-part svg {
+    width: 45%;
+  }
+
+  .consultation-places {
+    margin-top: var(--space-md);
+    line-height: 1.8;
+    color: #666;
+    text-wrap: balance;
+  }
+
   /* Hover only where it exists, so taps don't leave it stuck on. */
   @media (hover: hover) {
     .nav-link:hover {
@@ -369,6 +429,25 @@
     .archive-section:has(.archive-card:hover) .archive-card:not(:hover) .card-image {
       filter: grayscale(60%);
     }
+
+    .consultation-link:hover .consultation-part {
+      color: var(--pure-white);
+    }
+
+    .consultation-link:hover .consultation-part::before {
+      clip-path: inset(0);
+    }
+  }
+
+  /* Without hover, the fill answers a press instead. */
+  @media (hover: none) {
+    .consultation-link:active .consultation-part {
+      color: var(--pure-white);
+    }
+
+    .consultation-link:active .consultation-part::before {
+      clip-path: inset(0);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -392,6 +471,14 @@
       transition: filter 0.5s ease;
     }
 
+    .consultation-part {
+      transition: color 0.25s ease calc(0.09s + var(--fill-delay, 0s));
+    }
+
+    .consultation-part::before {
+      transition: clip-path 0.43s cubic-bezier(0.33, 0, 0.2, 1) var(--fill-delay, 0s);
+    }
+
     /* The reveal animates these itself, and a transition would fight it. */
     .home-reveal:not([data-reveal="done"])
       :is(.thread-link, .card-image):not([data-revealed]) {
@@ -406,7 +493,9 @@
       :is(
         .manifesto p,
         .thread-link,
-        .card-giant-text span
+        .card-giant-text span,
+        .consultation-link,
+        .consultation-places
       ) {
       opacity: 0;
       animation: home-reveal-fallback 0s 4s forwards;
