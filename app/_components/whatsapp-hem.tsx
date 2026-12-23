@@ -1,0 +1,125 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { foldHem, HEM_SIZES } from "./hem-fold";
+import { whatsappLink } from "./whatsapp-link";
+import "./whatsapp-hem.css";
+
+gsap.registerPlugin(useGSAP);
+
+const OPENING_SECONDS = 1.3;
+const HOVER_SECONDS = 0.65;
+
+/** The hero's bottom-right corner, turned back like cloth; opens WhatsApp. */
+export function WhatsappHem() {
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const id = useId();
+  // Rendered at rest, so that it also works before or without scripts.
+  const [size, setSize] = useState(HEM_SIZES.desktop.rest);
+  const fold = foldHem(size);
+
+  useGSAP(() => {
+    const link = linkRef.current;
+    if (!link) return;
+
+    const phone = window.matchMedia("(max-width: 600px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sizes = () => (phone.matches ? HEM_SIZES.phone : HEM_SIZES.desktop);
+    const current = { size: sizes().rest };
+    const draw = () => setSize(current.size);
+    const foldTo = (target: number, seconds: number) => {
+      gsap.to(current, {
+        size: target,
+        duration: reducedMotion.matches ? 0 : seconds,
+        ease: "power2.out",
+        overwrite: true,
+        onUpdate: draw,
+      });
+    };
+
+    // The stylesheet hides the hem until its cue. If that has already passed, leave it at rest.
+    if (getComputedStyle(link).visibility === "hidden") current.size = 0;
+    draw();
+
+    const open = () => foldTo(sizes().rest, OPENING_SECONDS);
+    const lift = () => foldTo(sizes().open, HOVER_SECONDS);
+    const settle = () => foldTo(sizes().rest, HOVER_SECONDS);
+    const liftOnKeyboardFocus = () => {
+      if (link.matches(":focus-visible")) lift();
+    };
+
+    link.addEventListener("animationend", open);
+    link.addEventListener("pointerenter", lift);
+    link.addEventListener("pointerleave", settle);
+    link.addEventListener("focus", liftOnKeyboardFocus);
+    link.addEventListener("blur", settle);
+    phone.addEventListener("change", settle);
+    return () => {
+      link.removeEventListener("animationend", open);
+      link.removeEventListener("pointerenter", lift);
+      link.removeEventListener("pointerleave", settle);
+      link.removeEventListener("focus", liftOnKeyboardFocus);
+      link.removeEventListener("blur", settle);
+      phone.removeEventListener("change", settle);
+      gsap.killTweensOf(current);
+    };
+  });
+
+  return (
+    <a
+      ref={linkRef}
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="whatsapp-hem"
+      style={{ width: size, height: size }}
+    >
+      <svg aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={`${id}-shade`} gradientUnits="userSpaceOnUse" x2={size * 0.52} y2={size * 0.52}>
+            <stop stopOpacity="0" />
+            <stop offset="0.62" stopOpacity="0.02" />
+            <stop offset="0.86" stopOpacity="0.16" />
+            <stop offset="1" stopOpacity="0.12" />
+          </linearGradient>
+          <linearGradient
+            id={`${id}-fade`}
+            gradientUnits="userSpaceOnUse"
+            x1={size * 0.5}
+            y1={size * 0.5}
+            x2={size * 0.71}
+            y2={size * 0.71}
+          >
+            <stop stopOpacity="1" />
+            <stop offset="0.3" stopOpacity="0.62" />
+            <stop offset="0.65" stopOpacity="0.2" />
+            <stop offset="1" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id={`${id}-page`}>
+            <path d={fold.page} />
+          </clipPath>
+          <clipPath id={`${id}-flap`}>
+            <path d={fold.flap} />
+          </clipPath>
+        </defs>
+        <path d={fold.page} className="page" />
+        <g clipPath={`url(#${id}-page)`}>
+          <path d={fold.farShadow} className="far-shadow" fill={`url(#${id}-fade)`} />
+          <path d={fold.nearShadow} className="near-shadow" />
+        </g>
+        <path d={fold.flap} className="flap" />
+        <g clipPath={`url(#${id}-flap)`}>
+          <path d={fold.crease} className="crease" />
+        </g>
+        <path d={fold.flap} fill={`url(#${id}-shade)`} />
+        <path d={fold.stitch} className="stitch" />
+      </svg>
+      {/* Clipped to the cloth, so the fold uncovers it as if it were printed there. */}
+      <span className="print" style={{ clipPath: `path("${fold.flap}")` }}>
+        <span className="title">Chat with us</span> <span className="micro-caps">On WhatsApp</span>
+      </span>
+    </a>
+  );
+}
