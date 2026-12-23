@@ -27,7 +27,7 @@ function FooterLink({ children }: { children: ReactNode }) {
 }
 
 export function SiteFooter() {
-  const [locationCode, setLocationCode] = useState(LONDON.code);
+  const [locationCode, setLocationCode] = useState(LAHORE.code);
 
   return (
     <footer className="site-footer" id="contact">
