@@ -17,7 +17,7 @@
   margin: 0;
   padding: 0 calc(var(--size) - var(--overlap)) 0 0;
   border-radius: 999px;
-  color: black;
+  color: var(--obsidian);
   font-size: 12px;
   text-decoration: none;
   overflow: visible;
