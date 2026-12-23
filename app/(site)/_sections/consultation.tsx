@@ -17,9 +17,6 @@ export function Consultation() {
           </span>
         </a>
       </h2>
-      <p className="consultation-places micro-caps">
-        Lahore, Karachi and Islamabad · London by appointment
-      </p>
     </section>
   );
 }

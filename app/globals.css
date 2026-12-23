@@ -498,13 +498,6 @@
     width: 45%;
   }
 
-  .consultation-places {
-    margin-top: var(--space-md);
-    line-height: 1.8;
-    color: #666;
-    text-wrap: balance;
-  }
-
   /* Hover only where it exists, so taps don't leave it stuck on. */
   @media (hover: hover) {
     .nav-link:hover {
@@ -625,8 +618,7 @@
         .manifesto p,
         .thread-link,
         .card-giant-text span,
-        .consultation-link,
-        .consultation-places
+        .consultation-link
       ) {
       opacity: 0;
       animation: home-reveal-fallback 0s 4s forwards;

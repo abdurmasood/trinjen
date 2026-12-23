@@ -79,7 +79,7 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
   const photos = gsap.utils.toArray<HTMLElement>(".card-image", root);
   const giantTexts = gsap.utils.toArray<HTMLElement>(".card-giant-text", root);
   const consultation = gsap.utils.toArray<HTMLElement>(
-    ".consultation-link, .consultation-places",
+    ".consultation-link",
     root,
   );
 
