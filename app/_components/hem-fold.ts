@@ -4,6 +4,8 @@ export const HEM_SIZES = {
   phone: { rest: 216, open: 246 },
 };
 
+/** Past the hero's edges, which clip it; otherwise sizes between two pixels show the dark hero there. */
+const PAGE_BLEED = 2;
 const CORNER_RADIUS = 9;
 const STITCH_INSET = 12;
 const STITCH_END_GAP = 34;
@@ -28,6 +30,7 @@ export function foldHem(size: number): HemFold {
   // Slightly bowed, so that it reads as cloth and not paper.
   const fold = `M${at(1, 0)}Q${at(0.5354, 0.5354)} ${at(0, 1)}`;
   const radius = Math.min(CORNER_RADIUS, size / 2);
+  const past = round(size + PAGE_BLEED);
 
   // Deepest mid-fold and gone at both ends, where cloth would touch the page.
   const shadow = (reach: number) =>
@@ -35,7 +38,7 @@ export function foldHem(size: number): HemFold {
 
   return {
     flap: `${fold}Q${at(0.035, 0.5)} 0 ${radius}Q0 0 ${radius} 0Q${at(0.5, 0.035)} ${at(1, 0)}Z`,
-    page: `${fold}L${at(1, 1)}Z`,
+    page: `${fold}L0 ${past}L${past} ${past}L${past} 0Z`,
     stitch: size < SMALLEST_STITCHED_SIZE ? "" : stitchLine(size),
     crease: `M${at(0.8, 0.1)}Q${at(0.42, 0.3)} ${at(0.3, 0.62)}`,
     nearShadow: shadow(0.07),
