@@ -118,7 +118,7 @@
     --hero-line-size: 6.5vw;
 
     position: relative;
-    height: 100vh;
+    height: 100svh; /* so a phone's toolbar can't cover the bottom corner */
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
