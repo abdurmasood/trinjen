@@ -391,6 +391,32 @@
     .card-image {
       transition: filter 0.5s ease;
     }
+
+    /* The reveal animates these itself, and a transition would fight it. */
+    .home-reveal:not([data-reveal="done"])
+      :is(.thread-link, .card-image):not([data-revealed]) {
+      transition: none;
+    }
+  }
+
+  /* Hidden from first paint until the reveal starts. If the script never
+     arrives, everything shows itself after 4s. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .home-reveal[data-reveal="pending"]
+      :is(
+        .manifesto p,
+        .thread-link,
+        .card-giant-text span
+      ) {
+      opacity: 0;
+      animation: home-reveal-fallback 0s 4s forwards;
+    }
+
+    .home-reveal[data-reveal="pending"] .card-image {
+      opacity: 0.55;
+      filter: grayscale(100%) contrast(1.1) blur(12px);
+      animation: home-reveal-fallback 0s 4s forwards;
+    }
   }
 
   .site-footer {
@@ -424,5 +450,12 @@
     .hero { grid-template-columns: 1fr; }
     .hero-panel:nth-child(2), .hero-panel:nth-child(3) { display: none; }
     .global-nav { padding: 0 var(--space-md); }
+  }
+}
+
+@keyframes home-reveal-fallback {
+  to {
+    opacity: 1;
+    filter: none;
   }
 }
