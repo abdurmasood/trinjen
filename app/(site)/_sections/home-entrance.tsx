@@ -1,0 +1,194 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { CustomEase } from "gsap/CustomEase";
+import { InlineScript } from "@/app/_components/inline-script";
+import { ENTRANCE_SCRIPT, ENTRANCE_SCROLL_KEY } from "./entrance-script";
+
+gsap.registerPlugin(useGSAP, CustomEase);
+
+const WORDMARK = [..."TRINJEN"];
+const MIDDLE_LETTER = (WORDMARK.length - 1) / 2;
+const LOADING_WAIT_MS = 1000;
+const PHONE_WIDTH = 600;
+
+const RISE = { at: 0.3, duration: 1.2, stagger: 0.04, gap: 14 };
+const BYLINE = { at: 0.8, fadeIn: 0.6, fadeOut: 0.25 };
+const OPENING = { at: 1.8, hole: 1.5, spread: 1.2, hero: 1.8, heroScale: 0.75 };
+const DIM = { at: 2.2, duration: 1, opacity: 0.7 };
+
+type HomeEntranceProps = { children: ReactNode };
+
+/**
+ * Shows the wordmark, then opens onto the hero passed as its only child.
+ * The inline script decides whether it plays; see entrance-script.ts.
+ */
+export function HomeEntrance({ children }: HomeEntranceProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const entranceRef = useRef<HTMLDivElement>(null);
+  const leaveTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    window.addEventListener("pagehide", rememberScroll);
+    return () => window.removeEventListener("pagehide", rememberScroll);
+  }, []);
+
+  useGSAP((context) => {
+    window.clearTimeout(leaveTimerRef.current);
+    const stage = stageRef.current;
+    const entrance = entranceRef.current;
+    if (!stage || !entrance || entrance.dataset.entrance !== "waiting") return;
+
+    let isActive = true;
+    let timeline: gsap.core.Timeline | undefined;
+
+    // Tab would move the focus around behind the overlay, so end it instead.
+    const endOnTab = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      if (timeline) timeline.progress(1);
+      else entrance.dataset.entrance = "done";
+    };
+    window.addEventListener("keydown", endOnTab);
+
+    const longestWait = new Promise((resolve) => setTimeout(resolve, LOADING_WAIT_MS));
+    const isReady = Promise.all([document.fonts.ready, mainPhotoLoaded(stage)]);
+    Promise.race([isReady, longestWait]).then(() => {
+      // The failsafe may have cleared the overlay while a slow page loaded.
+      if (!isActive || entrance.dataset.entrance !== "waiting") return;
+      context.add(() => {
+        timeline = playEntrance(stage, entrance);
+      });
+    });
+
+    return () => {
+      isActive = false;
+      window.removeEventListener("keydown", endOnTab);
+      if (entrance.dataset.entrance === "done") return;
+      // Left mid-entrance: show the hero on return. Strict Mode also cleans up
+      // in dev, but sets up again at once, which cancels this and starts over.
+      entrance.dataset.entrance = "waiting";
+      leaveTimerRef.current = window.setTimeout(() => {
+        entrance.dataset.entrance = "done";
+      });
+    };
+  });
+
+  return (
+    <>
+      <div ref={stageRef} className="hero-stage">
+        {children}
+        <div className="hero-dim" />
+      </div>
+      <div
+        ref={entranceRef}
+        className="entrance"
+        data-entrance="idle"
+        data-lenis-prevent
+        aria-hidden="true"
+        suppressHydrationWarning
+      >
+        <div className="entrance-cover">
+          <div className="entrance-word">
+            {WORDMARK.map((letter, index) => (
+              <span key={index} className="entrance-mask">
+                <span className="entrance-letter">{letter}</span>
+              </span>
+            ))}
+          </div>
+          <div className="entrance-byline">By Saima</div>
+        </div>
+      </div>
+      {/* Must stay directly after the entrance, which it finds by position. */}
+      <InlineScript html={ENTRANCE_SCRIPT} />
+    </>
+  );
+}
+
+function rememberScroll() {
+  try {
+    sessionStorage.setItem(ENTRANCE_SCROLL_KEY, String(Math.round(window.scrollY)));
+  } catch {
+    // Storage is blocked: reloads simply skip the entrance.
+  }
+}
+
+/** The middle photo, which the hole opens onto. A failed load counts as settled. */
+function mainPhotoLoaded(stage: HTMLElement) {
+  const photo = stage.querySelector<HTMLImageElement>('img[fetchpriority="high"]');
+  return photo?.decode().catch(() => undefined);
+}
+
+function playEntrance(stage: HTMLElement, entrance: HTMLElement) {
+  const select = gsap.utils.selector(entrance);
+  const hero = stage.firstElementChild;
+  const cover = select(".entrance-cover")[0];
+  const masks = select(".entrance-mask");
+  const byline = select(".entrance-byline");
+  const wipe = CustomEase.create("wipe", "0.65,0,0.15,1");
+  const spread = window.innerWidth * (window.innerWidth <= PHONE_WIDTH ? 0.07 : 0.09);
+  const opening = { progress: 0 };
+
+  const timeline = gsap
+    .timeline({
+      onComplete: () => {
+        entrance.dataset.entrance = "done";
+      },
+    })
+    .from(
+      select(".entrance-letter"),
+      { yPercent: 115, duration: RISE.duration, ease: "expo.out", stagger: RISE.stagger },
+      RISE.at,
+    )
+    .from(
+      masks,
+      { x: fromMiddle(RISE.gap), duration: RISE.duration, ease: "expo.out" },
+      RISE.at,
+    )
+    .from(byline, { opacity: 0, duration: BYLINE.fadeIn }, BYLINE.at)
+    .to(masks, { x: fromMiddle(spread), duration: OPENING.spread, ease: wipe }, OPENING.at)
+    .to(byline, { opacity: 0, duration: BYLINE.fadeOut }, OPENING.at)
+    .to(
+      opening,
+      {
+        progress: 1,
+        duration: OPENING.hole,
+        ease: wipe,
+        onUpdate: () => {
+          cover.style.clipPath = holeAt(opening.progress);
+        },
+      },
+      OPENING.at,
+    )
+    .fromTo(
+      hero,
+      { scale: OPENING.heroScale },
+      { scale: 1, duration: OPENING.hero, ease: wipe, clearProps: "transform" },
+      OPENING.at,
+    )
+    .fromTo(
+      stage.querySelector(".hero-dim"),
+      { opacity: DIM.opacity },
+      { opacity: 0, duration: DIM.duration },
+      DIM.at,
+    );
+
+  // Everything is in its starting position now, so the wordmark can show.
+  entrance.dataset.entrance = "running";
+
+  return timeline;
+}
+
+function fromMiddle(distance: number) {
+  return (index: number) => (index - MIDDLE_LETTER) * distance;
+}
+
+/** Everything except a centred rectangle that covers the screen at progress 1. */
+function holeAt(progress: number) {
+  const near = `${50 - 50.5 * progress}%`;
+  const far = `${50 + 50.5 * progress}%`;
+  const screen = "0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%";
+  const hole = `${near} ${near}, ${far} ${near}, ${far} ${far}, ${near} ${far}, ${near} ${near}`;
+  return `polygon(evenodd, ${screen}, ${hole})`;
+}
