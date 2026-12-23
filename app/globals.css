@@ -14,6 +14,7 @@
 :root {
   --pure-white: #ffffff;
   --obsidian: #111111;
+  --pin-orange: #ff6b2c; /* as the globe's own pin */
 
   --space-micro: 4px;
   --space-sm: 12px;
@@ -118,7 +119,7 @@
     --hero-line-size: 6.5vw;
 
     position: relative;
-    height: 100vh;
+    height: 100svh; /* so a phone's toolbar can't cover the bottom corner */
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -182,15 +183,6 @@
   .hero-line span:last-child {
     font-family: var(--font-display-italic);
     font-style: italic;
-  }
-
-  /* The line is centred on the hero, so this starts from its lower edge. */
-  .hero-action {
-    position: absolute;
-    top: calc(50% + var(--hero-line-size) / 2 + 44px);
-    left: 50%;
-    z-index: 2;
-    transform: translateX(-50%);
   }
 
   /* Dark behind the hero while the entrance scales it up. */
@@ -538,13 +530,9 @@
       animation-delay: 0.8s;
     }
 
-    .hero-action {
-      animation: hero-line-focus 0.9s 1.9s cubic-bezier(0.33, 0, 0.2, 1) backwards;
-    }
-
     /* Held back during the entrance; the animation starts once this lets go. */
     html:has(.entrance:is([data-entrance="waiting"], [data-entrance="running"]))
-      :is(.hero-line span, .hero-action) {
+      .hero-line span {
       opacity: 0;
       animation: none;
     }
@@ -588,7 +576,6 @@
   }
 
   .footer-stage {
-    --pin-orange: #ff6b2c; /* as the globe's own pin */
     position: relative;
     padding-top: 62px;
   }
