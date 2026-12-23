@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Manifesto() {
   return (
     <section className="manifesto" id="atelier">
@@ -6,12 +8,12 @@ export function Manifesto() {
         mapping the topography of tradition onto the modern form through
         obsessive, unhurried handcraft.
       </p>
-      <a
-        href="#commission"
+      <Link
+        href="/manifesto"
         className="micro-caps nav-link border-b border-obsidian pb-[2px]"
       >
         Read Our Manifesto
-      </a>
+      </Link>
     </section>
   );
 }
