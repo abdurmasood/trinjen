@@ -1,0 +1,77 @@
+/* Adapted from https://www.details.so/vault/button-06. Unlayered, so it wins over .micro-caps.
+   White on black on purpose: the header's difference blend flips it over white sections. */
+.liquid-arrow,
+.liquid-arrow * {
+  box-sizing: border-box;
+}
+
+.liquid-arrow {
+  --size: 36px;
+  --overlap: 3.6px;
+  --travel: 10.6px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  margin: 0;
+  padding: 0 calc(var(--size) - var(--overlap)) 0 0;
+  border-radius: 999px;
+  color: black;
+  text-decoration: none;
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Drawn on a wider box so the ring also clears the arrow once it has moved out. */
+.liquid-arrow:focus-visible {
+  outline: none;
+}
+
+.liquid-arrow:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--travel)) 0 0;
+  border-radius: inherit;
+  outline: 2px solid white;
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+.liquid-arrow .surface {
+  position: absolute;
+  inset: 0 calc(-1 * var(--travel)) 0 0;
+  background: white;
+  clip-path: inset(0 var(--travel) 0 0 round 999px);
+  pointer-events: none;
+}
+
+.liquid-arrow .label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size);
+  padding: 0 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.liquid-arrow .arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+}
+
+.liquid-arrow .arrow svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+  stroke-width: 1.6px;
+}

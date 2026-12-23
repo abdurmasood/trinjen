@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LiquidArrowLink } from "./liquid-arrow-link";
 
 export function SiteNav() {
   return (
@@ -12,9 +13,9 @@ export function SiteNav() {
         </Link>
       </div>
       <div className="nav-group right">
-        <Link href="/#consultation" className="micro-caps nav-link">
-          Book a Consultation
-        </Link>
+        <LiquidArrowLink href="/#consultation" className="micro-caps">
+          Talk To Us
+        </LiquidArrowLink>
       </div>
     </nav>
   );
