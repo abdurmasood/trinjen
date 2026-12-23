@@ -27,6 +27,9 @@ export function Hero() {
           />
         </div>
       ))}
+      <h1 className="hero-line">
+        <span>Couture,</span> <span>unhurried.</span>
+      </h1>
     </header>
   );
 }
