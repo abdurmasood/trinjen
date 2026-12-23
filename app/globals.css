@@ -549,7 +549,10 @@
     .footer-city { transition: opacity 0.43s ease; }
 
     /* Leaves as fast as the pin lifts; arrives a stitch at a time. */
-    .pin-thread:not([data-sewn]) { transition: opacity 0.12s ease; }
+    :is(.pin-thread, .pin-tag):not([data-sewn]) { transition: opacity 0.12s ease; }
+
+    /* Once the thread has nearly reached the pin. */
+    .pin-tag[data-sewn] { transition: opacity 0.5s 0.7s ease; }
 
     .pin-thread[data-sewn] .pin-thread-reveal {
       animation: sew 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
@@ -643,6 +646,7 @@
   }
 
   .footer-stage {
+    --pin-orange: #ff6b2c; /* as the globe's own pin */
     position: relative;
     padding-top: 62px;
   }
@@ -693,7 +697,7 @@
   .pin-thread[data-sewn] { opacity: 1; }
 
   .pin-thread-stitch {
-    stroke: #ff6b2c; /* the pin's orange */
+    stroke: var(--pin-orange);
     stroke-width: 1.5;
     stroke-dasharray: 8 5;
   }
@@ -702,6 +706,41 @@
     stroke: #fff;
     stroke-width: 6;
     stroke-dasharray: 1;
+  }
+
+  /* Its left and top are the top of the pin's ring. */
+  .pin-tag {
+    position: absolute;
+    z-index: 1;
+    translate: 30px -8px;
+    padding: 9px 12px;
+    white-space: nowrap;
+    color: var(--fabric-text);
+    background: var(--fabric-page);
+    border: 1px solid var(--pin-orange);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .pin-tag[data-sewn] { opacity: 1; }
+
+  /* The short line back to the pin. */
+  .pin-tag::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 22px;
+    border-top: 1px solid var(--pin-orange);
+  }
+
+  @media (max-width: 600px) {
+    .pin-tag {
+      translate: 18px -5px;
+      padding: 6px 8px;
+    }
+
+    .pin-tag::before { width: 10px; }
   }
 
   .footer-links {

@@ -32,7 +32,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
       <div className="footer-stage">
-        <div className="footer-cities" role="group" aria-label="Locations">
+        <div className="footer-cities" role="group" aria-label="Taking orders in">
           {LISTED_LOCATIONS.map(({ code, name }) => (
             <button
               key={code}
@@ -50,7 +50,7 @@ export function SiteFooter() {
           value={locationCode}
           onValueChange={setLocationCode}
         />
-        <PinThread cityCode={locationCode} />
+        <PinThread cityCode={locationCode} tag="Taking orders" />
       </div>
       <div className="footer-links">
         <div className="footer-col">

@@ -6,15 +6,15 @@ import { useEffect, useId, useRef, useState } from "react";
 const PIN_HEIGHT = 30;
 
 /**
- * A stitched line from the chosen city's name down to its pin. It is sewn when
- * the pin lands, and gone while the globe is turning or being dragged.
+ * A stitched line from the chosen city's name down to its pin, and a tag beside
+ * the pin. Sewn when the pin lands, gone while the globe is turning or dragged.
  * Sits beside the city buttons and the globe, inside their shared parent.
  */
-export function PinThread({ cityCode }: { cityCode: string }) {
+export function PinThread({ cityCode, tag }: { cityCode: string; tag: string }) {
   const svg = useRef<SVGSVGElement>(null);
   const maskId = useId();
   const [isPinDown, setIsPinDown] = useState(false);
-  const [thread, setThread] = useState({ cityCode: "", path: "" });
+  const [thread, setThread] = useState({ cityCode: "", path: "", pinX: 0, pinY: 0 });
 
   // The globe loads late and announces landing only through this attribute.
   useEffect(() => {
@@ -47,6 +47,8 @@ export function PinThread({ cityCode }: { cityCode: string }) {
       setThread({
         cityCode,
         path: `M${startX} ${startY}C${startX} ${startY + bend} ${endX} ${endY - bend} ${endX} ${endY}`,
+        pinX: endX,
+        pinY: endY,
       });
     };
 
@@ -60,11 +62,21 @@ export function PinThread({ cityCode }: { cityCode: string }) {
   const isSewn = isPinDown && thread.cityCode === cityCode;
 
   return (
-    <svg ref={svg} className="pin-thread" data-sewn={isSewn ? "" : undefined} aria-hidden="true">
-      <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-        <path d={thread.path} pathLength={1} className="pin-thread-reveal" />
-      </mask>
-      <path d={thread.path} className="pin-thread-stitch" mask={`url(#${maskId})`} />
-    </svg>
+    <>
+      <svg ref={svg} className="pin-thread" data-sewn={isSewn ? "" : undefined} aria-hidden="true">
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+          <path d={thread.path} pathLength={1} className="pin-thread-reveal" />
+        </mask>
+        <path d={thread.path} className="pin-thread-stitch" mask={`url(#${maskId})`} />
+      </svg>
+      <div
+        className="pin-tag micro-caps"
+        data-sewn={isSewn ? "" : undefined}
+        style={{ left: thread.pinX, top: thread.pinY }}
+        aria-hidden="true"
+      >
+        {tag}
+      </div>
+    </>
   );
 }
