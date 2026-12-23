@@ -9,7 +9,9 @@ import { SplitText } from "gsap/SplitText";
 gsap.registerPlugin(useGSAP, SplitText);
 
 const EASE = "power2.out";
-const LINE = { duration: 0.57, blur: 8, stagger: 0.06 };
+// Same pace as the lines on the manifesto page: see manifesto-reveal.tsx.
+const TEASER = { duration: 1.25, blur: 8, stagger: 0.135 };
+const LINE = { duration: 0.57, blur: 8 };
 const THREAD = { duration: 0.64, ease: "power2.inOut", delay: 0.23 };
 // The starting blur and opacity are repeated in globals.css for the first paint.
 const PHOTO = { duration: 1, blur: 12, opacity: 0.55, stagger: 0.11, threshold: 0.2 };
@@ -139,7 +141,7 @@ function observeTeaser(
   return whenSeen(context, [paragraph, link], 0, (element) => {
     if (element === paragraph) {
       const lineCount = revealLines(paragraph, () => onFinish(paragraph));
-      linkStartsAt = performance.now() + lineCount * LINE.stagger * 1000;
+      linkStartsAt = performance.now() + lineCount * TEASER.stagger * 1000;
       return;
     }
     const delay = Math.max(0, linkStartsAt - performance.now()) / 1000;
@@ -184,9 +186,9 @@ function revealLines(paragraph: HTMLElement, onFinish: () => void) {
               onFinish();
             }),
         })
-        .fromTo(lines, blurred(LINE.blur), {
-          ...focused(LINE.duration),
-          stagger: LINE.stagger,
+        .fromTo(lines, blurred(TEASER.blur), {
+          ...focused(TEASER.duration),
+          stagger: TEASER.stagger,
         }),
   });
   // The lines are hidden individually now, so the paragraph itself can show.
