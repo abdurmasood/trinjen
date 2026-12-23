@@ -1,5 +1,10 @@
 // Adapted from Details Vault button-06 (https://www.details.so/vault/button-06).
-// The outline maths is kept as supplied; types, cleanup and reduced motion are ours.
+// The outline maths is kept as supplied; types, GSAP timing, cleanup and reduced motion are ours.
+
+import { gsap } from "gsap";
+import { CustomEase } from "gsap/CustomEase";
+
+gsap.registerPlugin(CustomEase);
 
 type Geometry = {
   radius: number;
@@ -9,22 +14,7 @@ type Geometry = {
   pillPath: string;
 };
 
-const MOTION = { duration: 880, curve: [0.14, 0.9, 0.16, 1], rotation: 45 } as const;
-
-function ease(progress: number) {
-  if (progress <= 0 || progress >= 1) return progress;
-  const [x1, y1, x2, y2] = MOTION.curve;
-  const cubic = (t: number, a: number, b: number) =>
-    3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t * t * b + t ** 3;
-  let low = 0;
-  let high = 1;
-  for (let i = 0; i < 12; i += 1) {
-    const t = (low + high) / 2;
-    if (cubic(t, x1, x2) < progress) low = t;
-    else high = t;
-  }
-  return cubic((low + high) / 2, y1, y2);
-}
+const MOTION = { duration: 0.88, curve: "0.14,0.9,0.16,1", rotation: 45 } as const;
 
 const format = (number: number) => Number(number.toFixed(3));
 
@@ -104,19 +94,19 @@ export function attachLiquidArrow(button: HTMLElement) {
   const controller = new AbortController();
   const options = { signal: controller.signal };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = CustomEase.create("liquid-arrow", MOTION.curve);
+  // 0 is joined, 1 is fully apart.
+  const state = { value: 0 };
   let geometry: Geometry | undefined;
-  let value = 0;
-  let from = 0;
   let target = 0;
-  let started = 0;
-  let duration = 0;
-  let frame = 0;
+  let tween: gsap.core.Tween | undefined;
   let hovered = false;
   let focused = false;
   let pressed = false;
 
   const render = () => {
     if (!geometry) return;
+    const { value } = state;
     arrow.style.transform = `translateX(${geometry.travel * value}px) rotate(${value * MOTION.rotation}deg)`;
     surface.style.clipPath = `path(nonzero, "${buildPath(geometry, value)}")`;
   };
@@ -136,28 +126,23 @@ export function attachLiquidArrow(button: HTMLElement) {
     render();
   };
 
-  const tick = (now: number) => {
-    const progress = Math.min(Math.max(now - started, 0) / duration, 1);
-    value = from + (target - from) * ease(progress);
-    render();
-    frame = progress < 1 ? requestAnimationFrame(tick) : 0;
-  };
-
   const update = () => {
     const next = hovered || focused || pressed ? 1 : 0;
     if (next === target) return;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    from = value;
     target = next;
-    duration = reducedMotion.matches ? 0 : MOTION.duration * Math.abs(target - from);
-    if (duration < 1) {
-      value = target;
+    tween?.kill();
+    if (reducedMotion.matches) {
+      state.value = target;
       render();
       return;
     }
-    started = performance.now();
-    frame = requestAnimationFrame(tick);
+    tween = gsap.to(state, {
+      value: target,
+      // Turning back partway takes only its share of the time.
+      duration: MOTION.duration * Math.abs(target - state.value),
+      ease,
+      onUpdate: render,
+    });
   };
 
   const release = () => {
@@ -197,6 +182,6 @@ export function attachLiquidArrow(button: HTMLElement) {
   return () => {
     controller.abort();
     observer.disconnect();
-    cancelAnimationFrame(frame);
+    tween?.kill();
   };
 }
