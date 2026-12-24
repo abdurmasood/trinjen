@@ -14,7 +14,7 @@ export function PinThread({ cityCode, tag }: { cityCode: string; tag: string }) 
   const svg = useRef<SVGSVGElement>(null);
   const maskId = useId();
   const [isPinDown, setIsPinDown] = useState(false);
-  const [thread, setThread] = useState({ cityCode: "", path: "", pinX: 0, pinY: 0 });
+  const [thread, setThread] = useState({ cityCode: "", tag: "", path: "", pinX: 0, pinY: 0 });
 
   // The globe loads late and announces landing only through this attribute.
   useEffect(() => {
@@ -46,6 +46,8 @@ export function PinThread({ cityCode, tag }: { cityCode: string; tag: string }) 
       const bend = (endY - startY) * 0.6;
       setThread({
         cityCode,
+        // Kept with the thread, so a tag fading out doesn't take on the next city's words.
+        tag,
         path: `M${startX} ${startY}C${startX} ${startY + bend} ${endX} ${endY - bend} ${endX} ${endY}`,
         pinX: endX,
         pinY: endY,
@@ -57,7 +59,7 @@ export function PinThread({ cityCode, tag }: { cityCode: string; tag: string }) 
     observer.observe(stage);
     observer.observe(name);
     return () => observer.disconnect();
-  }, [cityCode, isPinDown]);
+  }, [cityCode, tag, isPinDown]);
 
   const isSewn = isPinDown && thread.cityCode === cityCode;
 
@@ -75,7 +77,7 @@ export function PinThread({ cityCode, tag }: { cityCode: string; tag: string }) 
         style={{ left: thread.pinX, top: thread.pinY }}
         aria-hidden="true"
       >
-        {tag}
+        {thread.tag}
       </div>
     </>
   );
