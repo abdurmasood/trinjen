@@ -563,9 +563,8 @@
       transition: none;
     }
 
-    /* The reveal animates these itself, and a transition would fight it. */
-    .home-reveal:not([data-reveal="done"])
-      :is(.manifesto .thread-link, .card-image):not([data-revealed]) {
+    /* The reveal draws these itself, and a transition would fight it. */
+    .home-reveal:not([data-reveal="done"]) .thread-link:not([data-revealed]) {
       transition: none;
     }
   }
@@ -576,16 +575,14 @@
     .home-reveal[data-reveal="pending"]
       :is(
         .manifesto p,
-        .manifesto .thread-link,
+        .thread-link,
+        .archive-title,
+        .card-image-wrap,
+        .card-title,
+        .card-detail,
         .consultation-link
       ) {
       opacity: 0;
-      animation: home-reveal-fallback 0s 4s forwards;
-    }
-
-    .home-reveal[data-reveal="pending"] .card-image {
-      opacity: 0.55;
-      filter: grayscale(100%) contrast(1.1) blur(12px);
       animation: home-reveal-fallback 0s 4s forwards;
     }
   }

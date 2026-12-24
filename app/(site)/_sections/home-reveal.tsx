@@ -14,14 +14,30 @@ const EASE = "power2.out";
 const TEASER = { duration: 1.25, blur: 8, stagger: 0.135 };
 const LINE = { duration: 0.57, blur: 8 };
 const THREAD = { duration: 0.64, ease: "power2.inOut", delay: 0.23 };
-// The starting blur and opacity are repeated in globals.css for the first paint.
-const PHOTO = { duration: 1, blur: 12, opacity: 0.55, stagger: 0.11, threshold: 0.2 };
+const PHOTO = { duration: 1.4, blur: 12 };
+const CAPTION = { duration: 1, blur: 8, stagger: 0.135, linkDelay: 0.27 };
+const CARD_STAGGER = 0.15;
 const ROOT_MARGIN = "0px 0px -12% 0px";
+// As below, above the screen counts as seen.
+const SPOTLIGHT_MARGIN = {
+  heading: "9999px 0px -12% 0px",
+  photo: "9999px 0px -15% 0px",
+  caption: "9999px 0px -10% 0px",
+};
 // Waits for the whole button. Above the screen counts as seen, so jumping to the
 // end of the page can't leave a blank. Just under 1 allows for fractional sizes.
 const CONSULTATION = { threshold: 0.99, rootMargin: "9999px 0px -10% 0px" };
 
 type HomeRevealProps = { children: ReactNode };
+
+type SpotlightCard = {
+  element: HTMLElement;
+  photo: HTMLElement;
+  image: HTMLImageElement;
+  title: HTMLElement;
+  detail: HTMLElement;
+  link: HTMLElement;
+};
 
 /** Brings each section into focus as it is scrolled to, once per visit. */
 export function HomeReveal({ children }: HomeRevealProps) {
@@ -78,7 +94,8 @@ function RevealOnce({ children }: HomeRevealProps) {
 function startReveal(root: HTMLElement, context: gsap.Context) {
   const paragraph = root.querySelector<HTMLElement>(".manifesto p");
   const link = root.querySelector<HTMLElement>(".manifesto .thread-link");
-  const photos = gsap.utils.toArray<HTMLElement>(".card-image", root);
+  const headings = gsap.utils.toArray<HTMLElement>(".archive-title", root);
+  const cards = findCards(root);
   const consultation = gsap.utils.toArray<HTMLElement>(
     ".consultation-link",
     root,
@@ -91,12 +108,14 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
     return;
   }
 
-  const unfinished = new Set([
+  const hidden = [
     paragraph,
     link,
-    ...photos,
+    ...headings,
+    ...cards.flatMap(cardParts),
     ...consultation,
-  ]);
+  ];
+  const unfinished = new Set(hidden);
   const finish = (element: HTMLElement) => {
     // Settle the cleared styles before hover transitions switch on, or the
     // change itself would animate.
@@ -107,8 +126,7 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
   };
 
   // Inline styles take over from the CSS that hid everything until now.
-  gsap.set([paragraph, link, ...consultation], { opacity: 0 });
-  gsap.set(photos, softPhoto());
+  gsap.set(hidden, { opacity: 0 });
   root.dataset.reveal = "running";
 
   const consultationObserver = whenSeen(
@@ -130,16 +148,13 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
     element.addEventListener("focus", showFocused),
   );
 
-  const observers = [
-    observeTeaser(context, paragraph, link, finish),
-    whenSeen(context, photos, PHOTO.threshold, ROOT_MARGIN, (photo, order) =>
-      revealPhoto(photo, order * PHOTO.stagger, () => finish(photo)),
-    ),
-    consultationObserver,
-  ];
+  const teaserObserver = observeTeaser(context, paragraph, link, finish);
+  const stopSpotlight = observeSpotlight(context, headings, cards, finish);
 
   return () => {
-    observers.forEach((observer) => observer.disconnect());
+    teaserObserver.disconnect();
+    stopSpotlight();
+    consultationObserver.disconnect();
     consultation.forEach((element) =>
       element.removeEventListener("focus", showFocused),
     );
@@ -165,6 +180,121 @@ function observeTeaser(
     const delay = Math.max(0, linkStartsAt - performance.now()) / 1000;
     revealLink(link, delay, () => onFinish(link));
   });
+}
+
+function findCards(root: HTMLElement): SpotlightCard[] {
+  return gsap.utils
+    .toArray<HTMLElement>(".archive-card", root)
+    .flatMap((element) => {
+      const photo = element.querySelector<HTMLElement>(".card-image-wrap");
+      const image = element.querySelector<HTMLImageElement>(".card-image");
+      const title = element.querySelector<HTMLElement>(".card-title");
+      const detail = element.querySelector<HTMLElement>(".card-detail");
+      const link = element.querySelector<HTMLElement>(".thread-link");
+      return photo && image && title && detail && link
+        ? [{ element, photo, image, title, detail, link }]
+        : [];
+    });
+}
+
+function cardParts({ photo, title, detail, link }: SpotlightCard) {
+  return [photo, title, detail, link];
+}
+
+function observeSpotlight(
+  context: gsap.Context,
+  headings: HTMLElement[],
+  cards: SpotlightCard[],
+  onFinish: (element: HTMLElement) => void,
+) {
+  const headingObserver = whenSeen(
+    context,
+    headings,
+    0,
+    SPOTLIGHT_MARGIN.heading,
+    (heading) => revealText(heading, TEASER, 0, () => onFinish(heading)),
+  );
+
+  const cardByPart = new Map(
+    cards.flatMap((card) => [
+      [card.element, card] as const,
+      [card.title, card] as const,
+    ]),
+  );
+  const photoObserver = whenSeen(
+    context,
+    cards.map(({ element }) => element),
+    0,
+    SPOTLIGHT_MARGIN.photo,
+    (element, order) => {
+      const { photo, image } = cardByPart.get(element)!;
+      return whenLoaded(image, () => {
+        // Focus may have shown the card while its photo was still loading.
+        if (photo.dataset.revealed !== undefined) return;
+        context.add(() =>
+          revealPhoto(photo, order * CARD_STAGGER, () => onFinish(photo)),
+        );
+      });
+    },
+  );
+  // The caption sits below a tall photo, so it waits for its own turn on screen.
+  const captionObserver = whenSeen(
+    context,
+    cards.map(({ title }) => title),
+    0,
+    SPOTLIGHT_MARGIN.caption,
+    (element, order) => {
+      const { title, detail, link } = cardByPart.get(element)!;
+      const delay = order * CARD_STAGGER;
+      revealText(title, CAPTION, delay, () => onFinish(title));
+      revealText(detail, CAPTION, delay + CAPTION.stagger, () => onFinish(detail));
+      revealLink(link, delay + CAPTION.linkDelay, () => onFinish(link));
+    },
+  );
+
+  // Focus must never rest on something invisible.
+  const showCard = (card: SpotlightCard) => {
+    const parts = cardParts(card);
+    photoObserver.unobserve(card.element);
+    captionObserver.unobserve(card.title);
+    gsap.killTweensOf(parts);
+    gsap.set(parts, { clearProps: "opacity,filter,backgroundPosition" });
+    parts.forEach(onFinish);
+  };
+  const showFocused = ({ currentTarget }: FocusEvent) =>
+    showCard(cardByPart.get(currentTarget as HTMLElement)!);
+  cards.forEach((card) => {
+    card.element.addEventListener("focus", showFocused);
+    if (card.element.matches(":focus")) showCard(card);
+  });
+
+  return () => {
+    [headingObserver, photoObserver, captionObserver].forEach((observer) =>
+      observer.disconnect(),
+    );
+    cards.forEach(({ element }) =>
+      element.removeEventListener("focus", showFocused),
+    );
+  };
+}
+
+/** A failed image counts as loaded, so its card can't stay hidden. */
+function whenLoaded(image: HTMLImageElement, onLoaded: () => void) {
+  if (image.complete) {
+    onLoaded();
+    return;
+  }
+  const stopWaiting = () => {
+    image.removeEventListener("load", handleSettled);
+    image.removeEventListener("error", handleSettled);
+  };
+  const handleSettled = () => {
+    stopWaiting();
+    onLoaded();
+  };
+  image.addEventListener("load", handleSettled);
+  image.addEventListener("error", handleSettled);
+  return stopWaiting;
 }
 
 /**
@@ -238,23 +368,37 @@ function revealLink(link: HTMLElement, delay: number, onFinish: () => void) {
     );
 }
 
-function revealPhoto(photo: HTMLElement, delay: number, onFinish: () => void) {
-  gsap.fromTo(photo, softPhoto(), {
-    opacity: 1,
-    filter: "grayscale(0%) contrast(1) blur(0px)",
-    duration: PHOTO.duration,
-    ease: EASE,
+function revealText(
+  element: HTMLElement,
+  { duration, blur }: { duration: number; blur: number },
+  delay: number,
+  onFinish: () => void,
+) {
+  gsap.fromTo(element, blurred(blur), {
+    ...focused(duration),
     delay,
     clearProps: "opacity,filter",
     onComplete: onFinish,
   });
 }
 
-function softPhoto(): gsap.TweenVars {
-  return {
-    opacity: PHOTO.opacity,
-    filter: `grayscale(100%) contrast(1.1) blur(${PHOTO.blur}px)`,
-  };
+function revealPhoto(photo: HTMLElement, delay: number, onFinish: () => void) {
+  gsap.fromTo(
+    photo,
+    {
+      opacity: 0,
+      filter: `grayscale(100%) contrast(1.1) blur(${PHOTO.blur}px)`,
+    },
+    {
+      opacity: 1,
+      filter: "grayscale(0%) contrast(1) blur(0px)",
+      duration: PHOTO.duration,
+      ease: EASE,
+      delay,
+      clearProps: "opacity,filter",
+      onComplete: onFinish,
+    },
+  );
 }
 
 function blurred(radius: number): gsap.TweenVars {
