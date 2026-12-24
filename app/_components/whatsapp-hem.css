@@ -1,15 +1,18 @@
 @layer components {
   .whatsapp-hem {
+    --cotton: #efe7d8;
+    --chalk: #2f5d8c;
+
     position: absolute;
     right: 0;
     bottom: 0;
     z-index: 3;
-    color: var(--obsidian);
+    color: var(--chalk);
     text-decoration: none;
     outline: none;
     -webkit-tap-highlight-color: transparent;
 
-    svg {
+    .cloth {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -32,49 +35,93 @@
     }
 
     .flap {
-      fill: var(--pure-white);
+      fill: var(--cotton); /* until the weave has loaded */
       filter: drop-shadow(-3px -2px 8px rgba(0, 0, 0, 0.55));
     }
 
-    .crease {
+    .crease,
+    .soft-crease {
       fill: none;
-      stroke: #000;
+      stroke: #2a1a08;
       stroke-width: 12px;
-      opacity: 0.16;
+      opacity: 0.17;
       filter: blur(7px);
     }
 
-    .stitch {
-      fill: none;
-      stroke: var(--pin-orange);
-      stroke-width: 1.5px;
-      stroke-dasharray: 8 5;
+    .soft-crease {
+      stroke-width: 9px;
+      opacity: 0.13;
     }
 
-    .print {
+    .thread,
+    .thread-shadow,
+    .thread-shine {
+      fill: none;
+      stroke: var(--pin-orange);
+      stroke-width: 2px;
+      stroke-linecap: round;
+    }
+
+    .thread-shadow {
+      stroke: rgba(42, 21, 5, 0.5);
+      transform: translate(0.6px, 1.3px);
+    }
+
+    .thread-shine {
+      stroke: rgba(255, 192, 156, 0.75);
+      stroke-width: 0.6px;
+      transform: translate(-0.2px, -0.45px);
+    }
+
+    .chalk-mark,
+    .underline path {
+      fill: none;
+      stroke: var(--chalk);
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+    }
+
+    .writing {
       position: absolute;
       inset: 0;
+    }
+
+    /* Only the clip around it changes while folding, so the grain is drawn once. */
+    .chalk {
+      position: absolute;
+      top: 42px;
+      left: 42px;
+      width: 160px;
+      height: 62px;
       white-space: nowrap;
     }
 
     .title,
-    .micro-caps {
+    .micro-caps,
+    .underline {
       position: absolute;
-      left: 32px;
+      left: 0;
     }
 
     .title {
-      top: 33px;
+      top: 0;
       font-family: var(--font-display);
-      font-size: 29px;
-      font-weight: 400;
+      font-size: 30px;
+      font-weight: 500;
       line-height: 1;
     }
 
     .micro-caps {
-      top: 73px;
+      top: 38px;
       font-weight: 500;
       line-height: 1.4;
+    }
+
+    .underline {
+      top: 53px;
+      width: 94px;
+      height: 7px;
+      overflow: visible;
     }
   }
 
@@ -85,18 +132,21 @@
 
   @media (max-width: 600px) {
     .whatsapp-hem {
-      .title,
-      .micro-caps {
-        left: 28px;
+      .chalk {
+        top: 34px;
+        left: 34px;
       }
 
       .title {
-        top: 28px;
         font-size: 24px;
       }
 
       .micro-caps {
-        top: 61px;
+        top: 31px;
+      }
+
+      .underline {
+        top: 46px;
       }
     }
   }
