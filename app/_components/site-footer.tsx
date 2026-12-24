@@ -11,6 +11,12 @@ const LONDON: Country = { code: "GB", name: "London", lat: 51.5, lng: -0.1 };
 const KARACHI: Country = { code: "PK-SD", name: "Karachi", lat: 24.86, lng: 67.0 };
 const ISLAMABAD: Country = { code: "PK-IS", name: "Islamabad", lat: 33.69, lng: 73.05 };
 
+const FULLY_BOOKED_CODES = new Set([ISLAMABAD.code]);
+
+function availability(code: string) {
+  return FULLY_BOOKED_CODES.has(code) ? "Fully booked" : "Taking orders";
+}
+
 const LISTED_LOCATIONS = [LAHORE, LONDON, KARACHI, ISLAMABAD];
 /** West to east, so the globe turns the way the names run. */
 const GLOBE_LOCATIONS = [LONDON, KARACHI, ISLAMABAD, LAHORE];
@@ -33,12 +39,13 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
       <div className="footer-stage">
-        <div className="footer-cities" role="group" aria-label="Taking orders in">
+        <div className="footer-cities" role="group" aria-label="Our cities">
           {LISTED_LOCATIONS.map(({ code, name }) => (
             <button
               key={code}
               type="button"
               className="footer-city"
+              aria-label={`${name}, ${availability(code).toLowerCase()}`}
               aria-pressed={code === locationCode}
               onClick={() => setLocationCode(code)}
             >
@@ -51,7 +58,7 @@ export function SiteFooter() {
           value={locationCode}
           onValueChange={setLocationCode}
         />
-        <PinThread cityCode={locationCode} tag="Taking orders" />
+        <PinThread cityCode={locationCode} tag={availability(locationCode)} />
       </div>
       <div className="footer-links">
         <div className="footer-col">
