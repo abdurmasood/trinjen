@@ -6,7 +6,9 @@ export function Consultation() {
     <section className="consultation" id="consultation">
       <h2>
         <a href={BOOKING_HREF} className="consultation-link">
-          <span className="consultation-part">Book a Consultation</span>
+          <span className="consultation-part">
+            <span className="consultation-label">Book a Consultation</span>
+          </span>
           <span className="consultation-part arrow" aria-hidden="true">
             <svg viewBox="0 0 16 8" fill="none" stroke="currentColor">
               <path
