@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import type { Country } from "@/components/fabricui/globe";
 import { FooterGlobe } from "./footer-globe";
@@ -18,11 +19,11 @@ function FooterHeading({ children }: { children: ReactNode }) {
   return <div className="micro-caps mb-[8px] text-(--fabric-text-mid)">{children}</div>;
 }
 
-function FooterLink({ children }: { children: ReactNode }) {
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href="#" className="micro-caps nav-link">
+    <Link href={href} className="micro-caps nav-link">
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -55,13 +56,13 @@ export function SiteFooter() {
       <div className="footer-links">
         <div className="footer-col">
           <FooterHeading>Inquiries</FooterHeading>
-          <FooterLink>commission@trinjen.com</FooterLink>
-          <FooterLink>press@trinjen.com</FooterLink>
+          <FooterLink href="mailto:help@trinjen.com">help@trinjen.com</FooterLink>
+          <FooterLink href="mailto:press@trinjen.com">press@trinjen.com</FooterLink>
         </div>
         <div className="footer-col">
           <FooterHeading>Legal</FooterHeading>
-          <FooterLink>Terms of Service</FooterLink>
-          <FooterLink>Privacy Policy</FooterLink>
+          <FooterLink href="/terms">Terms of Service</FooterLink>
+          <FooterLink href="/privacy">Privacy Policy</FooterLink>
           <div className="micro-caps">© 2024 Trinjen By Saima</div>
         </div>
       </div>

@@ -1,0 +1,52 @@
+@layer components {
+  .legal-page {
+    max-width: calc(680px + 2 * var(--space-lg));
+    margin: 0 auto;
+    padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .legal-page h1 {
+    margin-bottom: var(--space-sm);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+
+  .legal-page h2 {
+    margin: var(--space-lg) 0 var(--space-sm);
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    line-height: 1.15;
+  }
+
+  .legal-page :is(p, ul) + :is(p, ul) { margin-top: var(--space-sm); }
+
+  .legal-page ul {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+
+  .legal-page li + li { margin-top: var(--space-micro); }
+
+  /* The heaviest Cormorant weight the site loads. */
+  .legal-page strong { font-weight: 500; }
+
+  .legal-page a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .legal-page a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  @media (max-width: 600px) {
+    .legal-page { padding-inline: var(--space-md); }
+  }
+}
