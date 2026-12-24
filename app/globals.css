@@ -119,15 +119,12 @@
     --hero-line-size: 6.5vw;
 
     position: relative;
-    height: 100svh; /* so a phone's toolbar can't cover the bottom corner */
+    height: 100svh; /* so a phone's toolbar can't cover the button */
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     background-color: var(--obsidian);
-    /* The margin lets the hem's white page cover the hero's edge when that
-       falls between two pixels, where a dark line would show otherwise. */
     overflow: clip;
-    overflow-clip-margin: 1px;
   }
 
   .hero-panel {

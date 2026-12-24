@@ -2,7 +2,7 @@ import Image from "next/image";
 import mehndi from "@/public/images/hero/mehndi.jpg";
 import mirror from "@/public/images/hero/mirror.jpg";
 import tikka from "@/public/images/hero/tikka.jpg";
-import { WhatsappHem } from "@/app/_components/whatsapp-hem";
+import { WhatsappButton } from "@/app/_components/whatsapp-button";
 
 // Stand-ins until there is hero footage again; HeroVideo is kept for that.
 // Phones only show the middle one, so the others ask for the smallest file there.
@@ -37,7 +37,7 @@ export function Hero() {
       <h1 className="hero-line">
         <span>Couture,</span> <span>unhurried.</span>
       </h1>
-      <WhatsappHem />
+      <WhatsappButton />
     </header>
   );
 }
