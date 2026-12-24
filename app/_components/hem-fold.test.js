@@ -16,6 +16,10 @@ describe("foldHem", () => {
     expect(fold.page.startsWith(sharedFold)).toBe(true);
   });
 
+  test("runs the page past the hero's edges, so part-pixel sizes leave no dark line", () => {
+    expect(foldHem(287.37).page).toContain("L0 289.4L289.4 289.4L289.4 0Z");
+  });
+
   test("leaves out the stitching while the fold is too small for it", () => {
     expect(foldHem(89).stitch).toBe("");
     expect(foldHem(90).stitch).not.toBe("");
