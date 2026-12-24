@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { foldHem, HEM_SIZES } from "./hem-fold";
+import { foldHem, HEM_SIZES, hemSizeAtScroll } from "./hem-fold";
 import { whatsappLink } from "./whatsapp-link";
 
 // Measured in the browser: right and bottom edges of the title, the small text
@@ -42,6 +42,25 @@ describe("foldHem", () => {
     for (const [right, bottom] of CHALK_CORNERS[screen]) {
       expect(right + bottom).toBeLessThan(HEM_SIZES[screen].rest);
     }
+  });
+});
+
+describe("hemSizeAtScroll", () => {
+  test("leaves the hem as it is at the top of the page", () => {
+    expect(hemSizeAtScroll(280, 0, 800)).toBe(280);
+  });
+
+  test("folds it in step with scrolling, and shuts it at 35% of the hero", () => {
+    expect(hemSizeAtScroll(280, 140, 800)).toBeCloseTo(140);
+    expect(hemSizeAtScroll(280, 280, 800)).toBe(0);
+  });
+
+  test("keeps it shut further down, even when hovered", () => {
+    expect(hemSizeAtScroll(HEM_SIZES.desktop.open, 2000, 800)).toBe(0);
+  });
+
+  test("doesn't grow it when a phone bounces past the top", () => {
+    expect(hemSizeAtScroll(236, -60, 800)).toBe(236);
   });
 });
 

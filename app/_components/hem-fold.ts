@@ -4,6 +4,8 @@ export const HEM_SIZES = {
   phone: { rest: 236, open: 266 },
 };
 
+/** How much of the hero has scrolled away when the hem is folded shut. */
+const SHUT_AT = 0.35;
 /** Past the hero's edges, which clip it; otherwise sizes between two pixels show the dark hero there. */
 const PAGE_BLEED = 2;
 const EDGE_STEP = 4;
@@ -20,6 +22,12 @@ export type HemFold = {
   nearShadow: string;
   farShadow: string;
 };
+
+/** What is left of a hem of `size` once the page has scrolled; shut, it stays at 0. */
+export function hemSizeAtScroll(size: number, scrolled: number, heroHeight: number) {
+  const shut = Math.min(Math.max(scrolled / (heroHeight * SHUT_AT), 0), 1);
+  return size * (1 - shut);
+}
 
 /**
  * Outlines of a corner turned back by `size`. The origin is the tip of the

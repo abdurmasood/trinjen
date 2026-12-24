@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { foldHem, HEM_SIZES } from "./hem-fold";
+import { useLenis } from "lenis/react";
+import { foldHem, HEM_SIZES, hemSizeAtScroll } from "./hem-fold";
 import { whatsappLink } from "./whatsapp-link";
 import "./whatsapp-hem.css";
 
@@ -11,6 +12,7 @@ gsap.registerPlugin(useGSAP);
 
 const OPENING_SECONDS = 1.3;
 const HOVER_SECONDS = 0.65;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 /** The hero's bottom-right corner, turned back like cotton on a tailor's table; opens WhatsApp. */
 export function WhatsappHem() {
@@ -19,16 +21,27 @@ export function WhatsappHem() {
   // Rendered at rest, so that it also works before or without scripts.
   const [size, setSize] = useState(HEM_SIZES.desktop.rest);
   const fold = foldHem(size);
+  // The size before scrolling folds it shut. Only this is animated, so nothing can reopen a shut hem.
+  const unscrolledRef = useRef({ size: HEM_SIZES.desktop.rest });
+
+  const draw = useCallback(() => {
+    const hero = linkRef.current?.parentElement;
+    if (!hero) return;
+    const scrolled = window.matchMedia(REDUCED_MOTION).matches ? 0 : window.scrollY;
+    setSize(hemSizeAtScroll(unscrolledRef.current.size, scrolled, hero.clientHeight));
+  }, []);
+
+  useLenis(draw);
 
   useGSAP(() => {
     const link = linkRef.current;
     if (!link) return;
 
     const phone = window.matchMedia("(max-width: 600px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia(REDUCED_MOTION);
     const sizes = () => (phone.matches ? HEM_SIZES.phone : HEM_SIZES.desktop);
-    const current = { size: sizes().rest };
-    const draw = () => setSize(current.size);
+    const current = unscrolledRef.current;
+    current.size = sizes().rest;
     const foldTo = (target: number, seconds: number) => {
       gsap.to(current, {
         size: target,
@@ -56,6 +69,7 @@ export function WhatsappHem() {
     link.addEventListener("focus", liftOnKeyboardFocus);
     link.addEventListener("blur", settle);
     phone.addEventListener("change", settle);
+    window.addEventListener("resize", draw);
     return () => {
       link.removeEventListener("animationend", open);
       link.removeEventListener("pointerenter", lift);
@@ -63,6 +77,7 @@ export function WhatsappHem() {
       link.removeEventListener("focus", liftOnKeyboardFocus);
       link.removeEventListener("blur", settle);
       phone.removeEventListener("change", settle);
+      window.removeEventListener("resize", draw);
       gsap.killTweensOf(current);
     };
   });
@@ -75,6 +90,7 @@ export function WhatsappHem() {
       rel="noopener noreferrer"
       className="whatsapp-hem"
       style={{ width: size, height: size }}
+      inert={size === 0}
     >
       <svg className="cloth" aria-hidden="true" focusable="false">
         <defs>
