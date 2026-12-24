@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { COMMISSIONS } from "../commissions";
 import "./commission.css";
 
@@ -20,7 +21,35 @@ export async function generateMetadata({
   return commission ? { title: `Trinjen By Saima | ${commission.client}` } : {};
 }
 
-export default async function CommissionPage({ params }: CommissionPageProps) {
+// The slug is read inside the boundary so every commission link can share one
+// prefetched shell. generateStaticParams alone doesn't allow that.
+export default function CommissionPage({ params }: CommissionPageProps) {
+  return (
+    <Suspense fallback={<CommissionSkeleton />}>
+      <CommissionArticle params={params} />
+    </Suspense>
+  );
+}
+
+function CommissionSkeleton() {
+  return (
+    <div className="commission-page commission-skeleton">
+      <p className="sr-only">Loading commission</p>
+      <div className="commission-header" aria-hidden="true">
+        <div className="commission-lettering">
+          <span>&nbsp;</span>
+          <span>&nbsp;</span>
+        </div>
+        <p>&nbsp;</p>
+      </div>
+      <div className="commission-photo commission-lead" />
+    </div>
+  );
+}
+
+async function CommissionArticle({
+  params,
+}: Pick<CommissionPageProps, "params">) {
   const { slug } = await params;
   const index = COMMISSIONS.findIndex((item) => item.slug === slug);
   if (index === -1) notFound();

@@ -82,6 +82,25 @@
     line-height: 1.1;
   }
 
+  /* Keeps the footer off screen until the commission arrives. */
+  .commission-skeleton {
+    min-height: 100vh;
+  }
+
+  .commission-skeleton .commission-lettering span,
+  .commission-skeleton .commission-header p {
+    background-color: rgb(17 17 17 / 0.08);
+  }
+
+  .commission-skeleton .commission-lettering span {
+    width: 1.8em;
+    clip-path: inset(0.05em 0);
+  }
+
+  .commission-skeleton .commission-header p {
+    width: 10em;
+  }
+
   @media (max-width: 900px) {
     .commission-gallery {
       grid-template-columns: 1fr;
