@@ -1,8 +1,5 @@
-/**
- * The business number with its country code, digits only.
- * TODO: add before launch. Without it, WhatsApp asks the visitor who to message.
- */
-const WHATSAPP_NUMBER = "";
+/** The business number with its country code, digits only, as wa.me requires. */
+const WHATSAPP_NUMBER = "923354445551";
 
 const OPENING_MESSAGE = "Hello Trinjen, I would like to talk about a commission.";
 
