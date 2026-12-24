@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
+import { ManifestoSignature } from "./manifesto-signature";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -27,12 +28,18 @@ export function ManifestoReveal({ children }: ManifestoRevealProps) {
 function RevealOnce({ children }: ManifestoRevealProps) {
   const pageRef = useRef<HTMLElement>(null);
   const leaveTimerRef = useRef<number | undefined>(undefined);
+  const [isReadyToSign, setIsReadyToSign] = useState(false);
 
   useGSAP(
     (context) => {
       window.clearTimeout(leaveTimerRef.current);
       const page = pageRef.current;
-      if (!page || page.dataset.reveal === "done") return;
+      if (!page) return;
+      const allowSigning = () => setIsReadyToSign(true);
+      if (page.dataset.reveal === "done") {
+        allowSigning();
+        return;
+      }
 
       let isActive = true;
       let stopObserving: (() => void) | undefined;
@@ -41,7 +48,7 @@ function RevealOnce({ children }: ManifestoRevealProps) {
       document.fonts.ready.then(() => {
         if (!isActive) return;
         context.add(() => {
-          stopObserving = startReveal(page, context);
+          stopObserving = startReveal(page, context, allowSigning);
         });
       });
 
@@ -63,18 +70,21 @@ function RevealOnce({ children }: ManifestoRevealProps) {
   return (
     <main ref={pageRef} className="manifesto-page" data-reveal="pending">
       {children}
+      <ManifestoSignature isReady={isReadyToSign} />
     </main>
   );
 }
 
-function startReveal(page: HTMLElement, context: gsap.Context) {
+function startReveal(page: HTMLElement, context: gsap.Context, onSignatureTurn: () => void) {
   const title = page.querySelector<HTMLElement>(".manifesto-title");
   const blocks = gsap.utils.toArray<HTMLElement>(".manifesto-content > *", page);
+  const signature = page.querySelector<HTMLElement>(".manifesto-signature");
 
   // Already visible means reduced motion, or the CSS fallback beat a slow
   // script. Hiding text the visitor can already read would be worse than no reveal.
   if (!title || getComputedStyle(title).opacity === "1") {
     page.dataset.reveal = "done";
+    onSignatureTurn();
     return;
   }
 
@@ -92,9 +102,10 @@ function startReveal(page: HTMLElement, context: gsap.Context) {
   });
   page.dataset.reveal = "running";
 
-  // Blocks take turns, so lines never reveal out of order. Only blocks on screen
-  // get a turn: one scrolled past must not hold up the text being read.
-  const unrevealed = [...blocks];
+  // Blocks take turns, so lines never reveal out of order, and the signature comes
+  // in as if it were the next line. Only what is on screen gets a turn: a block
+  // scrolled past must not hold up the text being read.
+  const unrevealed = signature ? [...blocks, signature] : [...blocks];
   const onScreen = new Set<Element>();
   let current: HTMLElement | undefined;
   let turn: gsap.core.Tween | undefined = gsap.delayedCall(FIRST_LINE_DELAY, revealNext);
@@ -104,6 +115,10 @@ function startReveal(page: HTMLElement, context: gsap.Context) {
     current = unrevealed.find((block) => onScreen.has(block));
     if (!current) return;
     unrevealed.splice(unrevealed.indexOf(current), 1);
+    if (current === signature) {
+      onSignatureTurn();
+      return;
+    }
     const lineCount = revealLines(current, finish);
     turn = gsap.delayedCall(lineCount * LINE.stagger, revealNext);
   }
@@ -122,7 +137,7 @@ function startReveal(page: HTMLElement, context: gsap.Context) {
     },
     { rootMargin: "0px 0px -10% 0px" },
   );
-  blocks.forEach((block) => observer.observe(block));
+  unrevealed.forEach((block) => observer.observe(block));
 
   return () => observer.disconnect();
 }
