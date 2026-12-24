@@ -162,7 +162,7 @@
   .hero-still {
     object-fit: cover;
     object-position: 58% 50%;
-    filter: grayscale(100%) contrast(1.2) brightness(0.8);
+    filter: contrast(1.2) brightness(0.8);
   }
 
   .hero-line {
