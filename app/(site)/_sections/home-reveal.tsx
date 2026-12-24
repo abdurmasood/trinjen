@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
+import { drawConsultation } from "./consultation-drawing";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -15,8 +16,10 @@ const LINE = { duration: 0.57, blur: 8 };
 const THREAD = { duration: 0.64, ease: "power2.inOut", delay: 0.23 };
 // The starting blur and opacity are repeated in globals.css for the first paint.
 const PHOTO = { duration: 1, blur: 12, opacity: 0.55, stagger: 0.11, threshold: 0.2 };
-const CONSULTATION = { stagger: 0.1, threshold: 0.2 };
 const ROOT_MARGIN = "0px 0px -12% 0px";
+// Waits for the whole button. Above the screen counts as seen, so jumping to the
+// end of the page can't leave a blank. Just under 1 allows for fractional sizes.
+const CONSULTATION = { threshold: 0.99, rootMargin: "9999px 0px -10% 0px" };
 
 type HomeRevealProps = { children: ReactNode };
 
@@ -108,17 +111,39 @@ function startReveal(root: HTMLElement, context: gsap.Context) {
   gsap.set(photos, softPhoto());
   root.dataset.reveal = "running";
 
+  const consultationObserver = whenSeen(
+    context,
+    consultation,
+    CONSULTATION.threshold,
+    CONSULTATION.rootMargin,
+    (element) => drawConsultation(element, () => finish(element)),
+  );
+  // Tabbing may not scroll the button far enough to be seen, and focus must
+  // never rest on something invisible.
+  const showFocused = ({ currentTarget }: FocusEvent) => {
+    const element = currentTarget as HTMLElement;
+    consultationObserver.unobserve(element);
+    gsap.set(element, { clearProps: "opacity" });
+    finish(element);
+  };
+  consultation.forEach((element) =>
+    element.addEventListener("focus", showFocused),
+  );
+
   const observers = [
     observeTeaser(context, paragraph, link, finish),
-    whenSeen(context, photos, PHOTO.threshold, (photo, order) =>
+    whenSeen(context, photos, PHOTO.threshold, ROOT_MARGIN, (photo, order) =>
       revealPhoto(photo, order * PHOTO.stagger, () => finish(photo)),
     ),
-    whenSeen(context, consultation, CONSULTATION.threshold, (element, order) =>
-      revealWhole(element, order * CONSULTATION.stagger, () => finish(element)),
-    ),
+    consultationObserver,
   ];
 
-  return () => observers.forEach((observer) => observer.disconnect());
+  return () => {
+    observers.forEach((observer) => observer.disconnect());
+    consultation.forEach((element) =>
+      element.removeEventListener("focus", showFocused),
+    );
+  };
 }
 
 function observeTeaser(
@@ -131,7 +156,7 @@ function observeTeaser(
   let linkStartsAt = 0;
 
   // One observer for both, so the paragraph is always handled first.
-  return whenSeen(context, [paragraph, link], 0, (element) => {
+  return whenSeen(context, [paragraph, link], 0, ROOT_MARGIN, (element) => {
     if (element === paragraph) {
       const lineCount = revealLines(paragraph, () => onFinish(paragraph));
       linkStartsAt = performance.now() + lineCount * TEASER.stagger * 1000;
@@ -142,12 +167,16 @@ function observeTeaser(
   });
 }
 
-/** Runs once per element. `order` counts elements that appear together. */
+/**
+ * Runs once per element. `order` counts elements that appear together. If
+ * `onSeen` returns a function, the context runs it when the page is left.
+ */
 function whenSeen(
   context: gsap.Context,
   elements: HTMLElement[],
   threshold: number,
-  onSeen: (element: HTMLElement, order: number) => void,
+  rootMargin: string,
+  onSeen: (element: HTMLElement, order: number) => void | (() => void),
 ) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -157,7 +186,7 @@ function whenSeen(
         context.add(() => onSeen(target as HTMLElement, order));
       });
     },
-    { rootMargin: ROOT_MARGIN, threshold },
+    { rootMargin, threshold },
   );
   elements.forEach((element) => observer.observe(element));
   return observer;
@@ -215,15 +244,6 @@ function revealPhoto(photo: HTMLElement, delay: number, onFinish: () => void) {
     filter: "grayscale(0%) contrast(1) blur(0px)",
     duration: PHOTO.duration,
     ease: EASE,
-    delay,
-    clearProps: "opacity,filter",
-    onComplete: onFinish,
-  });
-}
-
-function revealWhole(element: HTMLElement, delay: number, onFinish: () => void) {
-  gsap.fromTo(element, blurred(LINE.blur), {
-    ...focused(LINE.duration),
     delay,
     clearProps: "opacity,filter",
     onComplete: onFinish,

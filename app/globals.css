@@ -403,6 +403,7 @@
   }
 
   .consultation-link {
+    position: relative;
     display: flex;
     border: 1px solid var(--obsidian);
     font-family: var(--font-display);
@@ -447,6 +448,21 @@
     width: 45%;
   }
 
+  /* While the entrance draws the box, its lines stand in for the borders and the
+     fill waits: see consultation-drawing.ts. */
+  .consultation-lines {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--obsidian);
+  }
+
+  .consultation-link[data-drawing],
+  .consultation-link[data-drawing] .arrow {
+    border-color: transparent;
+  }
+
   /* Hover only where it exists, so taps don't leave it stuck on. */
   @media (hover: hover) {
     .nav-link:hover {
@@ -470,22 +486,22 @@
       filter: grayscale(60%);
     }
 
-    .consultation-link:hover .consultation-part {
+    .consultation-link:not([data-drawing]):hover .consultation-part {
       color: var(--pure-white);
     }
 
-    .consultation-link:hover .consultation-part::before {
+    .consultation-link:not([data-drawing]):hover .consultation-part::before {
       clip-path: inset(0);
     }
   }
 
   /* Without hover, the fill answers a press instead. */
   @media (hover: none) {
-    .consultation-link:active .consultation-part {
+    .consultation-link:not([data-drawing]):active .consultation-part {
       color: var(--pure-white);
     }
 
-    .consultation-link:active .consultation-part::before {
+    .consultation-link:not([data-drawing]):active .consultation-part::before {
       clip-path: inset(0);
     }
   }
@@ -539,6 +555,12 @@
       .hero-line span {
       opacity: 0;
       animation: none;
+    }
+
+    /* A fill already showing must vanish with the borders, not drain away. */
+    .consultation-link[data-drawing] .consultation-part,
+    .consultation-link[data-drawing] .consultation-part::before {
+      transition: none;
     }
 
     /* The reveal animates these itself, and a transition would fight it. */
