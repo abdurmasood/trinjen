@@ -21,7 +21,10 @@ export const COMMISSIONS: Commission[] = [
     occasion: "Bridal",
     technique: "Zardozi",
     lettering: ["Zar", "do", "zi"],
-    photo: { src: "/images/hero/lace.jpg", alt: "Placeholder photo" },
+    photo: {
+      src: "/images/commissions/bride-in-pink-with-henna.jpg",
+      alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
+    },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
@@ -37,7 +40,10 @@ export const COMMISSIONS: Commission[] = [
     occasion: "Evening",
     technique: "Kundan",
     lettering: ["Kun", "dan"],
-    photo: { src: "/images/hero/bride.jpg", alt: "Placeholder photo" },
+    photo: {
+      src: "/images/commissions/bride-seated-with-bangles.jpg",
+      alt: "Seated bride in an embroidered orange and plum dupatta, with gold bangles",
+    },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
