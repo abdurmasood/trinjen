@@ -739,9 +739,15 @@
     .footer-links { grid-template-columns: 1fr; }
   }
 
-  @media (max-width: 600px) {
-    .hero { --hero-line-size: 11.5vw; grid-template-columns: 1fr; }
+  /* Phones and upright tablets: three panels would be slivers, and one photo
+     fits the screen's shape. Same condition as the sizes in hero.tsx. */
+  @media (max-width: 600px), (max-width: 1100px) and (orientation: portrait) {
+    .hero { --hero-line-size: 9vw; grid-template-columns: 1fr; }
     .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { --hero-line-size: 11.5vw; }
 
     .micro-caps { font-size: 12px; }
 
