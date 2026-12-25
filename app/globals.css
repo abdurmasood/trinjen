@@ -736,7 +736,6 @@
     .hero-title-overlay .stacked-title {
       font-size: 25vw;
     }
-    .footer-links { grid-template-columns: 1fr; }
   }
 
   /* Phones and upright tablets: three panels would be slivers, and one photo
@@ -748,6 +747,7 @@
 
   @media (max-width: 600px) {
     .hero { --hero-line-size: 11.5vw; }
+    .footer-links { grid-template-columns: 1fr; }
 
     .micro-caps { font-size: 12px; }
 
