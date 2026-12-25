@@ -38,6 +38,10 @@ export const COMMISSIONS: Commission[] = [
         src: "/images/commissions/bride-in-pink-twirling.jpg",
         alt: "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
       },
+      {
+        src: "/images/commissions/bride-in-pink-under-veil.jpg",
+        alt: "Bride and groom close together under a sheer pink veil",
+      },
     ],
   },
   {
