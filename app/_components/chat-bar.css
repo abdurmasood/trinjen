@@ -1,3 +1,6 @@
+/* Same order as Tailwind's, in case this file loads before globals.css. */
+@layer theme, base, components, utilities;
+
 @layer components {
   .chat-bar { display: none; }
 
