@@ -59,6 +59,12 @@
     text-align-last: justify;
   }
 
+  /* Justifying a column this narrow leaves uneven gaps between words. */
+  @media (max-width: 600px) {
+    .manifesto-content p { text-align: left; }
+    .manifesto-content p .manifesto-line:not(:last-child) { text-align-last: auto; }
+  }
+
   .manifesto-signature {
     width: min(380px, 100%);
     margin-top: calc(2 * var(--space-lg));
