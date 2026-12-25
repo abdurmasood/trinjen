@@ -745,10 +745,8 @@
     .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
   }
 
-  @media (max-width: 600px) {
-    .hero { --hero-line-size: 11.5vw; }
-    .footer-links { grid-template-columns: 1fr; }
-
+  /* Fingers need bigger targets, on tablets as well as phones. */
+  @media (max-width: 600px), (pointer: coarse) {
     .micro-caps { font-size: 12px; }
 
     /* Small links answer taps beyond their text, up to about 44px tall. */
@@ -762,6 +760,11 @@
 
     .footer-col { gap: 26px; }
     .footer-city { padding-block: 14px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { --hero-line-size: 11.5vw; }
+    .footer-links { grid-template-columns: 1fr; }
 
     /* Sized to keep the label on one line from 320px up. */
     .consultation-link {
