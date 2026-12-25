@@ -1,6 +1,6 @@
 @layer components {
   .manifesto-page {
-    padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) var(--space-xl);
+    padding: calc(var(--nav-height) + var(--space-xl)) var(--page-gutter) var(--space-xl);
     display: flex;
     flex-direction: column;
     align-items: center;

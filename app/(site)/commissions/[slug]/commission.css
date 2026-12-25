@@ -2,7 +2,7 @@
   .commission-page {
     max-width: 1600px;
     margin: 0 auto;
-    padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) 0;
+    padding: calc(var(--nav-height) + var(--space-xl)) var(--page-gutter) 0;
     font-family: var(--font-display);
   }
 
