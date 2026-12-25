@@ -10,3 +10,7 @@ test("the WhatsApp link carries the message", () => {
 test("the WhatsApp link names who to message, digits only", () => {
   expect(new URL(whatsappLink()).pathname).toMatch(/^\/[1-9]\d{7,14}$/);
 });
+
+test("the WhatsApp link opens an empty chat when no message is given", () => {
+  expect(new URL(whatsappLink()).search).toBe("");
+});
