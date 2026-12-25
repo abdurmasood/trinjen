@@ -46,7 +46,7 @@ export const COMMISSIONS: Commission[] = [
   },
   {
     slug: "client-two",
-    client: "Client Two",
+    client: "Ayesha Masood",
     occasion: "Evening",
     technique: "Kundan",
     lettering: ["Kun", "dan"],
