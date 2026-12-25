@@ -1,11 +1,18 @@
-const BOOKING_HREF =
-  "mailto:commission@trinjen.com?subject=Appointment%20request";
+import { whatsappLink } from "@/app/_components/whatsapp-link";
+
+const BOOKING_MESSAGE = "Hello Trinjen, I would like to book an appointment.";
 
 export function Consultation() {
   return (
     <section className="consultation" id="consultation">
       <h2>
-        <a href={BOOKING_HREF} className="consultation-link">
+        <a
+          href={whatsappLink(BOOKING_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="consultation-link"
+          aria-label="Book an Appointment on WhatsApp"
+        >
           <span className="consultation-part">
             <span className="consultation-label">Book an Appointment</span>
           </span>
