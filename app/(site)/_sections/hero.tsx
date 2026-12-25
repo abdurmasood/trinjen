@@ -5,14 +5,18 @@ import seatedWithHenna from "@/public/images/hero/bride-seated-with-henna.jpg";
 import { WhatsappButton } from "@/app/_components/whatsapp-button";
 
 // Stand-ins until there is hero footage again; HeroVideo is kept for that.
-// Phones only show the middle one, so the others ask for the smallest file there.
+// Phones and upright tablets only show the middle one, so the others ask for the
+// smallest file there. Same condition as the hero's in globals.css.
+const heroSizes = (onePanel: string, threePanels: string) =>
+  `(max-width: 600px) ${onePanel}, (max-width: 1100px) and (orientation: portrait) ${onePanel}, ${threePanels}`;
+
 const HERO_STILLS = [
   // Landscape, so filling the panel's height makes it 1.5x as wide as the screen is tall.
-  { image: portraitFromAbove, sizes: "(max-width: 600px) 1px, 150vh" },
-  { image: seatedBelowMirror, sizes: "(max-width: 600px) 100vw, 34vw", isMain: true },
+  { image: portraitFromAbove, sizes: heroSizes("1px", "150vh") },
+  { image: seatedBelowMirror, sizes: heroSizes("100vw", "34vw"), isMain: true },
   {
     image: seatedWithHenna,
-    sizes: "(max-width: 600px) 1px, 34vw",
+    sizes: heroSizes("1px", "34vw"),
     position: "10% 50%", // she sits left of centre; keeps both hands in frame
   },
 ];

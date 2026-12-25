@@ -736,13 +736,17 @@
     .hero-title-overlay .stacked-title {
       font-size: 25vw;
     }
-    .footer-links { grid-template-columns: 1fr; }
   }
 
-  @media (max-width: 600px) {
-    .hero { --hero-line-size: 11.5vw; grid-template-columns: 1fr; }
+  /* Phones and upright tablets: three panels would be slivers, and one photo
+     fits the screen's shape. Same condition as the sizes in hero.tsx. */
+  @media (max-width: 600px), (max-width: 1100px) and (orientation: portrait) {
+    .hero { --hero-line-size: 9vw; grid-template-columns: 1fr; }
     .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
+  }
 
+  /* Fingers need bigger targets, on tablets as well as phones. */
+  @media (max-width: 600px), (pointer: coarse) {
     .micro-caps { font-size: 12px; }
 
     /* Small links answer taps beyond their text, up to about 44px tall. */
@@ -756,6 +760,11 @@
 
     .footer-col { gap: 26px; }
     .footer-city { padding-block: 14px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { --hero-line-size: 11.5vw; }
+    .footer-links { grid-template-columns: 1fr; }
 
     /* Sized to keep the label on one line from 320px up. */
     .consultation-link {
