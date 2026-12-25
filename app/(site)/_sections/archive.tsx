@@ -4,7 +4,7 @@ import { COMMISSIONS } from "../commissions/commissions";
 export function Archive() {
   return (
     <section className="archive-section" id="commission">
-      <h2 className="archive-title">Trinjen Spotlight</h2>
+      <h2 className="archive-title">Client Spotlight</h2>
       <div className="archive-grid">
         {COMMISSIONS.map(({ slug, client, occasion, technique, photo }) => (
           <ArchiveCard
