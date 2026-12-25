@@ -756,6 +756,18 @@
 
     .footer-col { gap: 26px; }
     .footer-city { padding-block: 14px; }
+
+    /* Sized to keep the label on one line from 320px up. */
+    .consultation-link {
+      min-height: 64px;
+      font-size: clamp(1.25rem, 7.4vw, 2.25rem);
+      white-space: nowrap;
+    }
+
+    .consultation-part.arrow {
+      flex-basis: 52px;
+      min-width: 0;
+    }
   }
 }
 
