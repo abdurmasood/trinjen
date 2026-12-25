@@ -1,17 +1,17 @@
 import Image from "next/image";
-import mehndi from "@/public/images/hero/mehndi.jpg";
-import mirror from "@/public/images/hero/mirror.jpg";
-import tikka from "@/public/images/hero/tikka.jpg";
+import portraitFromAbove from "@/public/images/hero/bride-portrait-from-above.jpg";
+import seatedBelowMirror from "@/public/images/hero/bride-seated-below-mirror.jpg";
+import seatedWithHenna from "@/public/images/hero/bride-seated-with-henna.jpg";
 import { WhatsappButton } from "@/app/_components/whatsapp-button";
 
 // Stand-ins until there is hero footage again; HeroVideo is kept for that.
 // Phones only show the middle one, so the others ask for the smallest file there.
 const HERO_STILLS = [
   // Landscape, so filling the panel's height makes it 1.5x as wide as the screen is tall.
-  { image: tikka, sizes: "(max-width: 600px) 1px, 150vh" },
-  { image: mirror, sizes: "(max-width: 600px) 100vw, 34vw", isMain: true },
+  { image: portraitFromAbove, sizes: "(max-width: 600px) 1px, 150vh" },
+  { image: seatedBelowMirror, sizes: "(max-width: 600px) 100vw, 34vw", isMain: true },
   {
-    image: mehndi,
+    image: seatedWithHenna,
     sizes: "(max-width: 600px) 1px, 34vw",
     position: "10% 50%", // she sits left of centre; keeps both hands in frame
   },
