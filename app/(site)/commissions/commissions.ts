@@ -21,14 +21,27 @@ export const COMMISSIONS: Commission[] = [
     occasion: "Bridal",
     technique: "Zardozi",
     lettering: ["Zar", "do", "zi"],
-    photo: { src: "/images/hero/lace.jpg", alt: "Placeholder photo" },
+    photo: {
+      src: "/images/commissions/bride-in-pink-with-henna.jpg",
+      alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
+    },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
     ],
     gallery: [
-      { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
-      { src: "/images/hero/bride.jpg", alt: "Placeholder photo" },
+      {
+        src: "/images/commissions/bride-in-pink-close-up.jpg",
+        alt: "Close-up of the bride leaning on the groom, showing the embroidered dupatta and henna",
+      },
+      {
+        src: "/images/commissions/bride-in-pink-twirling.jpg",
+        alt: "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
+      },
+      {
+        src: "/images/commissions/bride-in-pink-under-veil.jpg",
+        alt: "Bride and groom close together under a sheer pink veil",
+      },
     ],
   },
   {
@@ -37,7 +50,10 @@ export const COMMISSIONS: Commission[] = [
     occasion: "Evening",
     technique: "Kundan",
     lettering: ["Kun", "dan"],
-    photo: { src: "/images/hero/bride.jpg", alt: "Placeholder photo" },
+    photo: {
+      src: "/images/commissions/bride-seated-with-bangles.jpg",
+      alt: "Seated bride in an embroidered orange and plum dupatta, with gold bangles",
+    },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",

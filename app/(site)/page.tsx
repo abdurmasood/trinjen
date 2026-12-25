@@ -1,3 +1,4 @@
+import { Archive } from "./_sections/archive";
 import { Consultation } from "./_sections/consultation";
 import { Hero } from "./_sections/hero";
 import { HomeEntrance } from "./_sections/home-entrance";
@@ -12,7 +13,7 @@ export default function HomePage() {
       </HomeEntrance>
       <HomeReveal>
         <Manifesto />
-        {/* The Spotlight (_sections/archive.tsx) goes here once it has real photos. */}
+        <Archive />
         <Consultation />
       </HomeReveal>
     </>
