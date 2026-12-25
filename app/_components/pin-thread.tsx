@@ -5,27 +5,21 @@ import { useEffect, useId, useRef, useState } from "react";
 /** From the pin's point to just above its ring; the pin is the same size at every width. */
 const PIN_HEIGHT = 30;
 
+type PinThreadProps = {
+  cityCode: string;
+  tag: string;
+  isPinDown: boolean;
+};
+
 /**
  * A stitched line from the chosen city's name down to its pin, and a tag beside
  * the pin. Sewn when the pin lands, gone while the globe is turning or dragged.
  * Sits beside the city buttons and the globe, inside their shared parent.
  */
-export function PinThread({ cityCode, tag }: { cityCode: string; tag: string }) {
+export function PinThread({ cityCode, tag, isPinDown }: PinThreadProps) {
   const svg = useRef<SVGSVGElement>(null);
   const maskId = useId();
-  const [isPinDown, setIsPinDown] = useState(false);
   const [thread, setThread] = useState({ cityCode: "", tag: "", path: "", pinX: 0, pinY: 0 });
-
-  // The globe loads late and announces landing only through this attribute.
-  useEffect(() => {
-    const stage = svg.current?.parentElement;
-    if (!stage) return;
-    const observer = new MutationObserver(() =>
-      setIsPinDown(stage.querySelector(".glb[data-settled]") !== null),
-    );
-    observer.observe(stage, { subtree: true, childList: true, attributeFilter: ["data-settled"] });
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const stage = svg.current?.parentElement;

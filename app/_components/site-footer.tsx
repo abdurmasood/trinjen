@@ -24,8 +24,11 @@ const LISTED_LOCATIONS = [LAHORE, KARACHI, ISLAMABAD, LONDON];
  */
 const GLOBE_LOCATIONS = [LONDON, ISLAMABAD, KARACHI, LAHORE];
 
-/** The turn, thread and tag take about two seconds; the rest is time to read. */
-const CITY_DWELL_MS = 5000;
+/** Counted from the pin landing. The thread and tag take about a second; the rest is time to read. */
+const CITY_DWELL_MS = 4000;
+
+/** The pin stands 50% (desktop) to 58% (phone) down the globe, so by here it's on screen. */
+const PIN_VISIBLE_RATIO = 0.6;
 
 function nextLocationCode(code: string) {
   const index = LISTED_LOCATIONS.findIndex((location) => location.code === code);
@@ -55,12 +58,25 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
 
 export function SiteFooter() {
   const [locationCode, setLocationCode] = useState(LAHORE.code);
+  const [isPinDown, setIsPinDown] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Keyed on the city, so one the visitor picks gets its full time too.
+  // The globe loads late and announces landing only through this attribute.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
+    const observer = new MutationObserver(() =>
+      setIsPinDown(stage.querySelector(".glb[data-settled]") !== null),
+    );
+    observer.observe(stage, { subtree: true, childList: true, attributeFilter: ["data-settled"] });
+    return () => observer.disconnect();
+  }, []);
+
+  // Starts over on every landing, so a city always gets its full time after the globe is turned.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const globe = stage?.querySelector(".footer-globe");
+    if (!isPinDown || !stage || !globe) return;
 
     let timer: number | undefined;
     const observer = new IntersectionObserver(
@@ -71,15 +87,15 @@ export function SiteFooter() {
           if (!shouldHoldCity(stage)) setLocationCode(nextLocationCode);
         }, CITY_DWELL_MS);
       },
-      { threshold: 0.4 },
+      { threshold: PIN_VISIBLE_RATIO },
     );
-    observer.observe(stage);
+    observer.observe(globe);
 
     return () => {
       observer.disconnect();
       window.clearInterval(timer);
     };
-  }, [locationCode]);
+  }, [locationCode, isPinDown]);
 
   return (
     <footer className="site-footer" id="contact">
@@ -103,7 +119,7 @@ export function SiteFooter() {
           value={locationCode}
           onValueChange={setLocationCode}
         />
-        <PinThread cityCode={locationCode} tag={availability(locationCode)} />
+        <PinThread cityCode={locationCode} tag={availability(locationCode)} isPinDown={isPinDown} />
       </div>
       <div className="footer-links">
         <div className="footer-col">
