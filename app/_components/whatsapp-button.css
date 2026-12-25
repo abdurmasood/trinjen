@@ -99,6 +99,11 @@
       animation: none;
     }
   }
+
+  /* On phones this is the page's main job, so it doesn't wait for the headline. */
+  @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+    .whatsapp-button { animation-delay: 0.2s; }
+  }
 }
 
 @keyframes whatsapp-button-arrive {

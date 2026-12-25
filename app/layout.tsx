@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -25,6 +25,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Custom Desi Couture Atelier",
 };
+
+// Lets the phone chat bar measure the space around the home indicator.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

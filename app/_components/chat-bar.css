@@ -1,0 +1,44 @@
+@layer components {
+  .chat-bar { display: none; }
+
+  @media (max-width: 600px) {
+    /* Sticky and last on the page, so it comes to rest below the footer instead
+       of covering its final lines. */
+    .chat-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(56px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom); /* clears the iPhone's home indicator */
+      border-top: 1px solid var(--obsidian);
+      background-color: #f6f1e7;
+      font-family: var(--font-display);
+      font-size: 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chat-bar:active {
+      background-color: var(--obsidian);
+      color: #f6f1e7;
+    }
+
+    .chat-bar:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -6px;
+    }
+  }
+
+  @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+    .chat-bar {
+      animation: chat-bar-arrive 0.5s ease backwards;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+  }
+}
+
+@keyframes chat-bar-arrive {
+  from { transform: translateY(100%); }
+}

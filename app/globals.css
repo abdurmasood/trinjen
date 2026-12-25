@@ -23,6 +23,11 @@
   --space-xl: 12vh;
 
   --nav-height: 80px;
+  --page-gutter: 48px;
+}
+
+@media (max-width: 600px) {
+  :root { --page-gutter: 24px; }
 }
 
 /* Styles live in layers so Tailwind utilities can still override them. */
@@ -319,7 +324,7 @@
   }
 
   .manifesto {
-    padding: var(--space-xl) var(--space-lg);
+    padding: var(--space-xl) var(--page-gutter);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -337,7 +342,7 @@
   }
 
   .archive-section {
-    padding: 0 var(--space-lg) var(--space-xl);
+    padding: 0 var(--page-gutter) var(--space-xl);
     max-width: 1600px;
     margin: 0 auto;
   }
@@ -394,7 +399,7 @@
   .consultation {
     max-width: 1600px;
     margin: 0 auto;
-    padding: var(--space-lg);
+    padding: var(--space-lg) var(--page-gutter);
     text-align: center;
     scroll-margin-top: var(--nav-height);
   }
@@ -696,7 +701,7 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-lg);
-    padding: var(--space-lg);
+    padding: var(--space-lg) var(--page-gutter);
     border-top: 1px solid rgb(224 224 224 / 0.14);
   }
 
@@ -737,6 +742,32 @@
   @media (max-width: 600px) {
     .hero { --hero-line-size: 11.5vw; grid-template-columns: 1fr; }
     .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
+
+    .micro-caps { font-size: 12px; }
+
+    /* Small links answer taps beyond their text, up to about 44px tall. */
+    :is(.nav-link, .thread-link) { position: relative; }
+
+    :is(.nav-link, .thread-link)::after {
+      content: "";
+      position: absolute;
+      inset: -13px 0;
+    }
+
+    .footer-col { gap: 26px; }
+    .footer-city { padding-block: 14px; }
+
+    /* Sized to keep the label on one line from 320px up. */
+    .consultation-link {
+      min-height: 64px;
+      font-size: clamp(1.25rem, 7.4vw, 2.25rem);
+      white-space: nowrap;
+    }
+
+    .consultation-part.arrow {
+      flex-basis: 52px;
+      min-width: 0;
+    }
   }
 }
 
