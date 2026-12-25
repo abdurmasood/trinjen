@@ -30,8 +30,14 @@ export const COMMISSIONS: Commission[] = [
       "Placeholder: what was made, the techniques used and how long it took.",
     ],
     gallery: [
-      { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
-      { src: "/images/hero/bride.jpg", alt: "Placeholder photo" },
+      {
+        src: "/images/commissions/bride-in-pink-close-up.jpg",
+        alt: "Close-up of the bride leaning on the groom, showing the embroidered dupatta and henna",
+      },
+      {
+        src: "/images/commissions/bride-in-pink-twirling.jpg",
+        alt: "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
+      },
     ],
   },
   {
