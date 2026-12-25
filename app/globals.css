@@ -742,6 +742,20 @@
   @media (max-width: 600px) {
     .hero { --hero-line-size: 11.5vw; grid-template-columns: 1fr; }
     .hero-panel:nth-child(1), .hero-panel:nth-child(3) { display: none; }
+
+    .micro-caps { font-size: 12px; }
+
+    /* Small links answer taps beyond their text, up to about 44px tall. */
+    :is(.nav-link, .thread-link) { position: relative; }
+
+    :is(.nav-link, .thread-link)::after {
+      content: "";
+      position: absolute;
+      inset: -13px 0;
+    }
+
+    .footer-col { gap: 26px; }
+    .footer-city { padding-block: 14px; }
   }
 }
 
