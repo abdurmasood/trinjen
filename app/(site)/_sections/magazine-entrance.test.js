@@ -68,10 +68,29 @@ test("reduced motion goes straight to the closed cover", () => {
 
 test("leaving the page keeps the reader's place, and closes a riffle", () => {
   const reading = after(...riffling, { type: "stop", visiblePages: [5, 6] });
-  expect(entranceReducer(reading, { type: "leave" })).toBe(reading);
+  const kept = entranceReducer(reading, { type: "leave" });
+  expect(kept.phase).toBe("done");
+  expect(visiblePagesOf(kept)).toEqual([5, 6]);
   const midway = after(...riffling, { type: "turned", visiblePages: [3, 4] });
   const left = entranceReducer(midway, { type: "leave" });
   expect(left.phase).toBe("done");
   expect(visiblePagesOf(left)).toEqual([0]);
   expect(after(near, { type: "leave" })).toBe(INITIAL_ENTRANCE);
+});
+
+test("on return the cover stands in until the magazine has loaded again", () => {
+  const stopped = after(...riffling, { type: "stop", visiblePages: [5, 6] });
+  for (const left of [stopped, after(...riffling)]) {
+    const returned = entranceReducer(left, { type: "leave" });
+    expect(isShown(returned)).toBe(false);
+    const reloaded = [{ type: "ready" }, ...settleAll].reduce(entranceReducer, returned);
+    expect(isShown(reloaded)).toBe(true);
+  }
+});
+
+test("a magazine left shut does not slide into place on return", () => {
+  const shut = after(...riffling, { type: "turned", visiblePages: [0] });
+  const returned = entranceReducer(shut, { type: "leave" });
+  expect(returned.turnedTo).toBeUndefined();
+  expect(visiblePagesOf(returned)).toEqual([0]);
 });
