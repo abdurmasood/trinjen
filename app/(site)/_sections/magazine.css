@@ -1,0 +1,162 @@
+/* Same order as Tailwind's, in case this file loads before globals.css. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Clips a turning page at the edge of the screen, never the page scroll. */
+  .catalogue {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 var(--page-gutter) var(--space-xl);
+    overflow-x: clip;
+    scroll-margin-top: var(--nav-height);
+  }
+
+  .magazine {
+    --page-aspect: 1.377;
+    --page-width: min(78vw, 72svh / var(--page-aspect));
+  }
+
+  /* The open pages' exact size, so nothing moves when the magazine arrives. */
+  .magazine-stage {
+    position: relative;
+    width: var(--page-width);
+    height: calc(var(--page-width) * var(--page-aspect));
+    margin-inline: auto;
+  }
+
+  /* The magazine arrives open, so its closed cover only shows if it can't. */
+  .magazine-cover {
+    width: var(--page-width);
+    height: 100%;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .magazine[data-phase="done"] .magazine-cover {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .magazine-cover {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  /* Out of the way once the 3D magazine has faded in over it. */
+  .magazine[data-shown] .magazine-cover {
+    visibility: hidden;
+    transition: visibility 0s 0.4s;
+  }
+
+  /* One page at a time, leafthrough keeps room around it for the turning page:
+     its box is 1.56 × 2.4 pages, starting 0.34 of a page left of the spine. */
+  .magazine-reader {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--page-width) * -0.34);
+    width: calc(var(--page-width) * 1.56);
+    height: calc(var(--page-width) * var(--page-aspect) / 1.377 * 2.4);
+    translate: 0 -50%;
+    transition: opacity 0.4s;
+  }
+
+  .magazine:not([data-shown]) .magazine-reader {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* That room must not take taps meant for the spotlight or the buttons. */
+  .magazine-reader:not(:has([data-plain])) { pointer-events: none; }
+
+  .magazine-reader:not(:has([data-plain])) [data-leafthrough-hit-area] {
+    pointer-events: auto;
+    clip-path: inset(21.3% 0);
+  }
+
+  /* The flat pages, for reduced motion or no WebGL, need no room around them. */
+  .magazine-reader:has([data-plain]) {
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* On the pages themselves, as the reader is wider than the screen on phones. */
+  .magazine-reader [data-leafthrough] { outline: none; }
+
+  .magazine-stage:has([data-leafthrough]:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  .magazine-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+
+  .magazine-controls button {
+    position: relative;
+    cursor: pointer;
+  }
+
+  /* The main way to turn pages, so easy to hit with a mouse too. */
+  .magazine-controls button::after {
+    content: "";
+    position: absolute;
+    inset: -16px -20px;
+  }
+
+  .magazine-controls [aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* Two pages side by side, exactly when leafthrough opens a spread. A third of
+     the screen each, so a cover centred on its own still leaves room for both. */
+  @media (min-width: 768px) and (orientation: landscape) {
+    .magazine { --page-width: min(33vw, 78svh / var(--page-aspect)); }
+    .magazine-stage { width: calc(var(--page-width) * 2); }
+
+    .magazine-reader {
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .magazine-reader:not(:has([data-plain])) [data-leafthrough-hit-area] {
+      clip-path: none;
+    }
+
+    /* Closed, the magazine lies on one half of the spread, so centre that half.
+       leafthrough measures the screen as it loads, so it moves once shown. */
+    .magazine-cover { margin-inline: auto; }
+    .magazine[data-shown][data-closed="front"] .magazine-reader { translate: -25% -50%; }
+    .magazine[data-shown][data-closed="back"] .magazine-reader { translate: 25% -50%; }
+  }
+
+  @media (min-width: 768px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+    .magazine[data-turned] .magazine-reader {
+      transition: opacity 0.4s, translate 0.9s cubic-bezier(0.3, 0, 0.1, 1);
+    }
+  }
+
+  .catalogue-row {
+    display: flex;
+    gap: var(--space-micro);
+    height: 72svh;
+    overflow-x: auto;
+  }
+
+  .catalogue-row img {
+    width: auto;
+    height: 100%;
+  }
+
+  @media (scripting: none) {
+    .magazine { display: none; }
+  }
+}
