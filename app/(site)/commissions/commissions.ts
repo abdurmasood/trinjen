@@ -4,8 +4,8 @@ export type Commission = {
   slug: string;
   client: string;
   occasion: string;
-  technique: string;
-  /** The technique, broken into the lines of the page's giant title. */
+  itemName: string;
+  /** The item's name, broken into the lines of the page's giant title. */
   lettering: string[];
   photo: Photo;
   story: string[];
@@ -16,11 +16,11 @@ export type Commission = {
 // photos and stories, with each client's permission, before this goes live.
 export const COMMISSIONS: Commission[] = [
   {
-    slug: "client-one",
-    client: "Client One",
+    slug: "armeens-nikkah",
+    client: "Armeen’s Nikkah",
     occasion: "Bridal",
-    technique: "Zardozi",
-    lettering: ["Zar", "do", "zi"],
+    itemName: "Roséline",
+    lettering: ["Rosé", "line"],
     photo: {
       src: "/images/commissions/bride-in-pink-with-henna.jpg",
       alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
@@ -45,11 +45,11 @@ export const COMMISSIONS: Commission[] = [
     ],
   },
   {
-    slug: "client-two",
-    client: "Ayesha Masood",
+    slug: "ayeshas-mehndi",
+    client: "Ayesha’s Mehndi",
     occasion: "Evening",
-    technique: "Kundan",
-    lettering: ["Kun", "dan"],
+    itemName: "Mehrunisa",
+    lettering: ["Meh", "ru", "nisa"],
     photo: {
       src: "/images/commissions/bride-seated-with-bangles.jpg",
       alt: "Seated bride in an embroidered orange and plum dupatta, with gold bangles",

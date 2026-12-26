@@ -67,7 +67,7 @@ async function CommissionArticle({
     <article className="commission-page">
       <header className="commission-header">
         <h1>
-          <span className="sr-only">{commission.technique}</span>
+          <span className="sr-only">{commission.itemName}</span>
           <span className="commission-lettering" aria-hidden="true">
             {commission.lettering.map((line) => (
               <span key={line}>{line}</span>
