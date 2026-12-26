@@ -28,12 +28,12 @@ import {
   riffleTimes,
   visiblePagesOf,
 } from "./magazine-entrance";
+import { restWhileScrolling } from "./rest-while-scrolling";
 import "./magazine.css";
 
 // Building the magazine freezes the page for a moment, so it happens during the
-// entrance, or else once nobody is scrolling. Someone who scrolls here without a
-// pause gets it once it is this far onto the screen, when the photos above have
-// mostly gone.
+// entrance, or else once nobody is scrolling. Once it is this far onto the screen,
+// when the photos above have mostly gone, a brief pause is enough.
 const LOAD_MARGIN = "0px 0px -25% 0px";
 // How much of the magazine must be on screen before its pages flick shut.
 const RIFFLE_VISIBILITY = 0.55;
@@ -276,6 +276,8 @@ function useEntrance(
     return () =>
       queries.forEach((query) => query.removeEventListener("change", close));
   }, [phase, close]);
+
+  useEffect(() => restWhileScrolling(rootRef.current!), [rootRef]);
 
   useEffect(() => () => dispatch({ type: "leave" }), []);
 
