@@ -12,13 +12,12 @@ export function ArchiveCard({ href, image, title, detail }: ArchiveCardProps) {
   return (
     <Link href={href} className="archive-card">
       <div className="card-image-wrap">
-        {/* Unoptimized so the photo is served exactly as supplied. */}
         <Image
           src={image.src}
           alt={image.alt}
           className="card-image"
           fill
-          unoptimized
+          sizes="(max-width: 900px) 100vw, 30vw"
         />
       </div>
       <h3 className="card-title">{title}</h3>
