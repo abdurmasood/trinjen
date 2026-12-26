@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
+import { planHeavyWork } from "@/app/_components/heavy-work";
 import { InlineScript } from "@/app/_components/inline-script";
 import { ENTRANCE_SCRIPT, ENTRANCE_SCROLL_KEY } from "./entrance-script";
 
@@ -17,6 +18,9 @@ const PHONE_WIDTH = 600;
 const RISE = { at: 0.3, duration: 1.2, stagger: 0.04, gap: 14 };
 const BYLINE = { at: 0.8, fadeIn: 0.6, fadeOut: 0.25 };
 const OPENING = { at: 1.8, hole: 1.5, spread: 1.2, hero: 1.8, heroScale: 0.75 };
+// Built once the wordmark has settled, so the freeze can't be seen. The opening
+// waits for it, but only this long.
+const HEAVY_WORK = { download: 0.1, build: 1.4, longestWaitMs: 700 };
 const DIM = { at: 2.2, duration: 1, opacity: 0.7 };
 
 type HomeEntranceProps = { children: ReactNode };
@@ -129,6 +133,19 @@ function playEntrance(stage: HTMLElement, entrance: HTMLElement) {
   const wipe = CustomEase.create("wipe", "0.65,0,0.15,1");
   const spread = window.innerWidth * (window.innerWidth <= PHONE_WIDTH ? 0.07 : 0.09);
   const opening = { progress: 0 };
+  const heavyWork = planHeavyWork();
+
+  // Skipping to the end with Tab passes through both of these on the way.
+  const isSkipped = () => timeline.progress() === 1;
+  const buildHeavyWork = () => {
+    if (!isSkipped()) heavyWork.build();
+  };
+  const holdForHeavyWork = async () => {
+    if (isSkipped()) return;
+    timeline.pause();
+    await heavyWork.finish(HEAVY_WORK.longestWaitMs);
+    if (entrance.dataset.entrance === "running") timeline.play();
+  };
 
   const timeline = gsap
     .timeline({
@@ -147,6 +164,9 @@ function playEntrance(stage: HTMLElement, entrance: HTMLElement) {
       RISE.at,
     )
     .from(byline, { opacity: 0, duration: BYLINE.fadeIn }, BYLINE.at)
+    .call(heavyWork.download, undefined, HEAVY_WORK.download)
+    .call(buildHeavyWork, undefined, HEAVY_WORK.build)
+    .call(holdForHeavyWork, undefined, OPENING.at - 0.01)
     .to(masks, { x: fromMiddle(spread), duration: OPENING.spread, ease: wipe }, OPENING.at)
     .to(byline, { opacity: 0, duration: BYLINE.fadeOut }, OPENING.at)
     .to(
