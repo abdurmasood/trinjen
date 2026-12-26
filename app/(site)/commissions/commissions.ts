@@ -3,7 +3,6 @@ type Photo = { src: string; alt: string };
 export type Commission = {
   slug: string;
   client: string;
-  occasion: string;
   itemName: string;
   /** The item's name, broken into the lines of the page's giant title. */
   lettering: string[];
@@ -18,7 +17,6 @@ export const COMMISSIONS: Commission[] = [
   {
     slug: "armeens-nikkah",
     client: "Armeen’s Nikkah",
-    occasion: "Bridal",
     itemName: "Roséline",
     lettering: ["Rosé", "line"],
     photo: {
@@ -47,7 +45,6 @@ export const COMMISSIONS: Commission[] = [
   {
     slug: "ayeshas-mehndi",
     client: "Ayesha’s Mehndi",
-    occasion: "Evening",
     itemName: "Mehrunisa",
     lettering: ["Meh", "ru", "nisa"],
     photo: {
@@ -72,7 +69,6 @@ export const COMMISSIONS: Commission[] = [
   {
     slug: "gias-walima",
     client: "Gia’s Walima",
-    occasion: "Bridal",
     itemName: "Gulnaar",
     lettering: ["Gul", "naar"],
     photo: {

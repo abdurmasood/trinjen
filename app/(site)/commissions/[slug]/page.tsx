@@ -72,9 +72,7 @@ async function CommissionArticle({
             ))}
           </span>
         </h1>
-        <p>
-          {commission.client}, {commission.occasion}
-        </p>
+        <p>{commission.client}</p>
       </header>
 
       {/* Unoptimized, as on the homepage, so photos are served as supplied. */}
