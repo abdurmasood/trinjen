@@ -6,13 +6,13 @@ export function Archive() {
     <section className="archive-section" id="commission">
       <h2 className="archive-title">Client Spotlight</h2>
       <div className="archive-grid">
-        {COMMISSIONS.map(({ slug, client, occasion, itemName, photo }) => (
+        {COMMISSIONS.map(({ slug, client, itemName, photo }) => (
           <ArchiveCard
             key={slug}
             href={`/commissions/${slug}`}
             image={photo}
             title={client}
-            detail={`${occasion}, ${itemName}`}
+            detail={itemName}
           />
         ))}
       </div>
