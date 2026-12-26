@@ -70,11 +70,11 @@ export const COMMISSIONS: Commission[] = [
     ],
   },
   {
-    slug: "nadias-walima",
-    client: "Nadia’s Walima",
+    slug: "gias-walima",
+    client: "Gia’s Walima",
     occasion: "Bridal",
     itemName: "Gulnaar",
-    lettering: ["Gul", "na", "ar"],
+    lettering: ["Gul", "naar"],
     photo: {
       src: "/images/commissions/bride-in-copper-on-garden-steps.jpg",
       alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
