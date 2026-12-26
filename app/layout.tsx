@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_URL } from "./site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -23,7 +24,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Trinjen By Saima | Custom Desi Couture Atelier",
+  description: SITE_DESCRIPTION,
+  openGraph: { siteName: "Trinjen By Saima", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 // Lets the phone chat bar measure the space around the home indicator.

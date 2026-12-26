@@ -3,6 +3,9 @@ import { LegalPage } from "@/app/_components/legal-page";
 
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Privacy Policy",
+  description:
+    "How Trinjen By Saima handles personal information when you visit this website, contact us or commission a garment.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

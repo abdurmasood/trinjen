@@ -4,6 +4,9 @@ import "./manifesto.css";
 
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Manifesto",
+  description:
+    "Why Trinjen By Saima makes couture slowly: time-honored techniques, fine silks and metallic threads, and a dialogue behind every commission.",
+  alternates: { canonical: "/manifesto" },
 };
 
 // The reveal splits text at spaces only. The no-wrap spans stop the browser from
