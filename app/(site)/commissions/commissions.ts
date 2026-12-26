@@ -63,4 +63,29 @@ export const COMMISSIONS: Commission[] = [
       { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
     ],
   },
+  {
+    slug: "nadias-walima",
+    client: "Nadia’s Walima",
+    occasion: "Bridal",
+    itemName: "Gulnaar",
+    lettering: ["Gul", "na", "ar"],
+    photo: {
+      src: "/images/commissions/bride-in-copper-on-garden-steps.jpg",
+      alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
+    },
+    story: [
+      "Placeholder: what the client asked for, and the occasion it was for.",
+      "Placeholder: what was made, the techniques used and how long it took.",
+    ],
+    gallery: [
+      {
+        src: "/images/commissions/bride-in-copper-holding-hands.jpg",
+        alt: "Bride in the copper outfit holding hands with the groom on the garden steps",
+      },
+      {
+        src: "/images/commissions/bride-in-copper-under-flowers.jpg",
+        alt: "Bride and groom facing each other in front of an arch of white and yellow flowers",
+      },
+    ],
+  },
 ];
