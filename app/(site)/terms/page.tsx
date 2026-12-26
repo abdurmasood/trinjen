@@ -4,6 +4,9 @@ import { LegalPage } from "@/app/_components/legal-page";
 
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Terms of Service",
+  description:
+    "The terms that cover your use of the Trinjen By Saima website and the commissions you place with us.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
