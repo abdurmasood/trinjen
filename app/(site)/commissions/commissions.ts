@@ -51,16 +51,22 @@ export const COMMISSIONS: Commission[] = [
     itemName: "Mehrunisa",
     lettering: ["Meh", "ru", "nisa"],
     photo: {
-      src: "/images/commissions/bride-seated-with-bangles.jpg",
-      alt: "Seated bride in an embroidered orange and plum dupatta, with gold bangles",
+      src: "/images/commissions/bride-in-orange-smiling.jpg",
+      alt: "Bride smiling in an embroidered orange and plum dupatta, with henna and gold bangles",
     },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
     ],
     gallery: [
-      { src: "/images/hero/lace.jpg", alt: "Placeholder photo" },
-      { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
+      {
+        src: "/images/commissions/bride-in-orange-close-up.jpg",
+        alt: "Close-up of the bride looking aside, showing the dupatta’s gold fringe and mirror work",
+      },
+      {
+        src: "/images/commissions/bride-in-orange-in-doorway.jpg",
+        alt: "Bride standing in a carved doorway, showing the full yellow, orange and plum outfit",
+      },
     ],
   },
   {
