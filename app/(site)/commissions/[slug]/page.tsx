@@ -105,7 +105,6 @@ async function CommissionArticle({
       </div>
 
       <nav className="commission-next" aria-label="More commissions">
-        <p>{next.client}</p>
         <Link
           href={`/commissions/${next.slug}`}
           className="micro-caps thread-link"
