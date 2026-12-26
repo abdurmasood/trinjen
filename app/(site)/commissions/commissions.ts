@@ -1,4 +1,16 @@
-type Photo = { src: string; alt: string };
+import type { StaticImageData } from "next/image";
+import copperHoldingHands from "@/public/images/commissions/bride-in-copper-holding-hands.jpg";
+import copperOnGardenSteps from "@/public/images/commissions/bride-in-copper-on-garden-steps.jpg";
+import copperUnderFlowers from "@/public/images/commissions/bride-in-copper-under-flowers.jpg";
+import orangeCloseUp from "@/public/images/commissions/bride-in-orange-close-up.jpg";
+import orangeInDoorway from "@/public/images/commissions/bride-in-orange-in-doorway.jpg";
+import orangeSmiling from "@/public/images/commissions/bride-in-orange-smiling.jpg";
+import pinkCloseUp from "@/public/images/commissions/bride-in-pink-close-up.jpg";
+import pinkTwirling from "@/public/images/commissions/bride-in-pink-twirling.jpg";
+import pinkUnderVeil from "@/public/images/commissions/bride-in-pink-under-veil.jpg";
+import pinkWithHenna from "@/public/images/commissions/bride-in-pink-with-henna.jpg";
+
+type Photo = { src: StaticImageData; alt: string };
 
 export type Commission = {
   slug: string;
@@ -20,7 +32,7 @@ export const COMMISSIONS: Commission[] = [
     itemName: "Roséline",
     lettering: ["Rosé", "line"],
     photo: {
-      src: "/images/commissions/bride-in-pink-with-henna.jpg",
+      src: pinkWithHenna,
       alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
     },
     story: [
@@ -29,15 +41,15 @@ export const COMMISSIONS: Commission[] = [
     ],
     gallery: [
       {
-        src: "/images/commissions/bride-in-pink-close-up.jpg",
+        src: pinkCloseUp,
         alt: "Close-up of the bride leaning on the groom, showing the embroidered dupatta and henna",
       },
       {
-        src: "/images/commissions/bride-in-pink-twirling.jpg",
+        src: pinkTwirling,
         alt: "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
       },
       {
-        src: "/images/commissions/bride-in-pink-under-veil.jpg",
+        src: pinkUnderVeil,
         alt: "Bride and groom close together under a sheer pink veil",
       },
     ],
@@ -48,7 +60,7 @@ export const COMMISSIONS: Commission[] = [
     itemName: "Mehrunisa",
     lettering: ["Meh", "ru", "nisa"],
     photo: {
-      src: "/images/commissions/bride-in-orange-smiling.jpg",
+      src: orangeSmiling,
       alt: "Bride smiling in an embroidered orange and plum dupatta, with henna and gold bangles",
     },
     story: [
@@ -57,11 +69,11 @@ export const COMMISSIONS: Commission[] = [
     ],
     gallery: [
       {
-        src: "/images/commissions/bride-in-orange-close-up.jpg",
+        src: orangeCloseUp,
         alt: "Close-up of the bride looking aside, showing the dupatta’s gold fringe and mirror work",
       },
       {
-        src: "/images/commissions/bride-in-orange-in-doorway.jpg",
+        src: orangeInDoorway,
         alt: "Bride standing in a carved doorway, showing the full yellow, orange and plum outfit",
       },
     ],
@@ -72,7 +84,7 @@ export const COMMISSIONS: Commission[] = [
     itemName: "Gulnaar",
     lettering: ["Gul", "naar"],
     photo: {
-      src: "/images/commissions/bride-in-copper-on-garden-steps.jpg",
+      src: copperOnGardenSteps,
       alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
     },
     story: [
@@ -81,11 +93,11 @@ export const COMMISSIONS: Commission[] = [
     ],
     gallery: [
       {
-        src: "/images/commissions/bride-in-copper-holding-hands.jpg",
+        src: copperHoldingHands,
         alt: "Bride in the copper outfit holding hands with the groom on the garden steps",
       },
       {
-        src: "/images/commissions/bride-in-copper-under-flowers.jpg",
+        src: copperUnderFlowers,
         alt: "Bride and groom facing each other in front of an arch of white and yellow flowers",
       },
     ],
