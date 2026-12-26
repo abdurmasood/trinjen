@@ -1,9 +1,9 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 type ArchiveCardProps = {
   href: string;
-  image: { src: string; alt: string };
+  image: { src: StaticImageData; alt: string };
   title: string;
   detail: string;
 };

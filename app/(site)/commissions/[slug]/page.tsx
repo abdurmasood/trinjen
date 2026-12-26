@@ -83,6 +83,8 @@ async function CommissionArticle({
           fill
           unoptimized
           loading="eager"
+          fetchPriority="high"
+          placeholder="blur"
         />
       </div>
 
@@ -94,7 +96,7 @@ async function CommissionArticle({
 
       <div className="commission-gallery">
         {commission.gallery.map((photo) => (
-          <div key={photo.src} className="commission-photo">
+          <div key={photo.src.src} className="commission-photo">
             <Image src={photo.src} alt={photo.alt} fill unoptimized />
           </div>
         ))}
