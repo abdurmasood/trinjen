@@ -3,6 +3,7 @@ import portraitFromAbove from "@/public/images/hero/bride-portrait-from-above.jp
 import seatedBelowMirror from "@/public/images/hero/bride-seated-below-mirror.jpg";
 import seatedWithHenna from "@/public/images/hero/bride-seated-with-henna.jpg";
 import { WhatsappButton } from "@/app/_components/whatsapp-button";
+import { HeroFrame } from "./hero-frame";
 
 // Stand-ins until there is hero footage again; HeroVideo is kept for that.
 // Phones and upright tablets only show the middle one, so the others ask for the
@@ -23,7 +24,7 @@ const HERO_STILLS = [
 
 export function Hero() {
   return (
-    <header className="hero">
+    <HeroFrame>
       {HERO_STILLS.map(({ image, sizes, isMain, position }) => (
         <div key={image.src} className="hero-panel">
           <Image
@@ -42,6 +43,6 @@ export function Hero() {
         <span>Couture,</span> <span>unhurried.</span>
       </h1>
       <WhatsappButton />
-    </header>
+    </HeroFrame>
   );
 }
