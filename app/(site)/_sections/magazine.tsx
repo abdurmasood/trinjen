@@ -37,7 +37,7 @@ import "./magazine.css";
 const LOAD_MARGIN = "0px 0px -25% 0px";
 // How much of the magazine must be on screen before its pages flick shut.
 const RIFFLE_VISIBILITY = 0.55;
-// How long a visitor looks at an empty space before the cover shows instead.
+// How long a visitor looks at the cover before the magazine gives up on opening.
 const PATIENCE = 4000;
 // The exported pages are 1200 × 1652. The stylesheet has the same number.
 const PAGE_ASPECT = 1.377;
@@ -66,7 +66,7 @@ const Reader = lazy(loadReader);
 
 /**
  * A 3D magazine to flip through. It is open when it comes into view, then flicks
- * shut. If it can't load, its cover shows.
+ * shut. Until it has loaded, or if it can't, its cover shows.
  */
 export function Magazine({ pages }: { pages: CataloguePage[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,7 +93,6 @@ export function Magazine({ pages }: { pages: CataloguePage[] }) {
     <div
       ref={rootRef}
       className="magazine"
-      data-phase={state.phase}
       data-shown={isVisible || undefined}
       data-turned={state.turnedTo && true}
       data-closed={isAtFront ? "front" : isAtBack ? "back" : undefined}

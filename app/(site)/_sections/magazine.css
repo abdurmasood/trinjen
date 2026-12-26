@@ -24,25 +24,10 @@
     margin-inline: auto;
   }
 
-  /* The magazine arrives open, so its closed cover only shows if it can't. */
+  /* Stands in whenever the 3D magazine can't be seen, so there is never a gap. */
   .magazine-cover {
     width: var(--page-width);
     height: 100%;
-    visibility: hidden;
-    opacity: 0;
-  }
-
-  .magazine[data-phase="done"] .magazine-cover {
-    visibility: visible;
-    opacity: 1;
-    transition: opacity 0.4s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .magazine-cover {
-      visibility: visible;
-      opacity: 1;
-    }
   }
 
   /* Out of the way once the 3D magazine has faded in over it. */

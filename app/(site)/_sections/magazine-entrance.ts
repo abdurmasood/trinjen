@@ -131,7 +131,13 @@ function close(state: EntranceState): EntranceState {
 
 /** Next keeps the page but not the magazine, which loads again on return. */
 function leave(state: EntranceState): EntranceState {
-  if (state.phase === "done") return state;
-  if (state.phase === "riffling") return close(state);
-  return INITIAL_ENTRANCE;
+  if (state.phase !== "done" && state.phase !== "riffling") return INITIAL_ENTRANCE;
+  const closed = close(state);
+  return {
+    ...closed,
+    isReady: false,
+    settledPages: [],
+    // Already shut counts as not turned, or it would slide into place on return.
+    turnedTo: closed.turnedTo?.includes(FRONT_COVER) ? undefined : closed.turnedTo,
+  };
 }
