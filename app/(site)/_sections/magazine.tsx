@@ -17,6 +17,8 @@ import type {
   LeafThroughHandle,
   PageChangeDetail,
 } from "leafthrough/react";
+import { offerHeavyWork } from "@/app/_components/heavy-work";
+import { whenSettled } from "@/app/_components/when-settled";
 import type { CataloguePage } from "./catalogue-pages";
 import {
   entranceReducer,
@@ -28,9 +30,11 @@ import {
 } from "./magazine-entrance";
 import "./magazine.css";
 
-// A screen away, so every page is usually ready by the time it is reached. Any
-// further and a wide screen would load it all from the top of the homepage.
-const LOAD_MARGIN = "100% 0px";
+// Building the magazine freezes the page for a moment, so it happens during the
+// entrance, or else once nobody is scrolling. Someone who scrolls here without a
+// pause gets it once it is this far onto the screen, when the photos above have
+// mostly gone.
+const LOAD_MARGIN = "0px 0px -25% 0px";
 // How much of the magazine must be on screen before its pages flick shut.
 const RIFFLE_VISIBILITY = 0.55;
 // How long a visitor looks at an empty space before the cover shows instead.
@@ -50,12 +54,12 @@ const NoReader: typeof LeafThrough = forwardRef(function NoReader() {
   return null;
 });
 // Brings three.js with it, so it is only rendered, and fetched, when needed.
-const Reader = lazy(() =>
+const loadReader = () =>
   import("leafthrough/react").then(
     (module) => ({ default: module.LeafThrough }),
     () => ({ default: NoReader }),
-  ),
-);
+  );
+const Reader = lazy(loadReader);
 
 /**
  * A 3D magazine to flip through. It is open when it comes into view, then flicks
@@ -65,7 +69,7 @@ export function Magazine({ pages }: { pages: CataloguePage[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const readerRef = useRef<LeafThroughHandle>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const { state, dispatch, close, stop } = useEntrance(rootRef, readerRef);
+  const { state, dispatch, close, stop } = useEntrance(pages, rootRef, readerRef);
 
   const visiblePages = visiblePagesOf(state);
   const isVisible = isShown(state);
@@ -174,13 +178,17 @@ function pageLabel({ visiblePages, pageCount }: PageChangeDetail) {
   return `${pages} ${numbers.join("–")} of ${pageCount}`;
 }
 
-/** Loads the magazine as it gets near, then flicks it shut once it is in view. */
+/** Loads the magazine when it won't be noticed, then flicks it shut once it is in view. */
 function useEntrance(
+  pages: CataloguePage[],
   rootRef: RefObject<HTMLElement | null>,
   readerRef: RefObject<LeafThroughHandle | null>,
 ) {
   const [state, dispatch] = useReducer(entranceReducer, INITIAL_ENTRANCE);
   const { phase, entrance } = state;
+  const onBuiltRef = useRef<() => void>(undefined);
+  // Held on to, so the browser needn't ask for them again when it builds.
+  const photosRef = useRef<HTMLImageElement[]>([]);
 
   /** Skips to the closed cover. */
   const close = useCallback(() => {
@@ -197,15 +205,43 @@ function useEntrance(
 
   useEffect(() => {
     if (phase !== "idle") return;
-    return observe(rootRef.current!, { rootMargin: LOAD_MARGIN }, (entry) => {
-      if (!entry.isIntersecting) return;
+    const load = () =>
       dispatch({
         type: "near",
         isSpread: window.matchMedia(SPREAD).matches,
         prefersReducedMotion: window.matchMedia(REDUCED_MOTION).matches,
       });
+    const withdraw = offerHeavyWork({
+      download: () => {
+        photosRef.current = pages.map(({ src }) => fetchPhoto(src));
+        const photos = photosRef.current.map((photo) =>
+          photo.decode().catch(() => undefined),
+        );
+        return Promise.all([loadReader(), ...photos]);
+      },
+      build: () =>
+        new Promise<void>((resolve) => {
+          onBuiltRef.current = resolve;
+          load();
+        }),
     });
-  }, [phase, rootRef]);
+    const stopWaiting = whenSettled(load);
+    const options = { rootMargin: LOAD_MARGIN };
+    const disconnect = observe(rootRef.current!, options, (entry) => {
+      if (entry.isIntersecting) load();
+    });
+    return () => {
+      withdraw();
+      stopWaiting();
+      disconnect();
+    };
+  }, [phase, pages, rootRef]);
+
+  useEffect(() => {
+    if (phase === "idle" || phase === "loading") return;
+    onBuiltRef.current?.();
+    photosRef.current = [];
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== "loading" && phase !== "open") return;
@@ -244,6 +280,15 @@ function useEntrance(
   useEffect(() => () => dispatch({ type: "leave" }), []);
 
   return { state, dispatch, close, stop };
+}
+
+function fetchPhoto(src: string) {
+  const photo = new window.Image();
+  photo.fetchPriority = "low";
+  // As leafthrough asks for it, or the browser would fetch it twice.
+  photo.crossOrigin = "anonymous";
+  photo.src = src;
+  return photo;
 }
 
 function observe(
