@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { planHeavyWork } from "@/app/_components/heavy-work";
 import { InlineScript } from "@/app/_components/inline-script";
-import { ENTRANCE_SCRIPT, ENTRANCE_SCROLL_KEY } from "./entrance-script";
+import { ENTRANCE_SCRIPT } from "./entrance-script";
 
 gsap.registerPlugin(useGSAP, CustomEase);
 
@@ -33,11 +33,6 @@ export function HomeEntrance({ children }: HomeEntranceProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const entranceRef = useRef<HTMLDivElement>(null);
   const leaveTimerRef = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
-    window.addEventListener("pagehide", rememberScroll);
-    return () => window.removeEventListener("pagehide", rememberScroll);
-  }, []);
 
   useGSAP((context) => {
     window.clearTimeout(leaveTimerRef.current);
@@ -108,14 +103,6 @@ export function HomeEntrance({ children }: HomeEntranceProps) {
       <InlineScript html={ENTRANCE_SCRIPT} />
     </>
   );
-}
-
-function rememberScroll() {
-  try {
-    sessionStorage.setItem(ENTRANCE_SCROLL_KEY, String(Math.round(window.scrollY)));
-  } catch {
-    // Storage is blocked: reloads simply skip the entrance.
-  }
 }
 
 /** The middle photo, which the hole opens onto. A failed load counts as settled. */
