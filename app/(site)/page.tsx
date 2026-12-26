@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, SITE_URL } from "@/app/site";
 import { Archive } from "./_sections/archive";
+import { Catalogue } from "./_sections/catalogue";
 import { Consultation } from "./_sections/consultation";
 import { Hero } from "./_sections/hero";
 import { HomeEntrance } from "./_sections/home-entrance";
@@ -46,6 +47,7 @@ export default function HomePage() {
       <HomeReveal>
         <Manifesto />
         <Archive />
+        <Catalogue />
         <Consultation />
       </HomeReveal>
     </>
