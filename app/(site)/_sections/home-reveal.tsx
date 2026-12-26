@@ -228,7 +228,7 @@ function observeSpotlight(
     SPOTLIGHT_MARGIN.photo,
     (element, order) => {
       const { photo, image } = cardByPart.get(element)!;
-      return whenLoaded(image, () => {
+      return whenDrawable(image, () => {
         // Focus may have shown the card while its photo was still loading.
         if (photo.dataset.revealed !== undefined) return;
         context.add(() =>
@@ -278,23 +278,35 @@ function observeSpotlight(
   };
 }
 
-/** A failed image counts as loaded, so its card can't stay hidden. */
-function whenLoaded(image: HTMLImageElement, onLoaded: () => void) {
-  if (image.complete) {
-    onLoaded();
-    return;
-  }
-  const stopWaiting = () => {
+/**
+ * Waits until the image can be drawn, not just downloaded, or it would pop into a
+ * box that is already fading in. A failed image counts, so its card can't stay hidden.
+ */
+function whenDrawable(image: HTMLImageElement, onDrawable: () => void) {
+  let isActive = true;
+  const decode = async () => {
+    await image.decode().catch(() => undefined);
+    if (isActive) onDrawable();
+  };
+  const stopListening = () => {
     image.removeEventListener("load", handleSettled);
     image.removeEventListener("error", handleSettled);
   };
   const handleSettled = () => {
-    stopWaiting();
-    onLoaded();
+    stopListening();
+    decode();
   };
-  image.addEventListener("load", handleSettled);
-  image.addEventListener("error", handleSettled);
-  return stopWaiting;
+
+  if (image.complete) {
+    decode();
+  } else {
+    image.addEventListener("load", handleSettled);
+    image.addEventListener("error", handleSettled);
+  }
+  return () => {
+    isActive = false;
+    stopListening();
+  };
 }
 
 /**
