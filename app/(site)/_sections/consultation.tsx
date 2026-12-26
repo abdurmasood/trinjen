@@ -1,6 +1,4 @@
-import { whatsappLink } from "@/app/_components/whatsapp-link";
-
-const BOOKING_MESSAGE = "Hello Trinjen, I would like to book an appointment.";
+import { BOOKING_MESSAGE, whatsappLink } from "@/app/_components/whatsapp-link";
 
 export function Consultation() {
   return (

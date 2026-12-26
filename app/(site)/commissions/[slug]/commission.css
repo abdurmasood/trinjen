@@ -81,15 +81,47 @@
     width: calc(50% - 2vw);
   }
 
-  .commission-next {
+  .commission-invitation {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-lg);
     padding-top: var(--space-xl);
-    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-align: center;
+  }
+
+  .commission-invitation h2 {
+    font-size: clamp(2.6rem, 7vw, 7rem);
     font-weight: 300;
-    line-height: 1.1;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .commission-booking {
+    padding: 20px 36px;
+    border: 1px solid var(--obsidian);
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-weight: 300;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.3s, background-color 0.3s;
+  }
+
+  .commission-booking:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  .commission-booking:active {
+    background-color: var(--obsidian);
+    color: var(--pure-white);
+  }
+
+  /* Hover only where it exists, so taps don't leave it stuck on. */
+  @media (hover: hover) {
+    .commission-booking:hover {
+      background-color: var(--obsidian);
+      color: var(--pure-white);
+    }
   }
 
   /* Keeps the footer off screen until the commission arrives. */

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { BOOKING_MESSAGE, whatsappLink } from "@/app/_components/whatsapp-link";
 import { COMMISSIONS } from "../commissions";
 import "./commission.css";
 
@@ -57,11 +58,8 @@ async function CommissionArticle({
   params,
 }: Pick<CommissionPageProps, "params">) {
   const { slug } = await params;
-  const index = COMMISSIONS.findIndex((item) => item.slug === slug);
-  if (index === -1) notFound();
-
-  const commission = COMMISSIONS[index];
-  const next = COMMISSIONS[(index + 1) % COMMISSIONS.length];
+  const commission = COMMISSIONS.find((item) => item.slug === slug);
+  if (!commission) notFound();
 
   return (
     <article className="commission-page">
@@ -104,14 +102,21 @@ async function CommissionArticle({
         ))}
       </div>
 
-      <nav className="commission-next" aria-label="More commissions">
-        <Link
-          href={`/commissions/${next.slug}`}
-          className="micro-caps thread-link"
+      <section className="commission-invitation">
+        <h2>Begin your own commission</h2>
+        <a
+          href={whatsappLink(BOOKING_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="commission-booking"
+          aria-label="Book an Appointment on WhatsApp"
         >
-          Next Commission
+          Book an Appointment
+        </a>
+        <Link href="/#commission" className="micro-caps thread-link">
+          All Commissions
         </Link>
-      </nav>
+      </section>
     </article>
   );
 }
