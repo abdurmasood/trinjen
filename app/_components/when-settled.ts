@@ -3,9 +3,9 @@ const SETTLE_MS = 2000;
 
 /**
  * Calls back once the page has loaded, the entrance is over and nobody has
- * scrolled for a while: the time for work that would make any of them stutter.
+ * scrolled for `wait` milliseconds: the time for work that would make any of them stutter.
  */
-export function whenSettled(onSettled: () => void) {
+export function whenSettled(onSettled: () => void, wait = SETTLE_MS) {
   const entrance = document.querySelector<HTMLElement>("[data-entrance]");
   let timer: number | undefined;
 
@@ -20,7 +20,7 @@ export function whenSettled(onSettled: () => void) {
       if (isBusy()) return;
       stop();
       onSettled();
-    }, SETTLE_MS);
+    }, wait);
   };
 
   const entranceObserver = new MutationObserver(restart);

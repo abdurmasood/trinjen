@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Country, Globe as GlobeComponent } from "@/components/fabricui/globe";
 import { offerHeavyWork } from "./heavy-work";
-import { whenSettled } from "./when-settled";
+import { buildWhenQuiet } from "./build-when-quiet";
 
 const loadGlobe = () => import("@/components/fabricui/globe");
 
@@ -16,7 +16,7 @@ type FooterGlobeProps = {
 /**
  * The half globe that closes the page. Working out its dots is heavy enough to
  * catch on a scroll, so it is done during the home entrance, or else once nobody
- * is scrolling. Someone who gets near the footer before that has it right away.
+ * is scrolling. Near the footer, a brief pause is enough.
  */
 export function FooterGlobe({ places, value, onValueChange }: FooterGlobeProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -33,24 +33,25 @@ export function FooterGlobe({ places, value, onValueChange }: FooterGlobeProps) 
         () => undefined,
       );
 
-    const withdraw = offerHeavyWork({
+    const work = {
       download: loadGlobe,
       build: () =>
         new Promise<void>((resolve) => {
           onBuiltRef.current = resolve;
           build();
         }),
-    });
-    const stopWaiting = whenSettled(build);
+    };
+    const withdraw = offerHeavyWork(work);
+    const quiet = buildWhenQuiet(work);
     const observer = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && build(),
+      ([entry]) => entry.isIntersecting && quiet.hurry(),
       { rootMargin: "600px" },
     );
     observer.observe(root.current);
     return () => {
       isActive = false;
       withdraw();
-      stopWaiting();
+      quiet.stop();
       observer.disconnect();
     };
   }, [Globe]);

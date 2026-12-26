@@ -18,7 +18,7 @@ import type {
   PageChangeDetail,
 } from "leafthrough/react";
 import { offerHeavyWork } from "@/app/_components/heavy-work";
-import { whenSettled } from "@/app/_components/when-settled";
+import { buildWhenQuiet } from "@/app/_components/build-when-quiet";
 import type { CataloguePage } from "./catalogue-pages";
 import {
   entranceReducer,
@@ -217,28 +217,31 @@ function useEntrance(
         isSpread: window.matchMedia(SPREAD).matches,
         prefersReducedMotion: window.matchMedia(REDUCED_MOTION).matches,
       });
-    const withdraw = offerHeavyWork({
-      download: () => {
-        photosRef.current = pages.map(({ src }) => fetchPhoto(src));
-        const photos = photosRef.current.map((photo) =>
-          photo.decode().catch(() => undefined),
-        );
-        return Promise.all([loadReader(), ...photos]);
-      },
+    let downloaded: Promise<unknown> | undefined;
+    const work = {
+      download: () => (downloaded ??= download()),
       build: () =>
         new Promise<void>((resolve) => {
           onBuiltRef.current = resolve;
           load();
         }),
-    });
-    const stopWaiting = whenSettled(load);
+    };
+    function download() {
+      photosRef.current = pages.map(({ src }) => fetchPhoto(src));
+      const photos = photosRef.current.map((photo) =>
+        photo.decode().catch(() => undefined),
+      );
+      return Promise.all([loadReader(), ...photos]);
+    }
+    const withdraw = offerHeavyWork(work);
+    const quiet = buildWhenQuiet(work);
     const options = { rootMargin: LOAD_MARGIN };
     const disconnect = observe(rootRef.current!, options, (entry) => {
-      if (entry.isIntersecting) load();
+      if (entry.isIntersecting) quiet.hurry();
     });
     return () => {
       withdraw();
-      stopWaiting();
+      quiet.stop();
       disconnect();
     };
   }, [phase, pages, rootRef]);
