@@ -18,7 +18,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const commission = COMMISSIONS.find((item) => item.slug === slug);
 
-  return commission ? { title: `Trinjen By Saima | ${commission.client}` } : {};
+  if (!commission) return {};
+
+  return {
+    title: `Trinjen By Saima | ${commission.client}`,
+    // Placeholder content. Once it's real, remove this and add to the sitemap.
+    robots: { index: false },
+  };
 }
 
 // The slug is read inside the boundary so every commission link can share one
