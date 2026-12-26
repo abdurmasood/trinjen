@@ -79,8 +79,8 @@ export const PIECES: Piece[] = [
 export const CATALOGUE_PAGES: CataloguePage[] = [
   {
     src: pageImage("cover"),
-    alt: "Front cover: the Trinjen wordmark in white on black",
-    text: "Catalogue",
+    alt: "Front cover: under the Trinjen masthead, a bride in orange, plum and yellow sits in warm light, smiling with her eyes lowered",
+    text: "Five looks, all made by hand\n\nShaadi season\n\nBridal couture by Saima",
   },
   ...PIECES.flatMap(piecePages),
   {
