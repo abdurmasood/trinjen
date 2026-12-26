@@ -1,13 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import type { Country } from "@/components/fabricui/globe";
+import type { Country, Globe as GlobeComponent } from "@/components/fabricui/globe";
+import { offerHeavyWork } from "./heavy-work";
+import { buildWhenQuiet } from "./build-when-quiet";
 
-const Globe = dynamic(
-  () => import("@/components/fabricui/globe").then((module) => module.Globe),
-  { ssr: false },
-);
+const loadGlobe = () => import("@/components/fabricui/globe");
 
 type FooterGlobeProps = {
   places: Country[];
@@ -16,30 +14,59 @@ type FooterGlobeProps = {
 };
 
 /**
- * The half globe that closes the page. Working out its dots is heavy, so it
- * waits until the footer is near and leaves the home entrance undisturbed.
+ * The half globe that closes the page. Working out its dots is heavy enough to
+ * catch on a scroll, so it is done during the home entrance, or else once nobody
+ * is scrolling. Near the footer, a brief pause is enough.
  */
 export function FooterGlobe({ places, value, onValueChange }: FooterGlobeProps) {
   const root = useRef<HTMLDivElement>(null);
-  const [isNear, setIsNear] = useState(false);
+  const onBuiltRef = useRef<() => void>(undefined);
+  const [Globe, setGlobe] = useState<typeof GlobeComponent>();
 
   useEffect(() => {
-    if (!root.current) return;
+    if (Globe || !root.current) return;
+    let isActive = true;
+    // Without the globe the footer still works, so a failed download is let go.
+    const build = () =>
+      loadGlobe().then(
+        (module) => isActive && setGlobe(() => module.Globe),
+        () => undefined,
+      );
+
+    const work = {
+      download: loadGlobe,
+      build: () =>
+        new Promise<void>((resolve) => {
+          onBuiltRef.current = resolve;
+          build();
+        }),
+    };
+    const withdraw = offerHeavyWork(work);
+    const quiet = buildWhenQuiet(work);
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setIsNear(true);
-        observer.disconnect();
-      },
+      ([entry]) => entry.isIntersecting && quiet.hurry(),
       { rootMargin: "600px" },
     );
     observer.observe(root.current);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      isActive = false;
+      withdraw();
+      quiet.stop();
+      observer.disconnect();
+    };
+  }, [Globe]);
+
+  useEffect(() => {
+    if (!Globe) return;
+    // It measures and draws itself in the next frame, so that has to pass too.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => onBuiltRef.current?.()),
+    );
+  }, [Globe]);
 
   return (
     <div ref={root} className="footer-globe">
-      {isNear && (
+      {Globe && (
         <Globe
           layout="dome"
           sound={false}
