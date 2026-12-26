@@ -24,13 +24,29 @@
     margin-inline: auto;
   }
 
+  /* The magazine arrives open, so its closed cover only shows if it can't. */
   .magazine-cover {
     width: var(--page-width);
     height: 100%;
+    visibility: hidden;
+    opacity: 0;
   }
 
-  /* Out of the way once the 3D cover has faded in over it. */
-  .magazine[data-ready] .magazine-cover {
+  .magazine[data-phase="done"] .magazine-cover {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .magazine-cover {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  /* Out of the way once the 3D magazine has faded in over it. */
+  .magazine[data-shown] .magazine-cover {
     visibility: hidden;
     transition: visibility 0s 0.4s;
   }
@@ -44,6 +60,12 @@
     width: calc(var(--page-width) * 1.56);
     height: calc(var(--page-width) * var(--page-aspect) / 1.377 * 2.4);
     translate: 0 -50%;
+    transition: opacity 0.4s;
+  }
+
+  .magazine:not([data-shown]) .magazine-reader {
+    visibility: hidden;
+    opacity: 0;
   }
 
   /* That room must not take taps meant for the spotlight or the buttons. */
@@ -110,14 +132,16 @@
     }
 
     /* Closed, the magazine lies on one half of the spread, so centre that half.
-       leafthrough measures the screen as it loads, so it moves once ready. */
+       leafthrough measures the screen as it loads, so it moves once shown. */
     .magazine-cover { margin-inline: auto; }
-    .magazine[data-ready][data-closed="front"] .magazine-reader { translate: -25% -50%; }
-    .magazine[data-ready][data-closed="back"] .magazine-reader { translate: 25% -50%; }
+    .magazine[data-shown][data-closed="front"] .magazine-reader { translate: -25% -50%; }
+    .magazine[data-shown][data-closed="back"] .magazine-reader { translate: 25% -50%; }
   }
 
   @media (min-width: 768px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
-    .magazine[data-turned] .magazine-reader { transition: translate 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+    .magazine[data-turned] .magazine-reader {
+      transition: opacity 0.4s, translate 0.9s cubic-bezier(0.3, 0, 0.1, 1);
+    }
   }
 
   .catalogue-row {
