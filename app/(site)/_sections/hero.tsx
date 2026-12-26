@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portraitFromAbove from "@/public/images/hero/bride-portrait-from-above.jpg";
+import portraitFromAbove from "@/public/images/hero/bride-portrait-from-above-square.jpg";
 import seatedBelowMirror from "@/public/images/hero/bride-seated-below-mirror.jpg";
 import seatedWithHenna from "@/public/images/hero/bride-seated-with-henna.jpg";
 import { WhatsappButton } from "@/app/_components/whatsapp-button";
@@ -12,8 +12,9 @@ const heroSizes = (onePanel: string, threePanels: string) =>
   `(max-width: 600px) ${onePanel}, (max-width: 1100px) and (orientation: portrait) ${onePanel}, ${threePanels}`;
 
 const HERO_STILLS = [
-  // Landscape, so filling the panel's height makes it 1.5x as wide as the screen is tall.
-  { image: portraitFromAbove, sizes: heroSizes("1px", "150vh") },
+  // Square, so filling the panel's height makes it as wide as the screen is tall.
+  // Cropped from the landscape original around .hero-still's 58%, to match its framing.
+  { image: portraitFromAbove, sizes: heroSizes("1px", "100vh") },
   { image: seatedBelowMirror, sizes: heroSizes("100vw", "34vw"), isMain: true },
   {
     image: seatedWithHenna,
