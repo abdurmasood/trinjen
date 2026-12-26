@@ -4,8 +4,8 @@ export type Commission = {
   slug: string;
   client: string;
   occasion: string;
-  technique: string;
-  /** The technique, broken into the lines of the page's giant title. */
+  itemName: string;
+  /** The item's name, broken into the lines of the page's giant title. */
   lettering: string[];
   photo: Photo;
   story: string[];
@@ -16,11 +16,11 @@ export type Commission = {
 // photos and stories, with each client's permission, before this goes live.
 export const COMMISSIONS: Commission[] = [
   {
-    slug: "client-one",
-    client: "Client One",
+    slug: "armeens-nikkah",
+    client: "Armeen’s Nikkah",
     occasion: "Bridal",
-    technique: "Zardozi",
-    lettering: ["Zar", "do", "zi"],
+    itemName: "Roséline",
+    lettering: ["Rosé", "line"],
     photo: {
       src: "/images/commissions/bride-in-pink-with-henna.jpg",
       alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
@@ -45,22 +45,53 @@ export const COMMISSIONS: Commission[] = [
     ],
   },
   {
-    slug: "client-two",
-    client: "Ayesha Masood",
+    slug: "ayeshas-mehndi",
+    client: "Ayesha’s Mehndi",
     occasion: "Evening",
-    technique: "Kundan",
-    lettering: ["Kun", "dan"],
+    itemName: "Mehrunisa",
+    lettering: ["Meh", "ru", "nisa"],
     photo: {
-      src: "/images/commissions/bride-seated-with-bangles.jpg",
-      alt: "Seated bride in an embroidered orange and plum dupatta, with gold bangles",
+      src: "/images/commissions/bride-in-orange-smiling.jpg",
+      alt: "Bride smiling in an embroidered orange and plum dupatta, with henna and gold bangles",
     },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
     ],
     gallery: [
-      { src: "/images/hero/lace.jpg", alt: "Placeholder photo" },
-      { src: "/images/hero/forest.jpg", alt: "Placeholder photo" },
+      {
+        src: "/images/commissions/bride-in-orange-close-up.jpg",
+        alt: "Close-up of the bride looking aside, showing the dupatta’s gold fringe and mirror work",
+      },
+      {
+        src: "/images/commissions/bride-in-orange-in-doorway.jpg",
+        alt: "Bride standing in a carved doorway, showing the full yellow, orange and plum outfit",
+      },
+    ],
+  },
+  {
+    slug: "nadias-walima",
+    client: "Nadia’s Walima",
+    occasion: "Bridal",
+    itemName: "Gulnaar",
+    lettering: ["Gul", "na", "ar"],
+    photo: {
+      src: "/images/commissions/bride-in-copper-on-garden-steps.jpg",
+      alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
+    },
+    story: [
+      "Placeholder: what the client asked for, and the occasion it was for.",
+      "Placeholder: what was made, the techniques used and how long it took.",
+    ],
+    gallery: [
+      {
+        src: "/images/commissions/bride-in-copper-holding-hands.jpg",
+        alt: "Bride in the copper outfit holding hands with the groom on the garden steps",
+      },
+      {
+        src: "/images/commissions/bride-in-copper-under-flowers.jpg",
+        alt: "Bride and groom facing each other in front of an arch of white and yellow flowers",
+      },
     ],
   },
 ];
