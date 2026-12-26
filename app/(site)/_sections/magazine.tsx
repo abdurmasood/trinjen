@@ -45,6 +45,9 @@ const PAGE_ASPECT = 1.377;
 // behind them, and enough light that white paper looks white.
 const PAPER = { showThrough: 0 };
 const LIGHTING = { ambient: { intensity: 2.2 } };
+// Side by side the magazine fills the screen, and drawing it at full sharpness
+// takes most of a frame.
+const SPREAD_PIXEL_RATIO = 1.5;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 // When leafthrough opens two pages side by side. The stylesheet has the same query.
 const SPREAD = "(min-width: 768px) and (orientation: landscape)";
@@ -122,6 +125,9 @@ export function Magazine({ pages }: { pages: CataloguePage[] }) {
               loop={false}
               // Every page, as the riffle would show missing ones blank.
               preload={Infinity}
+              maxPixelRatio={
+                window.matchMedia(SPREAD).matches ? SPREAD_PIXEL_RATIO : undefined
+              }
               plain={prefersReducedMotion}
               label="Catalogue"
               formatPageLabel={(detail) =>
