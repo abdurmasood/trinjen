@@ -2,14 +2,14 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .commission-page {
+  .piece-page {
     max-width: 1600px;
     margin: 0 auto;
     padding: calc(var(--nav-height) + var(--space-xl)) var(--page-gutter) 0;
     font-family: var(--font-display);
   }
 
-  .commission-header {
+  .piece-header {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -20,7 +20,7 @@
     text-align: center;
   }
 
-  .commission-lettering {
+  .piece-lettering {
     display: block;
     font-size: clamp(5rem, 15vw, 15rem);
     line-height: 0.8;
@@ -28,35 +28,35 @@
     text-transform: uppercase;
   }
 
-  .commission-lettering span {
+  .piece-lettering span {
     display: block;
   }
 
-  .commission-lettering span:nth-child(2) {
+  .piece-lettering span:nth-child(2) {
     margin-left: 0.9em;
   }
 
-  .commission-lettering span:nth-child(3) {
+  .piece-lettering span:nth-child(3) {
     margin-left: 0.35em;
   }
 
-  .commission-photo {
+  .piece-photo {
     position: relative;
     aspect-ratio: 3 / 4;
     background-color: var(--obsidian);
     overflow: hidden;
   }
 
-  .commission-photo img {
+  .piece-photo img {
     object-fit: cover;
   }
 
-  .commission-lead {
+  .piece-lead {
     max-width: 880px;
     margin: 0 auto;
   }
 
-  .commission-story {
+  .piece-story {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
@@ -68,20 +68,20 @@
     line-height: 1.5;
   }
 
-  .commission-gallery {
+  .piece-gallery {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4vw;
   }
 
   /* A photo left alone on the last row sits centered, at the same size as the rest. */
-  .commission-gallery > :last-child:nth-child(odd) {
+  .piece-gallery > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 2vw);
   }
 
-  .commission-invitation {
+  .piece-invitation {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -90,14 +90,14 @@
     text-align: center;
   }
 
-  .commission-invitation h2 {
+  .piece-invitation h2 {
     font-size: clamp(2.6rem, 7vw, 7rem);
     font-weight: 300;
     line-height: 1;
     text-wrap: balance;
   }
 
-  .commission-booking {
+  .piece-booking {
     padding: 20px 36px;
     border: 1px solid var(--obsidian);
     font-size: clamp(1.3rem, 2vw, 1.8rem);
@@ -106,50 +106,50 @@
     transition: color 0.3s, background-color 0.3s;
   }
 
-  .commission-booking:focus-visible {
+  .piece-booking:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px;
   }
 
-  .commission-booking:active {
+  .piece-booking:active {
     background-color: var(--obsidian);
     color: var(--pure-white);
   }
 
   /* Hover only where it exists, so taps don't leave it stuck on. */
   @media (hover: hover) {
-    .commission-booking:hover {
+    .piece-booking:hover {
       background-color: var(--obsidian);
       color: var(--pure-white);
     }
   }
 
-  /* Keeps the footer off screen until the commission arrives. */
-  .commission-skeleton {
+  /* Keeps the footer off screen until the piece arrives. */
+  .piece-skeleton {
     min-height: 100vh;
   }
 
-  .commission-skeleton .commission-lettering span,
-  .commission-skeleton .commission-header p {
+  .piece-skeleton .piece-lettering span,
+  .piece-skeleton .piece-header p {
     background-color: rgb(17 17 17 / 0.08);
   }
 
-  .commission-skeleton .commission-lettering span {
+  .piece-skeleton .piece-lettering span {
     width: 1.8em;
     clip-path: inset(0.05em 0);
   }
 
-  .commission-skeleton .commission-header p {
+  .piece-skeleton .piece-header p {
     width: 10em;
   }
 
   @media (max-width: 900px) {
-    .commission-gallery {
+    .piece-gallery {
       grid-template-columns: 1fr;
       gap: var(--space-lg);
     }
 
-    .commission-gallery > :last-child:nth-child(odd) {
+    .piece-gallery > :last-child:nth-child(odd) {
       width: 100%;
     }
   }

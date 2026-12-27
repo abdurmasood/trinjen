@@ -12,7 +12,7 @@ import pinkWithHenna from "@/public/images/commissions/bride-in-pink-with-henna.
 
 type Photo = { src: StaticImageData; alt: string };
 
-export type Commission = {
+export type ClientPiece = {
   slug: string;
   client: string;
   itemName: string;
@@ -25,7 +25,7 @@ export type Commission = {
 
 // PLACEHOLDERS: none of this is real client work. Replace the slugs, names,
 // photos and stories, with each client's permission, before this goes live.
-export const COMMISSIONS: Commission[] = [
+export const CLIENT_PIECES: ClientPiece[] = [
   {
     slug: "armeens-nikkah",
     client: "Armeen’s Nikkah",
