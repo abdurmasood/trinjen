@@ -10,9 +10,9 @@ export function Catalogue() {
       {/* The magazine needs scripts, so without them the pages sit in a row. */}
       <noscript>
         <div className="catalogue-row">
-          {CATALOGUE_PAGES.map(({ src, alt }) => (
+          {CATALOGUE_PAGES.map(({ src, alt }, index) => (
             <Image
-              key={src}
+              key={index}
               src={src}
               alt={alt}
               width={1200}

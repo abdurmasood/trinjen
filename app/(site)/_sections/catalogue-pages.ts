@@ -18,10 +18,9 @@ type Piece = {
 const HOW_IT_WAS_MADE =
   "Placeholder: the fabric, the handwork and how it was made.";
 
-// PLACEHOLDERS: only the mustard photo was taken for the catalogue. The other
-// pieces borrow client and hero photos, and every name and description is a
-// stand-in. Replace them all, with permission for each photo, before this goes
-// live. The words are also printed on the pages: see catalogue-pages/README.md.
+// PLACEHOLDERS: every name and description is a stand-in. Replace them before
+// this goes live. The words are also printed on the pages: see
+// catalogue-pages/README.md.
 export const PIECES: Piece[] = [
   {
     slug: "mustard",
@@ -34,46 +33,25 @@ export const PIECES: Piece[] = [
       "Close-ups of the embroidered neckline, a sleeve, the rust flowers and the plum dupatta",
   },
   {
-    slug: "blush",
-    name: "Blush",
+    slug: "cream",
+    name: "Cream",
     description:
-      "A pale pink outfit with a full skirt, embroidered with deep pink flowers and pale borders, with a matching dupatta.",
+      "A cream kameez in a gold lattice of flowers, with paisleys at the neckline and hem, over cream trousers.",
     photoAlt:
-      "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
+      "Cream kameez covered in a gold lattice of small flowers, with paisleys at the neckline and hem, over plain cream trousers",
     detailsAlt:
-      "The bride in the outfit and dupatta, with close-ups of the deep pink flowers and the embroidered dupatta",
-  },
-  {
-    slug: "copper",
-    name: "Copper",
-    description:
-      "A copper outfit with embroidered, scalloped hems, a sheer dupatta and a matching pouch.",
-    photoAlt:
-      "Bride and groom facing each other in front of an arch of white and yellow flowers",
-    detailsAlt:
-      "The bride on garden steps at night, a close-up of the scalloped hems, and the bride holding hands with the groom",
-  },
-  {
-    slug: "marigold",
-    name: "Marigold",
-    description:
-      "A yellow outfit under an orange and plum dupatta, edged with gold fringe and mirror work.",
-    photoAlt:
-      "Bride standing in a carved doorway, showing the full yellow, orange and plum outfit",
-    detailsAlt:
-      "Close-up of the dupatta’s gold fringe, flowers and mirror work, with two portraits of the bride wearing it",
-  },
-  {
-    slug: "ember",
-    name: "Ember",
-    description:
-      "A deep yellow outfit scattered with small embroidered flowers, under a red, orange and plum dupatta.",
-    photoAlt:
-      "Bride seated indoors in a yellow outfit with an orange and plum dupatta",
-    detailsAlt:
-      "The bride seated in low light, a close-up of the skirt’s small flowers, and the bride below an ornate mirror",
+      "Close-ups of the paisley neckline, a banded cuff, the flower lattice and the paisley hem",
   },
 ];
+
+const COMING_SOON: CataloguePage = {
+  src: pageImage("coming-soon"),
+  alt: "A page kept for a piece still to come",
+  text: "Coming soon",
+};
+
+/** Spreads waiting for a piece. Take one away for each piece added. */
+const COMING_SOON_SPREADS = 3;
 
 /** In reading order. The covers stand alone and the pages between them pair up. */
 export const CATALOGUE_PAGES: CataloguePage[] = [
@@ -83,6 +61,7 @@ export const CATALOGUE_PAGES: CataloguePage[] = [
     text: "Five looks, all made by hand\n\nShaadi season\n\nBridal couture by Saima",
   },
   ...PIECES.flatMap(piecePages),
+  ...Array<CataloguePage>(COMING_SOON_SPREADS * 2).fill(COMING_SOON),
   {
     src: pageImage("back-cover"),
     alt: "Back cover: the Trinjen monogram in white on black",
