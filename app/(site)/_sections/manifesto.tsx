@@ -4,9 +4,7 @@ export function Manifesto() {
   return (
     <section className="manifesto" id="atelier">
       <p>
-        We do not produce garments. We sculpt heritage into silken architecture,
-        mapping the topography of tradition onto the modern form through
-        obsessive, unhurried handcraft.
+        We at Trinjen believe in great craft. All our pieces are hand crafted with extreme precision and attention to detail. For us quality comes first.
       </p>
       <Link href="/manifesto" className="micro-caps thread-link">
         Read Our Manifesto
