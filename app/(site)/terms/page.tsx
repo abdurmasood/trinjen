@@ -5,26 +5,26 @@ import { LegalPage } from "@/app/_components/legal-page";
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Terms of Service",
   description:
-    "The terms that cover your use of the Trinjen By Saima website and the commissions you place with us.",
+    "The terms that cover your use of the Trinjen By Saima website and the orders you place with us.",
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" lastUpdated="December 24, 2026">
+    <LegalPage title="Terms of Service" lastUpdated="December 28, 2026">
       <h2>About these terms</h2>
       <p>
-        These terms cover your use of this website and the commissions you place with Trinjen By
+        These terms cover your use of this website and the orders you place with Trinjen By
         Saima (“Trinjen”, “we”, “us”). By using the website, you agree to them. If you don’t
         agree, please don’t use it.
       </p>
 
-      <h2>Consultations and commissions</h2>
+      <h2>Consultations and orders</h2>
       <p>
         This website shows our work and lets you contact us. You can’t place an order or pay
-        through it. Asking for a consultation doesn’t commit you or us to a commission.
+        through it. Asking for a consultation doesn’t commit you or us to an order.
       </p>
-      <p>A commission begins only when we have both agreed the details in writing, including:</p>
+      <p>An order begins only when we have both agreed the details in writing, including:</p>
       <ul>
         <li>the design, materials and measurements</li>
         <li>the price, any deposit, and when payments are due</li>
@@ -32,11 +32,11 @@ export default function TermsPage() {
         <li>how alterations, changes, cancellations and refunds will work</li>
       </ul>
       <p>
-        Email and WhatsApp messages count as writing. If what we agree for your commission differs
-        from these terms, the commission agreement applies.
+        Email and WhatsApp messages count as writing. If what we agree for your order differs
+        from these terms, the order agreement applies.
       </p>
 
-      <h2>Your part in a commission</h2>
+      <h2>Your part in an order</h2>
       <p>
         Please give us accurate measurements and information, and tell us promptly if anything
         changes. Mistakes in what we’re given can affect the fit, the price or the timeline.
@@ -88,7 +88,7 @@ export default function TermsPage() {
       <h2>Changes to these terms</h2>
       <p>
         We may update these terms and will change the date at the top when we do. A change won’t
-        alter a commission we have already agreed with you.
+        alter an order we have already agreed with you.
       </p>
 
       <h2>Contact</h2>
