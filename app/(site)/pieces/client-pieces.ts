@@ -5,10 +5,10 @@ import copperUnderFlowers from "@/public/images/commissions/bride-in-copper-unde
 import orangeCloseUp from "@/public/images/commissions/bride-in-orange-close-up.jpg";
 import orangeInDoorway from "@/public/images/commissions/bride-in-orange-in-doorway.jpg";
 import orangeSmiling from "@/public/images/commissions/bride-in-orange-smiling.jpg";
-import pinkCloseUp from "@/public/images/commissions/bride-in-pink-close-up.jpg";
-import pinkTwirling from "@/public/images/commissions/bride-in-pink-twirling.jpg";
-import pinkUnderVeil from "@/public/images/commissions/bride-in-pink-under-veil.jpg";
-import pinkWithHenna from "@/public/images/commissions/bride-in-pink-with-henna.jpg";
+import pinkCloseUp from "@/public/images/client-pieces/bride-in-pink-close-up.jpg";
+import pinkTwirling from "@/public/images/client-pieces/bride-in-pink-twirling.jpg";
+import pinkUnderVeil from "@/public/images/client-pieces/bride-in-pink-under-veil.jpg";
+import pinkWithHenna from "@/public/images/client-pieces/bride-in-pink-with-henna.jpg";
 
 type Photo = { src: StaticImageData; alt: string };
 
