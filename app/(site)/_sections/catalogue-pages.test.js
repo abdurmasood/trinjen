@@ -6,6 +6,8 @@ const ROOT = `${import.meta.dir}/../../..`;
 const sections = readFileSync(`${ROOT}/catalogue-pages/pages.html`, "utf8")
   .split("<section")
   .slice(1);
+// The coming soon page repeats in the magazine but is designed once.
+const designedPages = [...new Set(CATALOGUE_PAGES)];
 const idOf = (page) => page.src.match(/([^/]+)\.webp$/)[1];
 
 test("each piece's photo and details face each other", () => {
@@ -32,10 +34,10 @@ test("screen readers get exactly the words printed on each page", () => {
   const printed = sections.map((section) =>
     [...section.matchAll(/<(h1|p)>(.*?)<\/\1>/g)].map((match) => match[2]),
   );
-  expect(CATALOGUE_PAGES.map(({ text }) => text?.split("\n\n") ?? [])).toEqual(printed);
+  expect(designedPages.map(({ text }) => text?.split("\n\n") ?? [])).toEqual(printed);
 });
 
 test("the page source is in reading order", () => {
   const ids = sections.map((section) => section.match(/id="([^"]+)"/)[1]);
-  expect(CATALOGUE_PAGES.map(idOf)).toEqual(ids);
+  expect(designedPages.map(idOf)).toEqual(ids);
 });

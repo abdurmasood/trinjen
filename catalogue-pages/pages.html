@@ -38,11 +38,11 @@
       .details p + p { margin-top: 24px; }
 
       .photos { display: grid; grid-template: repeat(2, 412px) / 580px 420px; gap: 20px; margin: 44px 0 40px; }
-      .photos.flipped { grid-template-columns: 420px 580px; }
       .photos > :first-child { grid-area: 1 / 1 / 3 / 2; }
-      .photos.flipped > :first-child { grid-area: 1 / 2 / 3 / 3; }
       .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-height: 0; }
       .photos img { min-height: 0; }
+
+      .coming-soon { display: grid; place-items: center; background: #f3eee6; }
     </style>
   </head>
   <body>
@@ -73,60 +73,26 @@
       <p>Placeholder: the fabric, the handwork and how it was made.</p>
     </section>
 
-    <section class="page" id="blush">
-      <img src="../public/images/commissions/bride-in-pink-twirling.jpg" alt="" style="object-position: 50% 100%" />
+    <section class="page" id="cream">
+      <img src="photos/cream.jpg" alt="" />
     </section>
-    <section class="page details" id="blush-details">
-      <h1>Blush</h1>
-      <div class="photos flipped">
-        <img src="../public/images/commissions/bride-in-pink-with-henna.jpg" alt="" style="object-position: 50% 100%" />
-        <img src="photos/blush-detail.jpg" alt="" />
-        <img src="../public/images/commissions/bride-in-pink-close-up.jpg" alt="" style="object-position: 50% 45%" />
-      </div>
-      <p>A pale pink outfit with a full skirt, embroidered with deep pink flowers and pale borders, with a matching dupatta.</p>
-      <p>Placeholder: the fabric, the handwork and how it was made.</p>
-    </section>
-
-    <section class="page" id="copper">
-      <img src="../public/images/commissions/bride-in-copper-under-flowers.jpg" alt="" style="object-position: 50% 100%" />
-    </section>
-    <section class="page details" id="copper-details">
-      <h1>Copper</h1>
+    <section class="page details" id="cream-details">
+      <h1>Cream</h1>
       <div class="photos">
-        <img src="../public/images/commissions/bride-in-copper-on-garden-steps.jpg" alt="" />
-        <img src="photos/copper-detail.jpg" alt="" style="object-position: 50% 80%" />
-        <img src="../public/images/commissions/bride-in-copper-holding-hands.jpg" alt="" style="object-position: 50% 35%" />
+        <img src="photos/cream-neckline.jpg" alt="" />
+        <img src="photos/cream-sleeve.jpg" alt="" />
+        <div class="pair">
+          <img src="photos/cream-lattice.jpg" alt="" />
+          <img src="photos/cream-hem.jpg" alt="" />
+        </div>
       </div>
-      <p>A copper outfit with embroidered, scalloped hems, a sheer dupatta and a matching pouch.</p>
+      <p>A cream kameez in a gold lattice of flowers, with paisleys at the neckline and hem, over cream trousers.</p>
       <p>Placeholder: the fabric, the handwork and how it was made.</p>
     </section>
 
-    <section class="page" id="marigold">
-      <img src="../public/images/commissions/bride-in-orange-in-doorway.jpg" alt="" style="object-position: 50% 100%" />
-    </section>
-    <section class="page details" id="marigold-details">
-      <h1>Marigold</h1>
-      <div class="photos flipped">
-        <img src="photos/marigold-detail.jpg" alt="" />
-        <img src="../public/images/commissions/bride-in-orange-smiling.jpg" alt="" style="object-position: 50% 45%" />
-        <img src="../public/images/commissions/bride-in-orange-close-up.jpg" alt="" style="object-position: 50% 20%" />
-      </div>
-      <p>A yellow outfit under an orange and plum dupatta, edged with gold fringe and mirror work.</p>
-      <p>Placeholder: the fabric, the handwork and how it was made.</p>
-    </section>
-
-    <section class="page" id="ember">
-      <img src="photos/ember.jpg" alt="" style="object-position: 50% 100%" />
-    </section>
-    <section class="page details" id="ember-details">
-      <h1>Ember</h1>
-      <div class="photos">
-        <img src="../public/images/hero/bride-seated-with-henna.jpg" alt="" />
-        <img src="photos/ember-detail.jpg" alt="" />
-        <img src="../public/images/hero/bride-seated-below-mirror.jpg" alt="" style="object-position: 50% 75%" />
-      </div>
-      <p>A deep yellow outfit scattered with small embroidered flowers, under a red, orange and plum dupatta.</p>
-      <p>Placeholder: the fabric, the handwork and how it was made.</p>
+    <!-- Fills both pages of every spread still waiting for a piece. -->
+    <section class="page coming-soon" id="coming-soon">
+      <h1>Coming soon</h1>
     </section>
 
     <section class="page cover" id="back-cover">
