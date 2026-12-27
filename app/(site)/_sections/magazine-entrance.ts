@@ -11,15 +11,15 @@ type Entrance = {
 };
 
 const SPREAD: Entrance = {
-  openPages: [9, 10],
+  openPages: [3, 4],
   speed: 1.15,
-  gaps: [0, 110, 130, 180, 280],
+  gaps: [0, 280],
 };
 // Single pages take more turns to close, so there are fewer and they go faster.
 const SINGLE: Entrance = {
-  openPages: [8],
+  openPages: [4],
   speed: 1.7,
-  gaps: [0, 80, 80, 85, 95, 115, 150, 220],
+  gaps: [0, 115, 150, 220],
 };
 const RIFFLE_DELAY = 250;
 const FRONT_COVER = 0;
