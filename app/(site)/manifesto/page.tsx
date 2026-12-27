@@ -5,7 +5,7 @@ import "./manifesto.css";
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Manifesto",
   description:
-    "Why Trinjen By Saima makes couture slowly: time-honored techniques, fine silks and metallic threads, and a dialogue behind every commission.",
+    "Why Trinjen By Saima makes couture slowly: time-honored techniques, fine silks and metallic threads, and a dialogue behind every piece.",
   alternates: { canonical: "/manifesto" },
 };
 
@@ -40,7 +40,7 @@ export default function ManifestoPage() {
         </blockquote>
 
         <p>
-          Every commission is a{" "}
+          Every piece is a{" "}
           <span className="whitespace-nowrap">dialogue—a</span> careful
           translation of individual
           essence into sartorial form. We source the finest silks, the most

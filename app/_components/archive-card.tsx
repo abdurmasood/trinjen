@@ -22,7 +22,7 @@ export function ArchiveCard({ href, image, title, detail }: ArchiveCardProps) {
       </div>
       <h3 className="card-title">{title}</h3>
       <p className="card-detail">{detail}</p>
-      <span className="micro-caps thread-link">View Commission</span>
+      <span className="micro-caps thread-link">View Piece</span>
     </Link>
   );
 }

@@ -41,7 +41,7 @@ export default function CommissionPage({ params }: CommissionPageProps) {
 function CommissionSkeleton() {
   return (
     <div className="commission-page commission-skeleton">
-      <p className="sr-only">Loading commission</p>
+      <p className="sr-only">Loading piece</p>
       <div className="commission-header" aria-hidden="true">
         <div className="commission-lettering">
           <span>&nbsp;</span>
@@ -103,7 +103,7 @@ async function CommissionArticle({
       </div>
 
       <section className="commission-invitation">
-        <h2>Begin your own commission</h2>
+        <h2>Begin your own piece</h2>
         <a
           href={whatsappLink()}
           target="_blank"
@@ -114,7 +114,7 @@ async function CommissionArticle({
           Book an Appointment
         </a>
         <Link href="/#commission" className="micro-caps thread-link">
-          All Commissions
+          All Pieces
         </Link>
       </section>
     </article>
