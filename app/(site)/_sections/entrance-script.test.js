@@ -64,7 +64,7 @@ describe("entrance script", () => {
   });
 
   test("drops a section hash on a reload so the browser can't jump to it", () => {
-    const { overlay, view, history } = loadPage({ navigation: "reload", hash: "#commission" });
+    const { overlay, view, history } = loadPage({ navigation: "reload", hash: "#pieces" });
     expect(overlay.dataset.entrance).toBe("waiting");
     expect(view.url).toBe("/?from=test");
     expect(history.state).toEqual({ router: "state" });

@@ -5,7 +5,7 @@ import { whatsappLink } from "./whatsapp-link";
 import "./chat-bar.css";
 
 /** The homepage has its own chat and booking buttons, and legal pages need none. */
-const SEGMENTS_WITH_CHAT = new Set(["manifesto", "commissions"]);
+const SEGMENTS_WITH_CHAT = new Set(["manifesto", "pieces"]);
 
 /** Keeps the WhatsApp chat within reach on phones. Hidden on larger screens. */
 export function ChatBar() {

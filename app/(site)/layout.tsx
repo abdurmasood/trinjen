@@ -14,7 +14,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <SiteNav />
         <div className="grow">{children}</div>
         <SiteFooter />
-        {/* An unknown commission's URL is only known on request. */}
+        {/* An unknown piece's URL is only known on request. */}
         <Suspense>
           <ChatBar />
         </Suspense>

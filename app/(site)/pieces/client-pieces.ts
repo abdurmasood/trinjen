@@ -1,18 +1,18 @@
 import type { StaticImageData } from "next/image";
-import copperHoldingHands from "@/public/images/commissions/bride-in-copper-holding-hands.jpg";
-import copperOnGardenSteps from "@/public/images/commissions/bride-in-copper-on-garden-steps.jpg";
-import copperUnderFlowers from "@/public/images/commissions/bride-in-copper-under-flowers.jpg";
-import orangeCloseUp from "@/public/images/commissions/bride-in-orange-close-up.jpg";
-import orangeInDoorway from "@/public/images/commissions/bride-in-orange-in-doorway.jpg";
-import orangeSmiling from "@/public/images/commissions/bride-in-orange-smiling.jpg";
-import pinkCloseUp from "@/public/images/commissions/bride-in-pink-close-up.jpg";
-import pinkTwirling from "@/public/images/commissions/bride-in-pink-twirling.jpg";
-import pinkUnderVeil from "@/public/images/commissions/bride-in-pink-under-veil.jpg";
-import pinkWithHenna from "@/public/images/commissions/bride-in-pink-with-henna.jpg";
+import copperHoldingHands from "@/public/images/client-pieces/bride-in-copper-holding-hands.jpg";
+import copperOnGardenSteps from "@/public/images/client-pieces/bride-in-copper-on-garden-steps.jpg";
+import copperUnderFlowers from "@/public/images/client-pieces/bride-in-copper-under-flowers.jpg";
+import orangeCloseUp from "@/public/images/client-pieces/bride-in-orange-close-up.jpg";
+import orangeInDoorway from "@/public/images/client-pieces/bride-in-orange-in-doorway.jpg";
+import orangeSmiling from "@/public/images/client-pieces/bride-in-orange-smiling.jpg";
+import pinkCloseUp from "@/public/images/client-pieces/bride-in-pink-close-up.jpg";
+import pinkTwirling from "@/public/images/client-pieces/bride-in-pink-twirling.jpg";
+import pinkUnderVeil from "@/public/images/client-pieces/bride-in-pink-under-veil.jpg";
+import pinkWithHenna from "@/public/images/client-pieces/bride-in-pink-with-henna.jpg";
 
 type Photo = { src: StaticImageData; alt: string };
 
-export type Commission = {
+export type ClientPiece = {
   slug: string;
   client: string;
   itemName: string;
@@ -25,7 +25,7 @@ export type Commission = {
 
 // PLACEHOLDERS: none of this is real client work. Replace the slugs, names,
 // photos and stories, with each client's permission, before this goes live.
-export const COMMISSIONS: Commission[] = [
+export const CLIENT_PIECES: ClientPiece[] = [
   {
     slug: "armeens-nikkah",
     client: "Armeen’s Nikkah",

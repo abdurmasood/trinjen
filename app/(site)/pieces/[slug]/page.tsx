@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { whatsappLink } from "@/app/_components/whatsapp-link";
+import { CLIENT_PIECES } from "../client-pieces";
+import "./piece.css";
+
+type PiecePageProps = PageProps<"/pieces/[slug]">;
+
+export function generateStaticParams() {
+  return CLIENT_PIECES.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PiecePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const piece = CLIENT_PIECES.find((item) => item.slug === slug);
+
+  if (!piece) return {};
+
+  return {
+    title: `Trinjen By Saima | ${piece.client}`,
+    // Placeholder content. Once it's real, remove this and add to the sitemap.
+    robots: { index: false },
+  };
+}
+
+// The slug is read inside the boundary so every piece link can share one
+// prefetched shell. generateStaticParams alone doesn't allow that.
+export default function PiecePage({ params }: PiecePageProps) {
+  return (
+    <Suspense fallback={<PieceSkeleton />}>
+      <PieceArticle params={params} />
+    </Suspense>
+  );
+}
+
+function PieceSkeleton() {
+  return (
+    <div className="piece-page piece-skeleton">
+      <p className="sr-only">Loading piece</p>
+      <div className="piece-header" aria-hidden="true">
+        <div className="piece-lettering">
+          <span>&nbsp;</span>
+          <span>&nbsp;</span>
+        </div>
+        <p>&nbsp;</p>
+      </div>
+      <div className="piece-photo piece-lead" />
+    </div>
+  );
+}
+
+async function PieceArticle({
+  params,
+}: Pick<PiecePageProps, "params">) {
+  const { slug } = await params;
+  const piece = CLIENT_PIECES.find((item) => item.slug === slug);
+  if (!piece) notFound();
+
+  return (
+    <article className="piece-page">
+      <header className="piece-header">
+        <h1>
+          <span className="sr-only">{piece.itemName}</span>
+          <span className="piece-lettering" aria-hidden="true">
+            {piece.lettering.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </span>
+        </h1>
+        <p>{piece.client}</p>
+      </header>
+
+      {/* Unoptimized, as on the homepage, so photos are served as supplied. */}
+      <div className="piece-photo piece-lead">
+        <Image
+          src={piece.photo.src}
+          alt={piece.photo.alt}
+          fill
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          placeholder="blur"
+        />
+      </div>
+
+      <div className="piece-story">
+        {piece.story.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+
+      <div className="piece-gallery">
+        {piece.gallery.map((photo) => (
+          <div key={photo.src.src} className="piece-photo">
+            <Image src={photo.src} alt={photo.alt} fill unoptimized />
+          </div>
+        ))}
+      </div>
+
+      <section className="piece-invitation">
+        <h2>Begin your own piece</h2>
+        <a
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="piece-booking"
+          aria-label="Book an Appointment on WhatsApp"
+        >
+          Book an Appointment
+        </a>
+        <Link href="/#pieces" className="micro-caps thread-link">
+          All Pieces
+        </Link>
+      </section>
+    </article>
+  );
+}

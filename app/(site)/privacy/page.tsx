@@ -4,17 +4,17 @@ import { LegalPage } from "@/app/_components/legal-page";
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Privacy Policy",
   description:
-    "How Trinjen By Saima handles personal information when you visit this website, contact us or commission a garment.",
+    "How Trinjen By Saima handles personal information when you visit this website, contact us or order a garment.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="December 24, 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="December 28, 2026">
       <h2>About this policy</h2>
       <p>
         This policy explains how Trinjen By Saima (“Trinjen”, “we”, “us”) handles personal
-        information when you visit this website, contact us or commission a garment.
+        information when you visit this website, contact us or order a garment.
       </p>
 
       <h2>Information we receive</h2>
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           anything you include in your message.
         </li>
         <li>
-          <strong>When you commission a garment:</strong> the details we need to make and deliver
+          <strong>When you order a garment:</strong> the details we need to make and deliver
           it, such as measurements, design preferences, photographs you send, a delivery address
           and payment records.
         </li>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
       <p>We use personal information to:</p>
       <ul>
         <li>reply to you and arrange consultations</li>
-        <li>agree, make, fit and deliver your commission</li>
+        <li>agree, make, fit and deliver your order</li>
         <li>keep business records and meet our legal obligations</li>
         <li>keep the website secure and resolve disputes</li>
       </ul>
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
       <h2>Who we share it with</h2>
       <p>We don’t sell your personal information. We share it only when needed with:</p>
       <ul>
-        <li>artisans and delivery companies working on your commission</li>
+        <li>artisans and delivery companies working on your order</li>
         <li>providers of services such as website hosting, email, messaging and payments</li>
         <li>professional advisers, or authorities when the law requires it</li>
       </ul>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
       <h2>How long we keep it</h2>
       <p>
         We keep personal information only for as long as we need it to answer you, complete and
-        support your commission, keep required records and resolve disputes. After that, we delete
+        support your order, keep required records and resolve disputes. After that, we delete
         it or make it anonymous.
       </p>
 
