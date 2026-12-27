@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BOOKING_MESSAGE, whatsappLink } from "@/app/_components/whatsapp-link";
+import { whatsappLink } from "@/app/_components/whatsapp-link";
 import { COMMISSIONS } from "../commissions";
 import "./commission.css";
 
@@ -105,7 +105,7 @@ async function CommissionArticle({
       <section className="commission-invitation">
         <h2>Begin your own commission</h2>
         <a
-          href={whatsappLink(BOOKING_MESSAGE)}
+          href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="commission-booking"

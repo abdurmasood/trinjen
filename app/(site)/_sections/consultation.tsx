@@ -1,11 +1,11 @@
-import { BOOKING_MESSAGE, whatsappLink } from "@/app/_components/whatsapp-link";
+import { whatsappLink } from "@/app/_components/whatsapp-link";
 
 export function Consultation() {
   return (
     <section className="consultation" id="consultation">
       <h2>
         <a
-          href={whatsappLink(BOOKING_MESSAGE)}
+          href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="consultation-link"
