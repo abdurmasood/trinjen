@@ -2,24 +2,52 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* Clips a turning page at the edge of the screen, never the page scroll. */
+  /* Clips a turning page at the edge of the screen, never the page scroll.
+     --spare is the height the magazine, the line and the arrows leave over. The
+     title and the gaps share it out on short screens, so it all fits on one. */
   .catalogue {
-    max-width: 1600px;
-    margin: 0 auto;
+    --spare: calc(100svh - min(72svh, 107.4vw) - 56px);
     padding: 0 var(--page-gutter) var(--space-xl);
     overflow-x: clip;
-    scroll-margin-top: var(--nav-height);
+    scroll-margin-top: var(--space-md);
+  }
+
+  .catalogue-heading {
+    margin-bottom: min(36px, var(--spare) * 0.215);
+    font-family: var(--font-display);
+    text-align: center;
+  }
+
+  .catalogue-title {
+    padding-top: 0.1em;
+    font-family: var(--font-display-italic);
+    font-size: min(16.5vw, 11.5svh, var(--spare) * 0.575);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .catalogue-line {
+    margin-top: min(20px, var(--spare) * 0.125);
+    font-size: min(20px, 5.2vw);
+    line-height: 1.2;
   }
 
   .magazine {
     --page-aspect: 1.377;
     --page-width: min(78vw, 72svh / var(--page-aspect));
+    --stage-width: var(--page-width);
+    --badge-size: min(104px, var(--page-width) * 0.36);
+    --badge-overhang: calc(var(--badge-size) * 0.25);
+    position: relative;
   }
 
   /* The open pages' exact size, so nothing moves when the magazine arrives. */
   .magazine-stage {
     position: relative;
-    width: var(--page-width);
+    width: var(--stage-width);
     height: calc(var(--page-width) * var(--page-aspect));
     margin-inline: auto;
   }
@@ -76,35 +104,129 @@
     outline-offset: 5px;
   }
 
-  .magazine-controls {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-lg);
-    margin-top: var(--space-lg);
+  /* On the closed cover's outer edge, clear of the face and the lettering. */
+  .magazine-badge {
+    position: absolute;
+    top: calc(var(--page-width) * var(--page-aspect) * 0.41 - var(--badge-size) / 2);
+    left: calc(50% + var(--page-width) / 2 - var(--badge-size) + var(--badge-overhang));
+    display: grid;
+    place-items: center;
+    width: var(--badge-size);
+    height: var(--badge-size);
+    border-radius: 50%;
+    background: var(--pin-orange);
+    font-family: var(--font-display);
+    font-size: calc(var(--badge-size) * 0.286);
+    pointer-events: none;
   }
 
-  .magazine-controls button {
+  .magazine-badge-edge {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--badge-overhang);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .magazine-badge[data-away] {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  /* Keeps its height while away, so opening the magazine moves nothing below. */
+  .magazine-turner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: min(var(--space-md), var(--spare) * 0.14);
+  }
+
+  .magazine-turner[data-away] { visibility: hidden; }
+
+  .magazine-turner p {
+    min-width: 100px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .magazine-arrow {
     position: relative;
     cursor: pointer;
   }
 
-  /* The main way to turn pages, so easy to hit with a mouse too. */
-  .magazine-controls button::after {
-    content: "";
-    position: absolute;
-    inset: -16px -20px;
+  .magazine-arrow svg {
+    width: 56px;
+    height: 18px;
   }
 
-  .magazine-controls [aria-disabled="true"] {
-    opacity: 0.35;
+  /* The main way to turn pages, so easy to hit with a mouse too. */
+  .magazine-arrow::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+
+  .magazine-arrow[aria-disabled="true"] {
+    opacity: 0.25;
     cursor: default;
+  }
+
+  .magazine-badge:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .magazine-arrow:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 8px;
+  }
+
+  /* Leaves at once, and returns when the closing cover has nearly landed. */
+  @media (prefers-reduced-motion: no-preference) {
+    .magazine-badge {
+      transition: opacity 0.35s 0.7s, scale 0.5s 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .magazine-badge[data-away] {
+      transition: opacity 0.12s, scale 0.12s, visibility 0s 0.12s;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .magazine {
+      --badge-size: min(148px, var(--page-width) * 0.36);
+      --badge-overhang: calc(var(--badge-size) * 0.5);
+    }
+  }
+
+  /* Upright tablets, where a turning page rises further above the magazine. */
+  @media (min-width: 768px) and (orientation: portrait) {
+    .catalogue-heading { margin-bottom: min(60px, var(--spare) * 0.22); }
+    .catalogue-line { margin-top: min(44px, var(--spare) * 0.16); }
+    .magazine-turner { margin-top: min(var(--space-md), var(--spare) * 0.09); }
   }
 
   /* Two pages side by side, exactly when leafthrough opens a spread. A third of
      the screen each, so a cover centred on its own still leaves room for both. */
   @media (min-width: 768px) and (orientation: landscape) {
-    .magazine { --page-width: min(33vw, 78svh / var(--page-aspect)); }
-    .magazine-stage { width: calc(var(--page-width) * 2); }
+    .catalogue {
+      --spare: calc(100svh - min(78svh, 45.45vw) - 56px);
+      scroll-margin-top: clamp(0px, var(--spare) - 17.15svh, var(--space-md));
+    }
+
+    .catalogue-heading { margin-bottom: min(2svh, var(--spare) * 0.117); }
+    .catalogue-title { font-size: min(11.5svh, var(--spare) * 0.67); }
+    .catalogue-line { margin-top: min(3.4svh, 31px, var(--spare) * 0.2); }
+    .magazine-turner { margin-top: min(1.4svh, var(--spare) * 0.08); }
+
+    .magazine {
+      --page-width: min(33vw, 78svh / var(--page-aspect));
+      --stage-width: calc(var(--page-width) * 2);
+    }
 
     .magazine-reader {
       left: 0;
@@ -121,6 +243,42 @@
     .magazine-cover { margin-inline: auto; }
     .magazine[data-shown][data-closed="front"] .magazine-reader { translate: -25% -50%; }
     .magazine[data-shown][data-closed="back"] .magazine-reader { translate: 25% -50%; }
+  }
+
+  /* Sideways phones: no height for arrows below, so one goes either side. */
+  @media (orientation: landscape) and (max-height: 600px) {
+    .catalogue { scroll-margin-top: 0; }
+    .catalogue-heading { margin-bottom: 2svh; }
+    .catalogue-title { font-size: 11.5svh; }
+
+    .catalogue-line {
+      margin-top: 3svh;
+      font-size: clamp(16px, 4.4svh, 20px);
+    }
+
+    .magazine { --badge-overhang: calc(var(--badge-size) * 0.5); }
+
+    .magazine-turner {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      justify-content: space-between;
+      width: calc(var(--stage-width) + 176px);
+      margin-top: 0;
+      translate: -50%;
+      pointer-events: none;
+    }
+
+    .magazine-arrow { pointer-events: auto; }
+
+    .magazine-turner p {
+      position: absolute;
+      top: calc(50% + 24px);
+      right: 28px;
+      min-width: 0;
+      font-size: 18px;
+      white-space: nowrap;
+      translate: 50%;
+    }
   }
 
   @media (min-width: 768px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
