@@ -124,8 +124,7 @@ export function SiteFooter() {
       <div className="footer-links">
         <div className="footer-col">
           <FooterHeading>Inquiries</FooterHeading>
-          <FooterLink href="mailto:help@trinjen.com">help@trinjen.com</FooterLink>
-          <FooterLink href="mailto:press@trinjen.com">press@trinjen.com</FooterLink>
+          <FooterLink href="mailto:trinjenbysaima@gmail.com">trinjenbysaima@gmail.com</FooterLink>
         </div>
         <div className="footer-col">
           <FooterHeading>Legal</FooterHeading>

@@ -29,7 +29,7 @@ const STRUCTURED_DATA = {
       description: SITE_DESCRIPTION,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/images/logo.png`,
-      email: "help@trinjen.com",
+      email: "trinjenbysaima@gmail.com",
     },
   ],
 };
