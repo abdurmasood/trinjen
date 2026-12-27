@@ -15,9 +15,6 @@ type Piece = {
   detailsAlt: string;
 };
 
-const HOW_IT_WAS_MADE =
-  "Placeholder: the fabric, the handwork and how it was made.";
-
 // PLACEHOLDERS: every name and description is a stand-in. Replace them before
 // this goes live. The words are also printed on the pages: see
 // catalogue-pages/README.md.
@@ -44,24 +41,14 @@ export const PIECES: Piece[] = [
   },
 ];
 
-const COMING_SOON: CataloguePage = {
-  src: pageImage("coming-soon"),
-  alt: "A page kept for a piece still to come",
-  text: "Coming soon",
-};
-
-/** Spreads waiting for a piece. Take one away for each piece added. */
-const COMING_SOON_SPREADS = 3;
-
 /** In reading order. The covers stand alone and the pages between them pair up. */
 export const CATALOGUE_PAGES: CataloguePage[] = [
   {
     src: pageImage("cover"),
     alt: "Front cover: under the Trinjen masthead, a bride in orange, plum and yellow sits in warm light, smiling with her eyes lowered",
-    text: "Five looks, all made by hand\n\nShaadi season\n\nBridal couture by Saima",
+    text: "Two looks, all made by hand\n\nShaadi season\n\nBridal couture by Saima",
   },
   ...PIECES.flatMap(piecePages),
-  ...Array<CataloguePage>(COMING_SOON_SPREADS * 2).fill(COMING_SOON),
   {
     src: pageImage("back-cover"),
     alt: "Back cover: the Trinjen monogram in white on black",
@@ -76,7 +63,7 @@ function piecePages(piece: Piece): CataloguePage[] {
     {
       src: pageImage(`${slug}-details`),
       alt: detailsAlt,
-      text: [name, description, HOW_IT_WAS_MADE].join("\n\n"),
+      text: [name, description].join("\n\n"),
     },
   ];
 }
