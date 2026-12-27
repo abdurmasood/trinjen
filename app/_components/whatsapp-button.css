@@ -40,7 +40,7 @@
       clip-path: inset(100% 0 0 0);
     }
 
-    .arrow {
+    .icon {
       --fill-delay: 0.05s;
 
       display: flex;
