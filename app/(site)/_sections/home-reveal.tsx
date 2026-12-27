@@ -94,7 +94,10 @@ function RevealOnce({ children }: HomeRevealProps) {
 function startReveal(root: HTMLElement, context: gsap.Context) {
   const paragraph = root.querySelector<HTMLElement>(".manifesto p");
   const link = root.querySelector<HTMLElement>(".manifesto .thread-link");
-  const headings = gsap.utils.toArray<HTMLElement>(".archive-title", root);
+  const headings = gsap.utils.toArray<HTMLElement>(
+    ".archive-title, .catalogue-heading",
+    root,
+  );
   const cards = findCards(root);
   const consultation = gsap.utils.toArray<HTMLElement>(
     ".consultation-link",

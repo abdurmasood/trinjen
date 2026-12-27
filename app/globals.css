@@ -572,6 +572,7 @@
         .card-image-wrap,
         .card-title,
         .card-detail,
+        .catalogue-heading,
         .consultation-link
       ) {
       opacity: 0;

@@ -20,6 +20,8 @@ import type {
 import { offerHeavyWork } from "@/app/_components/heavy-work";
 import { buildWhenQuiet } from "@/app/_components/build-when-quiet";
 import type { CataloguePage } from "./catalogue-pages";
+import { offeredControl, pageNumbers } from "./magazine-control";
+import { MagazineControls } from "./magazine-controls";
 import {
   entranceReducer,
   INITIAL_ENTRANCE,
@@ -70,6 +72,7 @@ const Reader = lazy(loadReader);
  */
 export function Magazine({ pages }: { pages: CataloguePage[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const readerRef = useRef<LeafThroughHandle>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { state, dispatch, close, stop } = useEntrance(pages, rootRef, readerRef);
@@ -100,7 +103,7 @@ export function Magazine({ pages }: { pages: CataloguePage[] }) {
       onPointerDownCapture={() => state.phase === "riffling" && stop()}
       onKeyDownCapture={(event) => event.key !== "Tab" && stop()}
     >
-      <div className="magazine-stage">
+      <div ref={stageRef} className="magazine-stage">
         <Image
           src={pages[0].src}
           alt={pages[0].alt}
@@ -151,36 +154,21 @@ export function Magazine({ pages }: { pages: CataloguePage[] }) {
           </Suspense>
         )}
       </div>
-      <div className="magazine-controls">
-        {/* Not `disabled`, which would drop keyboard focus at either cover. */}
-        <button
-          type="button"
-          className="micro-caps thread-link"
-          aria-label="Previous page"
-          aria-disabled={!isVisible || isAtFront}
-          onClick={() => turnPage("prev")}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          className="micro-caps thread-link"
-          aria-label="Next page"
-          aria-disabled={!isVisible || isAtBack}
-          onClick={() => turnPage("next")}
-        >
-          Next
-        </button>
-      </div>
+      <MagazineControls
+        offered={offeredControl(state)}
+        visiblePages={visiblePages}
+        pageCount={pages.length}
+        stageRef={stageRef}
+        turnPage={turnPage}
+      />
     </div>
   );
 }
 
 /** Announced on each turn, but not while the pages riffle by themselves. */
 function pageLabel({ visiblePages, pageCount }: PageChangeDetail) {
-  const numbers = visiblePages.map((page) => page + 1);
-  const pages = numbers.length > 1 ? "Pages" : "Page";
-  return `${pages} ${numbers.join("–")} of ${pageCount}`;
+  const pages = visiblePages.length > 1 ? "Pages" : "Page";
+  return `${pages} ${pageNumbers(visiblePages)} of ${pageCount}`;
 }
 
 /** Loads the magazine when it won't be noticed, then flicks it shut once it is in view. */
