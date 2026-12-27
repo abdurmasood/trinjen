@@ -1,10 +1,10 @@
 import type { StaticImageData } from "next/image";
-import copperHoldingHands from "@/public/images/commissions/bride-in-copper-holding-hands.jpg";
-import copperOnGardenSteps from "@/public/images/commissions/bride-in-copper-on-garden-steps.jpg";
-import copperUnderFlowers from "@/public/images/commissions/bride-in-copper-under-flowers.jpg";
-import orangeCloseUp from "@/public/images/commissions/bride-in-orange-close-up.jpg";
-import orangeInDoorway from "@/public/images/commissions/bride-in-orange-in-doorway.jpg";
-import orangeSmiling from "@/public/images/commissions/bride-in-orange-smiling.jpg";
+import copperHoldingHands from "@/public/images/client-pieces/bride-in-copper-holding-hands.jpg";
+import copperOnGardenSteps from "@/public/images/client-pieces/bride-in-copper-on-garden-steps.jpg";
+import copperUnderFlowers from "@/public/images/client-pieces/bride-in-copper-under-flowers.jpg";
+import orangeCloseUp from "@/public/images/client-pieces/bride-in-orange-close-up.jpg";
+import orangeInDoorway from "@/public/images/client-pieces/bride-in-orange-in-doorway.jpg";
+import orangeSmiling from "@/public/images/client-pieces/bride-in-orange-smiling.jpg";
 import pinkCloseUp from "@/public/images/client-pieces/bride-in-pink-close-up.jpg";
 import pinkTwirling from "@/public/images/client-pieces/bride-in-pink-twirling.jpg";
 import pinkUnderVeil from "@/public/images/client-pieces/bride-in-pink-under-veil.jpg";
