@@ -5,56 +5,52 @@ import "./manifesto.css";
 export const metadata: Metadata = {
   title: "Trinjen By Saima | Manifesto",
   description:
-    "Why Trinjen By Saima makes couture slowly: time-honored techniques, fine silks and metallic threads, and a dialogue behind every piece.",
+      "Why we make bridal and evening wear slowly and by hand, and why quality always comes first at Trinjen.",
   alternates: { canonical: "/manifesto" },
 };
 
-// The reveal splits text at spaces only. The no-wrap spans stop the browser from
-// breaking at a hyphen or dash, which would shift lines when a reveal finishes.
+// The reveal splits text at spaces only. Wrap any hyphenated or dashed word in a
+// no-wrap span, or the browser may break there and shift lines when a reveal finishes.
 export default function ManifestoPage() {
   return (
     <ManifestoReveal>
       <h1 className="manifesto-title">Our Manifesto</h1>
 
       <div className="manifesto-content">
-        <p>
-          Trinjen is not a brand; it is a repository of heritage. We believe
-          that true luxury lies in the preservation of{" "}
-          <span className="whitespace-nowrap">time-honored</span> techniques,
-          the obsessive attention to detail, and the profound connection between
-          the maker and the wearer.
-        </p>
+          <p>
+            We at Trinjen make bridal and evening wear by hand. Every piece is
+            made to order for the woman who will wear it.
+          </p>
 
-        <p>
-          We stand against the ephemeral nature of modern fashion. Our garments
-          are not produced; they are cultivated. They are artifacts meant to
-          transcend seasons and generations, carrying within their threads the
-          stories of the artisans who crafted them and the women who inhabit
-          them.
-        </p>
+          <p>
+            Working this way is slow. Each piece has to be designed, sketched,
+            embroidered and constructed, and we give every step the time it
+            needs. We could work faster if we cared less about the details, but
+            the details are what we love most about this work.
+          </p>
 
-        <blockquote className="manifesto-quote">
-          &quot;We sculpt heritage into silken architecture, mapping the
-          topography of tradition onto the modern form through obsessive,
-          unhurried handcraft.&quot;
-        </blockquote>
+          <blockquote className="manifesto-quote">
+            For us quality always comes first.
+          </blockquote>
 
-        <p>
-          Every piece is a{" "}
-          <span className="whitespace-nowrap">dialogue—a</span> careful
-          translation of individual
-          essence into sartorial form. We source the finest silks, the most
-          intricate metallic threads, and the purest stones, but our most
-          valuable material is time. The time taken to conceptualize, to sketch,
-          to embroider, and to construct.
-        </p>
+          <p>
+            We use fine silks, metallic threads and stones. We are careful about
+            what we choose, because even the best embroidery can&apos;t save a
+            piece made from poor cloth.
+          </p>
 
-        <p>
-          In an era of relentless acceleration, Trinjen chooses the deliberate
-          pace of perfection. We are a sanctuary for the artisan and a
-          destination for those who seek to wear not just clothes, but legacy.
-        </p>
-      </div>
+          <p>
+            The techniques we use are old. They were passed down to us by people
+            who spent their lives getting them right, and we want to keep them in
+            use.
+          </p>
+
+          <p>
+            Before we make anything, we talk to you. We want to know what you
+            like and where you will wear it. We hope you wear it for many years,
+            and then give it to someone you love.
+          </p>
+        </div>
     </ManifestoReveal>
   );
 }
