@@ -8,6 +8,10 @@ const FAILSAFE_MS = 4000;
  * only after this has run, and setting history.scrollRestoration here is too late
  * to stop Chrome, so the page is held at the top until the entrance is over.
  * Any error leaves the entrance off.
+ *
+ * The page's code can take seconds to arrive on a slow phone, so the wordmark's
+ * rise starts here once its fonts are in. CSS plays it; home-entrance.tsx
+ * carries on from wherever it has got to.
  */
 export const ENTRANCE_SCRIPT = `(() => {
   try {
@@ -31,5 +35,16 @@ export const ENTRANCE_SCRIPT = `(() => {
     setTimeout(() => {
       if (entrance.dataset.entrance === "waiting") entrance.dataset.entrance = "done";
     }, ${FAILSAFE_MS});
+
+    const fontOf = (selector) => {
+      const style = getComputedStyle(entrance.querySelector(selector));
+      return style.fontWeight + " 1em " + style.fontFamily;
+    };
+    Promise.all([
+      document.fonts.load(fontOf(".entrance-word"), "TRINJEN"),
+      document.fonts.load(fontOf(".entrance-byline"), "BY SAIMA"),
+    ]).then(() => {
+      if (entrance.dataset.entrance === "waiting") entrance.dataset.rise = String(performance.now());
+    }, () => {});
   } catch {}
 })()`;

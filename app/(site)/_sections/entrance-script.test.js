@@ -3,7 +3,9 @@ import { ENTRANCE_SCRIPT } from "./entrance-script";
 
 /** Runs the inline script against a stand-in page. */
 function loadPage({ hash = "", navigation = "navigate", reducedMotion = false } = {}) {
-  const overlay = { dataset: { entrance: "idle" } };
+  const overlay = { dataset: { entrance: "idle" }, querySelector: (selector) => selector };
+  const fonts = { loaded: [] };
+  const fontsIn = new Promise((resolve) => (fonts.arrive = resolve));
   const timers = [];
   const scrollListeners = new Set();
   const view = { scroll: 0, url: `/?from=test${hash}` };
@@ -15,10 +17,19 @@ function loadPage({ hash = "", navigation = "navigate", reducedMotion = false } 
     },
   };
   const page = {
-    document: { currentScript: { previousElementSibling: overlay } },
+    document: {
+      currentScript: { previousElementSibling: overlay },
+      fonts: {
+        load: (font) => {
+          fonts.loaded.push(font);
+          return fontsIn;
+        },
+      },
+    },
+    getComputedStyle: (selector) => ({ fontWeight: "300", fontFamily: selector }),
     location: { hash, pathname: "/", search: "?from=test" },
     history,
-    performance: { getEntriesByType: () => [{ type: navigation }] },
+    performance: { getEntriesByType: () => [{ type: navigation }], now: () => 1234 },
     scrollTo: (_left, top) => {
       view.scroll = top;
     },
@@ -34,7 +45,7 @@ function loadPage({ hash = "", navigation = "navigate", reducedMotion = false } 
     view.scroll = top;
     scrollListeners.forEach((listener) => listener());
   };
-  return { overlay, timers, view, history, scrollPageTo };
+  return { overlay, timers, view, history, scrollPageTo, fonts };
 }
 
 const stateAfter = (options) => loadPage(options).overlay.dataset.entrance;
@@ -100,5 +111,24 @@ describe("entrance script", () => {
     overlay.dataset.entrance = "running";
     timers[0].callback();
     expect(overlay.dataset.entrance).toBe("running");
+  });
+
+  test("starts the rise once the wordmark's fonts are in", async () => {
+    const { overlay, fonts } = loadPage();
+    expect(fonts.loaded).toEqual(["300 1em .entrance-word", "300 1em .entrance-byline"]);
+    expect(overlay.dataset.rise).toBeUndefined();
+    fonts.arrive();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(overlay.dataset.rise).toBe("1234");
+  });
+
+  test("leaves the rise to the page's code if that started first", async () => {
+    const { overlay, fonts } = loadPage();
+    overlay.dataset.entrance = "running";
+    fonts.arrive();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(overlay.dataset.rise).toBeUndefined();
   });
 });

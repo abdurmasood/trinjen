@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -15,6 +15,7 @@ const MIDDLE_LETTER = (WORDMARK.length - 1) / 2;
 const LOADING_WAIT_MS = 1000;
 const PHONE_WIDTH = 600;
 
+// globals.css plays the same rise when the inline script starts it early.
 const RISE = { at: 0.3, duration: 1.2, stagger: 0.04, gap: 14 };
 const BYLINE = { at: 0.8, fadeIn: 0.6, fadeOut: 0.25 };
 const OPENING = { at: 1.8, hole: 1.5, spread: 1.2, hero: 1.8, heroScale: 0.75 };
@@ -91,7 +92,11 @@ export function HomeEntrance({ children }: HomeEntranceProps) {
         <div className="entrance-cover">
           <div className="entrance-word">
             {WORDMARK.map((letter, index) => (
-              <span key={index} className="entrance-mask">
+              <span
+                key={index}
+                className="entrance-mask"
+                style={{ "--letter": index, "--from-middle": index - MIDDLE_LETTER } as CSSProperties}
+              >
                 <span className="entrance-letter">{letter}</span>
               </span>
             ))}
@@ -121,6 +126,9 @@ function playEntrance(stage: HTMLElement, entrance: HTMLElement) {
   const spread = window.innerWidth * (window.innerWidth <= PHONE_WIDTH ? 0.07 : 0.09);
   const opening = { progress: 0 };
   const heavyWork = planHeavyWork();
+  // Set when the inline script has started the rise in CSS; see entrance-script.ts.
+  const riseStartedAt = Number(entrance.dataset.rise);
+  const isRising = riseStartedAt > 0;
 
   // Skipping to the end with Tab passes through both of these on the way.
   const isSkipped = () => timeline.progress() === 1;
@@ -139,18 +147,22 @@ function playEntrance(stage: HTMLElement, entrance: HTMLElement) {
       onComplete: () => {
         entrance.dataset.entrance = "done";
       },
-    })
-    .from(
-      select(".entrance-letter"),
-      { yPercent: 115, duration: RISE.duration, ease: "expo.out", stagger: RISE.stagger },
-      RISE.at,
-    )
-    .from(
-      masks,
-      { x: fromMiddle(RISE.gap), duration: RISE.duration, ease: "expo.out" },
-      RISE.at,
-    )
-    .from(byline, { opacity: 0, duration: BYLINE.fadeIn }, BYLINE.at)
+    });
+  if (!isRising) {
+    timeline
+      .from(
+        select(".entrance-letter"),
+        { yPercent: 115, duration: RISE.duration, ease: "expo.out", stagger: RISE.stagger },
+        RISE.at,
+      )
+      .from(
+        masks,
+        { x: fromMiddle(RISE.gap), duration: RISE.duration, ease: "expo.out" },
+        RISE.at,
+      )
+      .from(byline, { opacity: 0, duration: BYLINE.fadeIn }, BYLINE.at);
+  }
+  timeline
     .call(heavyWork.download, undefined, HEAVY_WORK.download)
     .call(buildHeavyWork, undefined, HEAVY_WORK.build)
     .call(holdForHeavyWork, undefined, OPENING.at - 0.01)
@@ -180,6 +192,15 @@ function playEntrance(stage: HTMLElement, entrance: HTMLElement) {
       { opacity: 0, duration: DIM.duration },
       DIM.at,
     );
+
+  if (isRising) {
+    // Catches up with the rise, but no further than the build, so the heavy work
+    // still gets done while the wordmark stands still.
+    const elapsed = (performance.now() - riseStartedAt) / 1000;
+    const start = Math.min(elapsed, HEAVY_WORK.build - 0.01);
+    if (start > HEAVY_WORK.download) heavyWork.download();
+    timeline.time(start, true);
+  }
 
   // Everything is in its starting position now, so the wordmark can show.
   entrance.dataset.entrance = "running";
