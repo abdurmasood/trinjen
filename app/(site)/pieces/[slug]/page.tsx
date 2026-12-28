@@ -9,6 +9,11 @@ import "./piece.css";
 
 type PiecePageProps = PageProps<"/pieces/[slug]">;
 
+// These follow the photo widths in piece.css.
+const LEAD_SIZES = "(max-width: 880px) 100vw, 880px";
+const GALLERY_SIZES =
+  "(max-width: 900px) 100vw, (max-width: 1600px) 50vw, 800px";
+
 export function generateStaticParams() {
   return CLIENT_PIECES.map(({ slug }) => ({ slug }));
 }
@@ -75,13 +80,12 @@ async function PieceArticle({
         <p>{piece.client}</p>
       </header>
 
-      {/* Unoptimized, as on the homepage, so photos are served as supplied. */}
       <div className="piece-photo piece-lead">
         <Image
           src={piece.photo.src}
           alt={piece.photo.alt}
           fill
-          unoptimized
+          sizes={LEAD_SIZES}
           loading="eager"
           fetchPriority="high"
           placeholder="blur"
@@ -97,7 +101,16 @@ async function PieceArticle({
       <div className="piece-gallery">
         {piece.gallery.map((photo) => (
           <div key={photo.src.src} className="piece-photo">
-            <Image src={photo.src} alt={photo.alt} fill unoptimized />
+            {/* Loaded before it's scrolled to, but after the lead photo. */}
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes={GALLERY_SIZES}
+              loading="eager"
+              fetchPriority="low"
+              placeholder="blur"
+            />
           </div>
         ))}
       </div>
