@@ -532,6 +532,8 @@
     border-color: transparent;
   }
 
+  .archive-card:focus-visible .thread-link { background-position: 0% 100%; }
+
   /* Hover only where it exists, so taps don't leave it stuck on. */
   @media (hover: hover) {
     .nav-link:hover {
