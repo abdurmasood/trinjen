@@ -236,8 +236,35 @@
     color: var(--pure-white);
   }
 
-  .entrance[data-entrance="waiting"] .entrance-cover > * {
+  .entrance[data-entrance="waiting"]:not([data-rise]) .entrance-cover > * {
     visibility: hidden;
+  }
+
+  /* The rise from home-entrance.tsx, for when the inline script starts it before
+     the page's code arrives. It moves `translate`, which GSAP never touches. */
+  .entrance[data-rise] .entrance-mask {
+    animation: entrance-gather 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+  }
+
+  .entrance[data-rise] .entrance-letter {
+    animation: entrance-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(0.3s + var(--letter) * 0.04s);
+  }
+
+  .entrance[data-rise] .entrance-byline {
+    animation: entrance-fade-in 0.6s cubic-bezier(0.5, 1, 0.89, 1) 0.8s backwards;
+  }
+
+  @keyframes entrance-gather {
+    from { translate: calc(var(--from-middle) * 14px) 0; }
+  }
+
+  @keyframes entrance-rise {
+    from { translate: 0 115%; }
+  }
+
+  @keyframes entrance-fade-in {
+    from { opacity: 0; }
   }
 
   .entrance-word {
