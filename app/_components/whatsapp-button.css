@@ -103,9 +103,13 @@
     }
   }
 
-  /* On phones this is the page's main job, so it doesn't wait for the headline. */
+  /* On phones this is the page's main job, so it is simply there, like the headline. */
   @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-    .whatsapp-button { animation-delay: 0.2s; }
+    .whatsapp-button,
+    html:has(.entrance:is([data-entrance="waiting"], [data-entrance="running"])) .whatsapp-button {
+      visibility: visible;
+      animation: none;
+    }
   }
 }
 
