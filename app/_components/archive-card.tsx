@@ -17,7 +17,7 @@ export function ArchiveCard({ href, image, title, detail }: ArchiveCardProps) {
           alt={image.alt}
           className="card-image"
           fill
-          sizes="(max-width: 900px) 100vw, 30vw"
+          sizes="(max-width: 600px) 76vw, (max-width: 900px) 38vw, 33vw"
         />
       </div>
       <h3 className="card-title">{title}</h3>
