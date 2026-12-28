@@ -3,6 +3,9 @@ import blushByLamplight from "@/public/images/client-pieces/bride-in-blush-by-la
 import blushByWindow from "@/public/images/client-pieces/bride-in-blush-by-window.jpg";
 import blushHoldingPouch from "@/public/images/client-pieces/bride-in-blush-holding-pouch.jpg";
 import blushOnStaircase from "@/public/images/client-pieces/bride-in-blush-on-staircase.jpg";
+import copperHoldingHands from "@/public/images/client-pieces/bride-in-copper-holding-hands.jpg";
+import copperOnGardenSteps from "@/public/images/client-pieces/bride-in-copper-on-garden-steps.jpg";
+import copperUnderFlowers from "@/public/images/client-pieces/bride-in-copper-under-flowers.jpg";
 import orangeCloseUp from "@/public/images/client-pieces/bride-in-orange-close-up.jpg";
 import orangeInDoorway from "@/public/images/client-pieces/bride-in-orange-in-doorway.jpg";
 import orangeSmiling from "@/public/images/client-pieces/bride-in-orange-smiling.jpg";
@@ -104,6 +107,30 @@ export const CLIENT_PIECES: ClientPiece[] = [
       {
         src: pinkUnderVeil,
         alt: "Bride and groom close together under a sheer pink veil",
+      },
+    ],
+  },
+  {
+    slug: "gias-walima",
+    client: "Gia’s Walima",
+    itemName: "Gulnaar",
+    lettering: ["Gul", "naar"],
+    photo: {
+      src: copperOnGardenSteps,
+      alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
+    },
+    story: [
+      "Placeholder: what the client asked for, and the occasion it was for.",
+      "Placeholder: what was made, the techniques used and how long it took.",
+    ],
+    gallery: [
+      {
+        src: copperHoldingHands,
+        alt: "Bride in the copper outfit holding hands with the groom on the garden steps",
+      },
+      {
+        src: copperUnderFlowers,
+        alt: "Bride and groom facing each other in front of an arch of white and yellow flowers",
       },
     ],
   },
