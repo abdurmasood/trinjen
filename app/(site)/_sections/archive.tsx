@@ -1,11 +1,11 @@
 import { ArchiveCard } from "@/app/_components/archive-card";
 import { CLIENT_PIECES } from "../pieces/client-pieces";
+import { SpotlightRail } from "./spotlight-rail";
 
 export function Archive() {
   return (
     <section className="archive-section" id="pieces">
-      <h2 className="archive-title">Client Spotlight</h2>
-      <div className="archive-grid">
+      <SpotlightRail title="Client Spotlight">
         {CLIENT_PIECES.map(({ slug, client, itemName, photo }) => (
           <ArchiveCard
             key={slug}
@@ -15,7 +15,7 @@ export function Archive() {
             detail={itemName}
           />
         ))}
-      </div>
+      </SpotlightRail>
     </section>
   );
 }

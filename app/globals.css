@@ -115,7 +115,7 @@
       100% 100% / 300% 1px no-repeat;
   }
 
-  :is(.nav-logo, .nav-link, .thread-link, .archive-card, .consultation-link, .footer-city):focus-visible {
+  :is(.nav-logo, .nav-link, .thread-link, .archive-card, .spotlight-arrow, .consultation-link, .footer-city):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px;
   }
@@ -341,10 +341,19 @@
     margin-bottom: var(--space-lg);
   }
 
+  /* The rail runs to the screen's edges, but starts in line with the page. */
   .archive-section {
-    padding: 0 var(--page-gutter) var(--space-xl);
-    max-width: 1600px;
-    margin: 0 auto;
+    --rail-edge: max(var(--page-gutter), calc(50% - 800px + var(--page-gutter)));
+    padding-bottom: var(--space-xl);
+  }
+
+  .spotlight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding-inline: var(--rail-edge);
   }
 
   .archive-title {
@@ -352,16 +361,71 @@
     font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: 300;
     line-height: 1.1;
-    margin-bottom: var(--space-lg);
   }
 
-  .archive-grid {
+  .spotlight-arrows {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .spotlight-arrow {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4vw;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--obsidian);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .spotlight-arrow svg { width: 20px; }
+
+  .spotlight-arrow[aria-disabled="true"] {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  /* A card always hangs over the edge, to show there is more. The padding above
+     and below is room for a focus outline, which the rail would cut off. */
+  .spotlight-rail {
+    --card-width: calc((min(100vw, 1600px) - var(--page-gutter)) / 2.75 - 3vw);
+    display: flex;
+    gap: min(4vw, 64px);
+    margin-block: -8px;
+    padding: 8px var(--rail-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--rail-edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .spotlight-rail::-webkit-scrollbar { display: none; }
+
+  /* A running stitch, pulled into solid thread along the part on screen. */
+  .spotlight-thread {
+    position: relative;
+    height: 2px;
+    margin: var(--space-lg) var(--rail-edge) 0;
+    background: repeating-linear-gradient(to right, #aaa 0 10px, transparent 10px 18px);
+  }
+
+  .spotlight-thread::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--progress, 0) * (1 - var(--seen, 0)) * 100%);
+    width: calc(var(--seen, 0) * 100%);
+    background-color: var(--obsidian);
+  }
+
+  @media (scripting: none) {
+    .spotlight-arrows, .spotlight-thread { display: none; }
   }
 
   .archive-card {
+    flex: 0 0 var(--card-width);
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -482,6 +546,11 @@
       background-position: 0% 100%;
     }
 
+    .spotlight-arrow:not([aria-disabled="true"]):hover {
+      background-color: var(--obsidian);
+      color: var(--pure-white);
+    }
+
     .consultation-link:not([data-drawing]):hover .consultation-part {
       color: var(--pure-white);
     }
@@ -503,6 +572,10 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .spotlight-rail { scroll-behavior: smooth; }
+
+    .spotlight-arrow { transition: color 0.3s, background-color 0.3s, opacity 0.3s; }
+
     .footer-city { transition: opacity 0.43s ease; }
 
     /* Leaves as fast as the pin lifts; arrives a stitch at a time. */
@@ -569,6 +642,8 @@
         .manifesto p,
         .thread-link,
         .archive-title,
+        .spotlight-arrows,
+        .spotlight-thread,
         .card-image-wrap,
         .card-title,
         .card-detail,
@@ -720,10 +795,7 @@
   }
 
   @media (max-width: 900px) {
-    .archive-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-    }
+    .spotlight-rail { --card-width: 38vw; }
     .hero-title-overlay .stacked-title {
       font-size: 25vw;
     }
@@ -755,6 +827,7 @@
 
   @media (max-width: 600px) {
     .hero { --hero-line-size: 11.5vw; }
+    .spotlight-rail { --card-width: 76vw; }
     .footer-links { grid-template-columns: 1fr; }
 
     /* Sized to keep the label on one line from 320px up. */
