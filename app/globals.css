@@ -386,15 +386,18 @@
   }
 
   /* A card always hangs over the edge, to show there is more. The padding above
-     and below is room for a focus outline, which the rail would cut off. */
+     and below is room for a focus outline, which the rail would cut off.
+     Swipes up and down belong to the page: the rail must not scroll that way
+     itself, nor hold the swipe back. Lenis's stylesheet contains both axes and
+     sits outside any layer, so only !important gets past it. */
   .spotlight-rail {
     --card-width: calc((min(100vw, 1600px) - var(--page-gutter)) / 2.75 - 3vw);
     display: flex;
     gap: min(4vw, 64px);
     margin-block: -8px;
     padding: 8px var(--rail-edge);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+    overflow: auto hidden;
+    overscroll-behavior: contain auto !important;
     scroll-padding-inline: var(--rail-edge);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
