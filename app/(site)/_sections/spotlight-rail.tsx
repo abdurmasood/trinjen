@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { nextStop, railPosition, type Direction } from "./rail-position";
 
 type SpotlightRailProps = { title: string; children: ReactNode };
@@ -11,7 +11,9 @@ export function SpotlightRail({ title, children }: SpotlightRailProps) {
   const threadRef = useRef<HTMLDivElement>(null);
   const [ends, setEnds] = useState({ isAtStart: true, isAtEnd: false });
 
-  useEffect(() => {
+  // Next hides this page rather than unmounting it. A plain effect cleans up too
+  // late: the observer would see the hidden rail after the refs are cleared.
+  useLayoutEffect(() => {
     const rail = railRef.current!;
     const update = () => {
       const { seen, progress, isAtStart, isAtEnd } = railPosition(rail);
