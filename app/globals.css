@@ -638,6 +638,16 @@
       animation: none;
     }
 
+    /* Phones show the headline as it is, already there when the photo opens. */
+    @media (max-width: 600px) {
+      .hero-line span,
+      html:has(.entrance:is([data-entrance="waiting"], [data-entrance="running"]))
+        .hero-line span {
+        opacity: 1;
+        animation: none;
+      }
+    }
+
     /* A fill already showing must vanish with the borders, not drain away. */
     .consultation-link[data-drawing] .consultation-part,
     .consultation-link[data-drawing] .consultation-part::before {
