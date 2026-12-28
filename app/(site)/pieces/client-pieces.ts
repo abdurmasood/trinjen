@@ -1,7 +1,8 @@
 import type { StaticImageData } from "next/image";
-import copperHoldingHands from "@/public/images/client-pieces/bride-in-copper-holding-hands.jpg";
-import copperOnGardenSteps from "@/public/images/client-pieces/bride-in-copper-on-garden-steps.jpg";
-import copperUnderFlowers from "@/public/images/client-pieces/bride-in-copper-under-flowers.jpg";
+import blushByLamplight from "@/public/images/client-pieces/bride-in-blush-by-lamplight.jpg";
+import blushByWindow from "@/public/images/client-pieces/bride-in-blush-by-window.jpg";
+import blushHoldingPouch from "@/public/images/client-pieces/bride-in-blush-holding-pouch.jpg";
+import blushOnStaircase from "@/public/images/client-pieces/bride-in-blush-on-staircase.jpg";
 import orangeCloseUp from "@/public/images/client-pieces/bride-in-orange-close-up.jpg";
 import orangeInDoorway from "@/public/images/client-pieces/bride-in-orange-in-doorway.jpg";
 import orangeSmiling from "@/public/images/client-pieces/bride-in-orange-smiling.jpg";
@@ -27,13 +28,13 @@ export type ClientPiece = {
 // photos and stories, with each client's permission, before this goes live.
 export const CLIENT_PIECES: ClientPiece[] = [
   {
-    slug: "armeens-nikkah",
-    client: "Armeen’s Nikkah",
-    itemName: "Roséline",
-    lettering: ["Rosé", "line"],
+    slug: "munisahs-nikkah",
+    client: "Munisah’s Nikkah",
+    itemName: "Gulnaar",
+    lettering: ["Gul", "naar"],
     photo: {
-      src: pinkWithHenna,
-      alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
+      src: blushByLamplight,
+      alt: "Bride in an embroidered blush outfit and dupatta, standing in a lamplit room",
     },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
@@ -41,16 +42,16 @@ export const CLIENT_PIECES: ClientPiece[] = [
     ],
     gallery: [
       {
-        src: pinkCloseUp,
-        alt: "Close-up of the bride leaning on the groom, showing the embroidered dupatta and henna",
+        src: blushOnStaircase,
+        alt: "Bride seen from behind on a staircase, showing the blush dupatta’s embroidered floral border",
       },
       {
-        src: pinkTwirling,
-        alt: "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
+        src: blushByWindow,
+        alt: "Bride in the blush outfit seated by a garden window, looking aside",
       },
       {
-        src: pinkUnderVeil,
-        alt: "Bride and groom close together under a sheer pink veil",
+        src: blushHoldingPouch,
+        alt: "Close-up of the bride’s hennaed hands holding an embroidered pouch with beaded tassels",
       },
     ],
   },
@@ -79,13 +80,13 @@ export const CLIENT_PIECES: ClientPiece[] = [
     ],
   },
   {
-    slug: "gias-walima",
-    client: "Gia’s Walima",
-    itemName: "Gulnaar",
-    lettering: ["Gul", "naar"],
+    slug: "armeens-nikkah",
+    client: "Armeen’s Nikkah",
+    itemName: "Roséline",
+    lettering: ["Rosé", "line"],
     photo: {
-      src: copperOnGardenSteps,
-      alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
+      src: pinkWithHenna,
+      alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
     },
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
@@ -93,12 +94,16 @@ export const CLIENT_PIECES: ClientPiece[] = [
     ],
     gallery: [
       {
-        src: copperHoldingHands,
-        alt: "Bride in the copper outfit holding hands with the groom on the garden steps",
+        src: pinkCloseUp,
+        alt: "Close-up of the bride leaning on the groom, showing the embroidered dupatta and henna",
       },
       {
-        src: copperUnderFlowers,
-        alt: "Bride and groom facing each other in front of an arch of white and yellow flowers",
+        src: pinkTwirling,
+        alt: "Bride twirling an embroidered pink skirt on a snowy road, with the groom behind",
+      },
+      {
+        src: pinkUnderVeil,
+        alt: "Bride and groom close together under a sheer pink veil",
       },
     ],
   },
