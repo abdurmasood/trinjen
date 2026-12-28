@@ -23,6 +23,8 @@ export type ClientPiece = {
   /** The item's name, broken into the lines of the page's giant title. */
   lettering: string[];
   photo: Photo;
+  /** Shown in place of the photo when its homepage card is hovered. */
+  secondLook: StaticImageData;
   story: string[];
   gallery: Photo[];
 };
@@ -39,6 +41,7 @@ export const CLIENT_PIECES: ClientPiece[] = [
       src: blushByLamplight,
       alt: "Bride in an embroidered blush outfit and dupatta, standing in a lamplit room",
     },
+    secondLook: blushOnStaircase,
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
@@ -67,6 +70,7 @@ export const CLIENT_PIECES: ClientPiece[] = [
       src: orangeSmiling,
       alt: "Bride smiling in an embroidered orange and plum dupatta, with henna and gold bangles",
     },
+    secondLook: orangeInDoorway,
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
@@ -91,6 +95,7 @@ export const CLIENT_PIECES: ClientPiece[] = [
       src: pinkWithHenna,
       alt: "Bride in an embroidered pink outfit and dupatta, with henna and pearl bangles",
     },
+    secondLook: pinkTwirling,
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
@@ -119,6 +124,7 @@ export const CLIENT_PIECES: ClientPiece[] = [
       src: copperOnGardenSteps,
       alt: "Bride standing on garden steps at night in an embroidered copper outfit and dupatta, with a matching pouch",
     },
+    secondLook: copperUnderFlowers,
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",

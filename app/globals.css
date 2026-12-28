@@ -446,6 +446,10 @@
     object-fit: cover;
   }
 
+  .card-image-second { opacity: 0; }
+
+  .archive-card:focus-visible .card-image-second { opacity: 1; }
+
   .card-title {
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 2.2vw, 2.1rem);
@@ -528,6 +532,8 @@
     border-color: transparent;
   }
 
+  .archive-card:focus-visible .thread-link { background-position: 0% 100%; }
+
   /* Hover only where it exists, so taps don't leave it stuck on. */
   @media (hover: hover) {
     .nav-link:hover {
@@ -546,6 +552,8 @@
       background-position: 0% 100%;
     }
 
+    .archive-card:hover .card-image-second { opacity: 1; }
+
     .spotlight-arrow:not([aria-disabled="true"]):hover {
       background-color: var(--obsidian);
       color: var(--pure-white);
@@ -560,8 +568,11 @@
     }
   }
 
-  /* Without hover, the fill answers a press instead. */
+  /* Without hover, the fill answers a press instead, and a card's second photo
+     is taken out altogether so it never downloads. */
   @media (hover: none) {
+    .card-image-second { display: none; }
+
     .consultation-link:not([data-drawing]):active .consultation-part {
       color: var(--pure-white);
     }
@@ -577,6 +588,8 @@
     .spotlight-arrow { transition: color 0.3s, background-color 0.3s, opacity 0.3s; }
 
     .footer-city { transition: opacity 0.43s ease; }
+
+    .card-image-second { transition: opacity 0.6s ease; }
 
     /* Leaves as fast as the pin lifts; arrives a stitch at a time. */
     :is(.pin-thread, .pin-tag):not([data-sewn]) { transition: opacity 0.12s ease; }
