@@ -35,8 +35,8 @@ export const CLIENT_PIECES: ClientPiece[] = [
   {
     slug: "munisahs-nikkah",
     client: "Munisah’s Nikkah",
-    itemName: "Gulnaar",
-    lettering: ["Gul", "naar"],
+    itemName: "Eden",
+    lettering: ["Ed", "en"],
     photo: {
       src: blushByLamplight,
       alt: "Bride in an embroidered blush outfit and dupatta, standing in a lamplit room",
