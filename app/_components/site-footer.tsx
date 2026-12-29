@@ -35,11 +35,14 @@ function nextLocationCode(code: string) {
   return LISTED_LOCATIONS[(index + 1) % LISTED_LOCATIONS.length].code;
 }
 
-/** Moving on now would pull the globe from someone's hand, or ignore their settings. */
+/**
+ * Moving on now would pull the globe from someone's hand, or ignore their settings.
+ * Phones stay put too: a spin every few seconds is steady work for a small processor.
+ */
 function shouldHoldCity(stage: HTMLElement) {
   return (
     document.hidden ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 600px)").matches ||
     stage.querySelector("[data-dragging], .footer-city:focus-visible") !== null
   );
 }
