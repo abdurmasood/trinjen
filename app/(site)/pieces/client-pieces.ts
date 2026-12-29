@@ -41,7 +41,7 @@ export const CLIENT_PIECES: ClientPiece[] = [
       src: blushByLamplight,
       alt: "Bride in an embroidered blush outfit and dupatta, standing in a lamplit room",
     },
-    secondLook: blushOnStaircase,
+    secondLook: blushHoldingPouch,
     story: [
       "Placeholder: what the client asked for, and the occasion it was for.",
       "Placeholder: what was made, the techniques used and how long it took.",
