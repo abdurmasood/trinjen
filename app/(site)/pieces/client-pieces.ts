@@ -6,6 +6,9 @@ import blushOnStaircase from "@/public/images/client-pieces/bride-in-blush-on-st
 import copperHoldingHands from "@/public/images/client-pieces/bride-in-copper-holding-hands.jpg";
 import copperOnGardenSteps from "@/public/images/client-pieces/bride-in-copper-on-garden-steps.jpg";
 import copperUnderFlowers from "@/public/images/client-pieces/bride-in-copper-under-flowers.jpg";
+import greenCloseUp from "@/public/images/client-pieces/bride-in-green-close-up.jpg";
+import greenHoldingDupatta from "@/public/images/client-pieces/bride-in-green-holding-dupatta.jpg";
+import greenOnStaircase from "@/public/images/client-pieces/bride-in-green-on-staircase.jpg";
 import orangeCloseUp from "@/public/images/client-pieces/bride-in-orange-close-up.jpg";
 import orangeInDoorway from "@/public/images/client-pieces/bride-in-orange-in-doorway.jpg";
 import orangeSmiling from "@/public/images/client-pieces/bride-in-orange-smiling.jpg";
@@ -83,6 +86,31 @@ export const CLIENT_PIECES: ClientPiece[] = [
       {
         src: orangeInDoorway,
         alt: "Bride standing in a carved doorway, showing the full yellow, orange and plum outfit",
+      },
+    ],
+  },
+  {
+    slug: "munisahs-dholki",
+    client: "Munisah’s Dholki",
+    itemName: "Luna",
+    lettering: ["Lu", "na"],
+    photo: {
+      src: greenHoldingDupatta,
+      alt: "Bride on stone steps looking down, holding the edge of her emerald dupatta with hennaed hands",
+    },
+    secondLook: greenCloseUp,
+    story: [
+      "Placeholder: what the client asked for, and the occasion it was for.",
+      "Placeholder: what was made, the techniques used and how long it took.",
+    ],
+    gallery: [
+      {
+        src: greenOnStaircase,
+        alt: "Bride seated on the steps in a gold embroidered top, navy velvet skirt and emerald dupatta",
+      },
+      {
+        src: greenCloseUp,
+        alt: "Close-up of the gold embroidered bodice, beaded dupatta border, henna and gold bangles",
       },
     ],
   },
