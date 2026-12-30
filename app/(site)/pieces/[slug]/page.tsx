@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { whatsappLink } from "@/app/_components/whatsapp-link";
-import { CLIENT_PIECES } from "../client-pieces";
+import { CLIENT_PIECES, type ClientPiece } from "../client-pieces";
 import "./piece.css";
 
 type PiecePageProps = PageProps<"/pieces/[slug]">;
@@ -92,28 +92,19 @@ async function PieceArticle({
         />
       </div>
 
-      <div className="piece-story">
-        {piece.story.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
+      <PieceStory paragraphs={piece.story} />
 
-      <div className="piece-gallery">
-        {piece.gallery.map((photo) => (
-          <div key={photo.src.src} className="piece-photo">
-            {/* Loaded before it's scrolled to, but after the lead photo. */}
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes={GALLERY_SIZES}
-              loading="eager"
-              fetchPriority="low"
-              placeholder="blur"
-            />
-          </div>
-        ))}
-      </div>
+      {piece.storyContinued ? (
+        <>
+          <PieceGallery photos={piece.gallery.slice(0, 2)} />
+          <PieceStory paragraphs={piece.storyContinued} />
+          {piece.gallery.length > 2 && (
+            <PieceGallery photos={piece.gallery.slice(2)} />
+          )}
+        </>
+      ) : (
+        <PieceGallery photos={piece.gallery} />
+      )}
 
       <section className="piece-invitation">
         <h2>Begin your own piece</h2>
@@ -131,5 +122,36 @@ async function PieceArticle({
         </Link>
       </section>
     </article>
+  );
+}
+
+function PieceStory({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <div className="piece-story">
+      {paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </div>
+  );
+}
+
+function PieceGallery({ photos }: { photos: ClientPiece["gallery"] }) {
+  return (
+    <div className="piece-gallery">
+      {photos.map((photo) => (
+        <div key={photo.src.src} className="piece-photo">
+          {/* Loaded before it's scrolled to, but after the lead photo. */}
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes={GALLERY_SIZES}
+            loading="eager"
+            fetchPriority="low"
+            placeholder="blur"
+          />
+        </div>
+      ))}
+    </div>
   );
 }
