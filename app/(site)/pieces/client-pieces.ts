@@ -82,8 +82,13 @@ export const CLIENT_PIECES: ClientPiece[] = [
     },
     secondLook: orangeInDoorway,
     story: [
-      "Placeholder: what the client asked for, and the occasion it was for.",
-      "Placeholder: what was made, the techniques used and how long it took.",
+      "One colour was never going to be enough for Ayesha’s mehndi. She wanted an outfit bright enough for a night of music, with mirrors to catch the light when she moved.",
+      "We gave the dupatta all of it. It’s pieced together from panels of plum, burnt orange and coral pink, sheer enough that the colours deepen where they overlap. We covered the joins with a fine gold vine, dotted with little round mirrors, so each seam became part of the embroidery.",
+    ],
+    storyContinued: [
+      "The border took the most work. Gold flowers and leaves run the whole way round, with mirrors set between them and a thick gold fringe along the edge. Turn it over and there’s a strip of red brocade on the underside. You only see it where the dupatta frames her face.",
+      "Underneath, she wore mustard yellow, scattered with tiny gold flowers from top to bottom. We beaded the neckline in pink, purple and orange, and finished the hem with patches of orange and plum, so the colours of the dupatta turn up again at her feet.",
+      "This one is called Mehrunisa.",
     ],
     gallery: [
       {
