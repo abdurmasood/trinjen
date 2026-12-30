@@ -18,19 +18,18 @@ export default function ManifestoPage() {
 
       <div className="manifesto-content">
           <p>
-            We at Trinjen make bridal and evening wear by hand. Every piece is
-            made to order for the woman who will wear it.
+            At Trinjen, every piece is made by hand. From the first sketch to the final stitch, each garment is thoughtfully designed, embroidered, and constructed to last.
           </p>
-
+            
           <p>
-            Working this way is slow. Each piece has to be designed, sketched,
-            embroidered and constructed, and we give every step the time it
-            needs. We could work faster if we cared less about the details, but
-            the details are what we love most about this work.
+            We know how frustrating it is when quality is sacrificed for higher margins. We choose a different path: no shortcuts, just considered craftsmanship and attention to detail at every step.
+          </p>
+          <p>  
+            Because the little things make a piece feel special and help it stand the test of time. We want every customer to feel truly unique in a Trinjen garment, made for the moments that matter.
           </p>
 
           <blockquote className="manifesto-quote">
-            For us quality always comes first.
+            Four values guide everything we make: Craftsmanship, Heritage, Care and Integrity.
           </blockquote>
 
           <p>
@@ -41,14 +40,11 @@ export default function ManifestoPage() {
 
           <p>
             The techniques we use are old. They were passed down to us by people
-            who spent their lives getting them right, and we want to keep them in
-            use.
+            who spent their lives getting them right, We’re proud to carry that knowledge forward and keep these traditions alive.
           </p>
 
           <p>
-            Before we make anything, we talk to you. We want to know what you
-            like and where you will wear it. We hope you wear it for many years,
-            and then give it to someone you love.
+            Before we begin, we talk with you. We learn what you love and where you’ll wear your piece, so we can make something that feels truly yours. We hope you’ll treasure it for years, then pass it on to someone you love.
           </p>
         </div>
     </ManifestoReveal>
