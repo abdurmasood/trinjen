@@ -22,7 +22,7 @@ export default function ManifestoPage() {
           </p>
           
           <p>
-            At Trinjen, every piece is made by hand. From the first sketch to the final stitch, each garment is thoughtfully designed, embroidered, and constructed to last because we understand that little things make a piece feel special and help it stand the test of time. We want every customer to feel truly unique in a Trinjen garment, made for the moments that matter.
+            At Trinjen, every piece is made by hand. From the first sketch to the final stitch, each garment is thoughtfully designed, embroidered, and constructed to last because we understand that little things make a piece feel special and help it stand the test of time. We want every customer to feel truly unique in a Trinjen garment, made for moments that matter.
           </p>
 
           <blockquote className="manifesto-quote">
