@@ -142,8 +142,14 @@ export const CLIENT_PIECES: ClientPiece[] = [
     },
     secondLook: pinkTwirling,
     story: [
-      "Placeholder: what the client asked for, and the occasion it was for.",
-      "Placeholder: what was made, the techniques used and how long it took.",
+      "Armeen had her heart set on pink. She wanted it soft enough for a nikkah, but with some life in it, and a skirt she could really spin in.",
+      "We chose a pale rose with a sheen to it, then went looking for a second pink to wake it up. A deep raspberry did it. On the shirt it’s a small four-petalled flower with a pearl at its centre, sitting in a crescent of tiny beads. That one flower repeats in rows down the front.",
+    ],
+    storyContinued: [
+      "On the skirt, the flowers grow. Raspberry bouquets climb up from the hem, each one framed in pale beadwork, with a scalloped line curving beneath them. You get the full picture when she turns and the whole skirt opens out.",
+      "The dupatta is a shade closer to peach. Its border is packed with gold thread flowers, pearls and little clear beads, and it’s backed in the same raspberry, so a flash of it shows whenever the edge folds over.",
+      "Last came the veil, a fine pink net dotted with gold. It turned out to be big enough for two.",
+      "We named this one Roséline.",
     ],
     gallery: [
       {
