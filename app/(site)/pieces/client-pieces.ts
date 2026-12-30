@@ -29,6 +29,8 @@ export type ClientPiece = {
   /** Shown in place of the photo when its homepage card is hovered. */
   secondLook: StaticImageData;
   story: string[];
+  /** The rest of the story, shown after the first two gallery photos. */
+  storyContinued?: string[];
   gallery: Photo[];
 };
 

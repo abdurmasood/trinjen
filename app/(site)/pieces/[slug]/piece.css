@@ -90,6 +90,11 @@
     text-align: center;
   }
 
+  /* The story already leaves a gap below itself. */
+  .piece-story + .piece-invitation {
+    padding-top: 0;
+  }
+
   .piece-invitation h2 {
     font-size: clamp(2.6rem, 7vw, 7rem);
     font-weight: 300;
