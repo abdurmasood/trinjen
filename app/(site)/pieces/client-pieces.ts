@@ -48,8 +48,13 @@ export const CLIENT_PIECES: ClientPiece[] = [
     },
     secondLook: blushHoldingPouch,
     story: [
-      "Placeholder: what the client asked for, and the occasion it was for.",
-      "Placeholder: what was made, the techniques used and how long it took.",
+      "When Munisah came to us, she wanted to wear flowers to her nikkah. She had a soft blush in mind, with colour in it, and she wanted to keep her head covered without hiding the work underneath.",
+      "So we started with the dupatta. We kept the fabric sheer and ran a vine around its border, with coral blooms and olive leaves big enough to make out from across a room. Every petal is edged in gold. Up close, the leaves have gold veins, stitched like tiny sprigs of wheat.",
+    ],
+    storyContinued: [
+      "With that much happening on the dupatta, we kept the outfit under it to blush and gold. The bodice is worked closely from the neckline down. Below it the embroidery opens out into small gold flowers, spaced so the cloth can still move. At the hem of the skirt we scattered gold dots, a few at first, then more and more, until the last few inches are almost solid gold. It caught the light on every stair she climbed.",
+      "Then we made her a pouch to carry. It’s the most densely worked part of the whole outfit, with gold flowers and scrolls packed edge to edge, a twisted gold cord, and tassels strung with gold and clear beads. In our favourite photo from the day, it’s resting in her lap under her hennaed hands.",
+      "We named the piece Eden.",
     ],
     gallery: [
       {
