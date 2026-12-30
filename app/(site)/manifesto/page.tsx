@@ -41,7 +41,7 @@ export default function ManifestoPage() {
           </p>
 
           <p>
-            Before we begin, we talk with you. We learn what you love and where you’ll wear your piece, so we can make something that feels truly yours. We hope you’ll treasure it for years, then pass it on to someone you love.
+            Before we begin, we talk with you. We learn what you love and where you’ll wear your piece, so we can make something that feels truly yours. We hope you’ll treasure it for years, then pass it on to someone you love when the time is right.
           </p>
         </div>
     </ManifestoReveal>
