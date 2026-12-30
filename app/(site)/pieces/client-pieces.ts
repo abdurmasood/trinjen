@@ -112,8 +112,13 @@ export const CLIENT_PIECES: ClientPiece[] = [
     },
     secondLook: greenCloseUp,
     story: [
-      "Placeholder: what the client asked for, and the occasion it was for.",
-      "Placeholder: what was made, the techniques used and how long it took.",
+      "For her dholki, Munisah wanted the opposite of her soft blush nikkah. She had deep colours in mind, the kind that look their best after dark, and plenty of gold to go with them.",
+      "We began with the skirt, in a navy velvet so dark it’s almost black until the light hits it. Thin lines of gold flowers run down its length and lead the eye to the hem, where a row of large gold blooms sits close together, all the way round.",
+    ],
+    storyContinued: [
+      "The top is where you want to look closely. It’s gold on gold, with curling leaves and flowers raised off the cloth, tiny clear stones tucked in between, and a single row of them around the neckline. We kept the sleeves short and left some of the fabric plain, so there was room for her bangles and henna.",
+      "Over it all went an emerald dupatta, sheer enough to turn a deeper green where it falls across the velvet. We scattered it with gold dots, like a clear night sky, and gave it a wide border of small flowers and leaves to hold its shape around her face.",
+      "With all that night sky in it, we called it Luna.",
     ],
     gallery: [
       {
