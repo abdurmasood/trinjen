@@ -177,8 +177,13 @@ export const CLIENT_PIECES: ClientPiece[] = [
     },
     secondLook: copperUnderFlowers,
     story: [
-      "Placeholder: what the client asked for, and the occasion it was for.",
-      "Placeholder: what was made, the techniques used and how long it took.",
+      "A walima under the lights, in a garden, after dark. Gia wanted an outfit that would glow in that setting, in one warm colour from head to toe.",
+      "The cloth does most of the glowing. We chose a copper with a high shine that flashes pink in the folds, so the colour shifts as she walks. We cut it long and full, then layered it over a skirt in the same cloth that trails a little behind her.",
+    ],
+    storyContinued: [
+      "If you look at the edges, you’ll find the same curve everywhere. The dupatta is scalloped, and so are the cuffs, the hem of the long shirt and the skirt below it. Each scallop is outlined in pale gold and filled with fine beadwork, with straight rows of gold running above.",
+      "Between those borders we kept things lighter. Tiny gold sprigs are dotted over the copper, and the embroidery builds up again at the bodice, the sleeves and just above the hem. The dupatta is a sheer, softer shade of the same colour, and there’s a little drawstring pouch to match, with gold tassels.",
+      "Gulnaar means pomegranate blossom, and it’s the name we gave this piece.",
     ],
     gallery: [
       {
