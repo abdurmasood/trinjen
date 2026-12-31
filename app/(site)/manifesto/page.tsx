@@ -37,7 +37,7 @@ export default function ManifestoPage() {
 
           <p>
             The techniques we use are old. They were passed down to us by people
-            who spent their lives getting them right, We’re proud to carry that knowledge forward and keep these traditions alive.
+            who spent their lives getting them right. We’re proud to carry that knowledge forward and keep these traditions alive.
           </p>
 
           <p>
