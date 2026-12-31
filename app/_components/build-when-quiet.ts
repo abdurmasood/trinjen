@@ -10,14 +10,20 @@ let isBuilding = false;
 type QuietBuild = {
   download: () => Promise<unknown>;
   build: () => Promise<unknown>;
+  /** Builds once downloaded, even mid-scroll, for what is seen soon after arriving. */
+  canInterruptScroll?: boolean;
 };
 
 /**
  * Downloads once the page has loaded, then builds when nobody is scrolling. Only
  * one build runs at a time, so two freezes never add up.
  */
-export function buildWhenQuiet({ download, build }: QuietBuild) {
-  let wait: number | undefined;
+export function buildWhenQuiet({
+  download,
+  build,
+  canInterruptScroll = false,
+}: QuietBuild) {
+  let wait = canInterruptScroll ? PAUSE_MS : undefined;
   let isDownloaded = false;
   let isStopped = false;
   let stopWaiting = whenSettled(() => {
@@ -38,7 +44,7 @@ export function buildWhenQuiet({ download, build }: QuietBuild) {
       Promise.race([build(), tooLong]).finally(() => {
         isBuilding = false;
       });
-    }, wait);
+    }, wait, { ignoresScroll: canInterruptScroll });
   }
 
   return {

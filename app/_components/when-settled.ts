@@ -4,8 +4,13 @@ const SETTLE_MS = 2000;
 /**
  * Calls back once the page has loaded, the entrance is over and nobody has
  * scrolled for `wait` milliseconds: the time for work that would make any of them stutter.
+ * Work that can't wait for a pause can ignore the scrolling.
  */
-export function whenSettled(onSettled: () => void, wait = SETTLE_MS) {
+export function whenSettled(
+  onSettled: () => void,
+  wait = SETTLE_MS,
+  { ignoresScroll = false } = {},
+) {
   const entrance = document.querySelector<HTMLElement>("[data-entrance]");
   let timer: number | undefined;
 
@@ -28,7 +33,9 @@ export function whenSettled(onSettled: () => void, wait = SETTLE_MS) {
     entranceObserver.observe(entrance, { attributeFilter: ["data-entrance"] });
   }
   window.addEventListener("load", restart);
-  window.addEventListener("scroll", restart, { passive: true });
+  if (!ignoresScroll) {
+    window.addEventListener("scroll", restart, { passive: true });
+  }
   restart();
 
   function stop() {

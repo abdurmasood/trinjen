@@ -88,3 +88,62 @@ test("still builds when the download fails, and never once stopped", async () =>
   expect(failing.build).toHaveBeenCalledTimes(1);
   expect(stopped.build).not.toHaveBeenCalled();
 });
+
+test("builds mid-scroll when it can't wait for a pause", async () => {
+  const work = offer();
+  buildWhenQuiet({ ...work, canInterruptScroll: true });
+  await pass(1);
+  for (let i = 0; i < 5; i++) {
+    await pass(100);
+    page.dispatchEvent(new Event("scroll"));
+  }
+  expect(work.build).toHaveBeenCalledTimes(1);
+});
+
+test("waits for a slow download and the entrance, even when it can interrupt a scroll", async () => {
+  const entrance = { dataset: { entrance: "running" } };
+  let entranceChanged;
+  globalThis.document.querySelector = () => entrance;
+  globalThis.MutationObserver = class {
+    constructor(onChange) {
+      this.onChange = onChange;
+    }
+    observe() {
+      entranceChanged = this.onChange;
+    }
+    disconnect() {}
+  };
+  let finishDownload;
+  const work = {
+    ...offer(),
+    download: () => new Promise((resolve) => (finishDownload = resolve)),
+  };
+  buildWhenQuiet({ ...work, canInterruptScroll: true });
+  await pass(5000);
+  entrance.dataset.entrance = "done";
+  entranceChanged();
+  await pass(5000);
+  expect(work.build).not.toHaveBeenCalled();
+
+  finishDownload();
+  await pass(0);
+  await pass(150);
+  expect(work.build).toHaveBeenCalledTimes(1);
+});
+
+test("never builds during another build, even when it can interrupt a scroll", async () => {
+  let finishFirst;
+  const first = offer(() => new Promise((resolve) => (finishFirst = resolve)));
+  const second = offer();
+  buildWhenQuiet({ ...first, canInterruptScroll: true });
+  buildWhenQuiet({ ...second, canInterruptScroll: true });
+  await pass(1);
+  await pass(1000);
+  expect(first.build).toHaveBeenCalledTimes(1);
+  expect(second.build).not.toHaveBeenCalled();
+
+  finishFirst();
+  await pass(0);
+  await pass(150);
+  expect(second.build).toHaveBeenCalledTimes(1);
+});
