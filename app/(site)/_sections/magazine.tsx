@@ -33,10 +33,6 @@ import {
 import { restWhileScrolling } from "./rest-while-scrolling";
 import "./magazine.css";
 
-// Building the magazine freezes the page for a moment, so it happens during the
-// entrance, or else once nobody is scrolling. Once it is this far onto the screen,
-// when the photos above have mostly gone, a brief pause is enough.
-const LOAD_MARGIN = "0px 0px -25% 0px";
 // How much of the magazine must be on screen before its pages flick shut.
 const RIFFLE_VISIBILITY = 0.55;
 // How long a visitor looks at the cover before the magazine gives up on opening.
@@ -171,7 +167,7 @@ function pageLabel({ visiblePages, pageCount }: PageChangeDetail) {
   return `${pages} ${pageNumbers(visiblePages)} of ${pageCount}`;
 }
 
-/** Loads the magazine when it won't be noticed, then flicks it shut once it is in view. */
+/** Loads the magazine before it is reached, then flicks it shut once it is in view. */
 function useEntrance(
   pages: CataloguePage[],
   rootRef: RefObject<HTMLElement | null>,
@@ -221,17 +217,15 @@ function useEntrance(
       return Promise.all([loadReader(), ...photos]);
     }
     const withdraw = offerHeavyWork(work);
-    const quiet = buildWhenQuiet(work);
-    const options = { rootMargin: LOAD_MARGIN };
-    const disconnect = observe(rootRef.current!, options, (entry) => {
-      if (entry.isIntersecting) quiet.hurry();
-    });
+    // Building freezes the page for a moment, so the entrance hides it if it can.
+    // Without one, as on returning by a link, a visitor scrolling straight here
+    // would never pause, and would wait at the cover instead.
+    const quiet = buildWhenQuiet({ ...work, canInterruptScroll: true });
     return () => {
       withdraw();
       quiet.stop();
-      disconnect();
     };
-  }, [phase, pages, rootRef]);
+  }, [phase, pages]);
 
   useEffect(() => {
     if (phase === "idle" || phase === "loading") return;
