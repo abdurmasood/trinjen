@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" lastUpdated="December 28, 2026">
+    <LegalPage title="Terms of Service" lastUpdated="December 31, 2026">
       <h2>About these terms</h2>
       <p>
         These terms cover your use of this website and the orders you place with Trinjen By
@@ -94,7 +94,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         If you have a question or a concern, write to{" "}
-        <a href="mailto:commission@trinjen.com">commission@trinjen.com</a>.
+        <a href="mailto:trinjenbysaima@gmail.com">trinjenbysaima@gmail.com</a>.
       </p>
     </LegalPage>
   );

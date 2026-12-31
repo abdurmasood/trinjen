@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="December 28, 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="December 31, 2026">
       <h2>About this policy</h2>
       <p>
         This policy explains how Trinjen By Saima (“Trinjen”, “we”, “us”) handles personal
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         For any question or request about your personal information, write to{" "}
-        <a href="mailto:commission@trinjen.com">commission@trinjen.com</a>.
+        <a href="mailto:trinjenbysaima@gmail.com">trinjenbysaima@gmail.com</a>.
       </p>
     </LegalPage>
   );
