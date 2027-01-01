@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="December 31, 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="January 2, 2027">
       <h2>About this policy</h2>
       <p>
         This policy explains how Trinjen By Saima (“Trinjen”, “we”, “us”) handles personal
@@ -35,11 +35,37 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h2>Website analytics</h2>
+      <p>
+        We use a service called PostHog to see how people use this website, find errors and make
+        the site better. PostHog processes this information for us. It collects:
+      </p>
+      <ul>
+        <li>the pages you visit, how far you scroll, how long you stay and what you click</li>
+        <li>
+          when you open a WhatsApp, booking or email link, turn a page of the catalogue or choose
+          a city at the foot of the page
+        </li>
+        <li>
+          technical details, such as your browser, device, screen size, language and time zone, and
+          the website or link that brought you here
+        </li>
+        <li>errors that happen in your browser while you use the site</li>
+      </ul>
+      <p>
+        PostHog also records visits, so that we can play them back and see what worked and what
+        didn’t. A recording shows the pages as you saw them, including their text, pictures and the
+        catalogue, and how you moved, scrolled and clicked. Anything typed into a form field is
+        hidden. Recordings don’t show your WhatsApp chats or emails.
+      </p>
+
       <h2>Cookies and browser storage</h2>
       <p>
-        We don’t use advertising or analytics cookies. The home page saves your scroll position in
-        your browser’s session storage so that it reloads properly. We don’t receive that
-        information, and your browser normally clears it when you close the tab.
+        We don’t use advertising cookies. PostHog sets analytics cookies, with names that start
+        with “ph_”, and also saves information in your browser’s local and session storage. These
+        hold random IDs that let us tell when visits come from the same browser, and details such
+        as the website that first brought you here. The cookies can stay for up to a year after
+        your last visit. You can delete them and the stored information in your browser’s settings.
       </p>
 
       <h2>How we use your information</h2>
@@ -48,6 +74,7 @@ export default function PrivacyPage() {
         <li>reply to you and arrange consultations</li>
         <li>agree, make, fit and deliver your order</li>
         <li>keep business records and meet our legal obligations</li>
+        <li>see how the website is used, fix errors and improve it</li>
         <li>keep the website secure and resolve disputes</li>
       </ul>
       <p>
@@ -67,7 +94,9 @@ export default function PrivacyPage() {
       <p>We don’t sell your personal information. We share it only when needed with:</p>
       <ul>
         <li>artisans and delivery companies working on your order</li>
-        <li>providers of services such as website hosting, email, messaging and payments</li>
+        <li>
+          providers of services such as website hosting, analytics, email, messaging and payments
+        </li>
         <li>professional advisers, or authorities when the law requires it</li>
       </ul>
       <p>
@@ -78,8 +107,9 @@ export default function PrivacyPage() {
       <h2>Information across borders</h2>
       <p>
         We take orders in Pakistan and the United Kingdom, and our service providers may work in
-        other countries. Your information may therefore be handled outside the country where you
-        live. When it is, we follow the legal requirements that apply to the transfer.
+        other countries. PostHog handles our website analytics in the United States. Your
+        information may therefore be handled outside the country where you live. When it is, we
+        follow the legal requirements that apply to the transfer.
       </p>
 
       <h2>How long we keep it</h2>
