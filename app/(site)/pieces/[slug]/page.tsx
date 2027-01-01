@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TrackedLink } from "@/app/_components/tracked-link";
 import { whatsappLink } from "@/app/_components/whatsapp-link";
 import { CLIENT_PIECES, type ClientPiece } from "../client-pieces";
 import "./piece.css";
@@ -108,7 +109,9 @@ async function PieceArticle({
 
       <section className="piece-invitation">
         <h2>Begin your own piece</h2>
-        <a
+        <TrackedLink
+          event="appointment_booking_clicked"
+          properties={{ placement: "piece_page", piece_slug: slug }}
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
@@ -116,7 +119,7 @@ async function PieceArticle({
           aria-label="Book an Appointment on WhatsApp"
         >
           Book an Appointment
-        </a>
+        </TrackedLink>
         <Link href="/#pieces" className="micro-caps thread-link">
           All Pieces
         </Link>

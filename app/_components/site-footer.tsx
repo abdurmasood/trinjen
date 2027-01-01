@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Country } from "@/components/fabricui/globe";
 import { FooterGlobe } from "./footer-globe";
@@ -51,9 +52,11 @@ function FooterHeading({ children }: { children: ReactNode }) {
   return <div className="micro-caps mb-[8px] text-(--fabric-text-mid)">{children}</div>;
 }
 
-function FooterLink({ href, children }: { href: string; children: ReactNode }) {
+type FooterLinkProps = { href: string; children: ReactNode; onClick?: () => void };
+
+function FooterLink({ href, children, onClick }: FooterLinkProps) {
   return (
-    <Link href={href} className="micro-caps nav-link">
+    <Link href={href} className="micro-caps nav-link" onClick={onClick}>
       {children}
     </Link>
   );
@@ -100,6 +103,20 @@ export function SiteFooter() {
     };
   }, [locationCode, isPinDown]);
 
+  function captureCity(code: string, method: "button" | "globe") {
+    posthog.capture("footer_city_selected", {
+      city_name: LISTED_LOCATIONS.find((location) => location.code === code)?.name,
+      availability: availability(code),
+      method,
+    });
+  }
+
+  function turnedByGlobe(code: string) {
+    // The globe also reports the automatic turns, which already match the chosen city.
+    if (code !== locationCode) captureCity(code, "globe");
+    setLocationCode(code);
+  }
+
   return (
     <footer className="site-footer" id="contact">
       <div className="footer-stage" ref={stageRef}>
@@ -111,7 +128,10 @@ export function SiteFooter() {
               className="footer-city"
               aria-label={`${name}, ${availability(code).toLowerCase()}`}
               aria-pressed={code === locationCode}
-              onClick={() => setLocationCode(code)}
+              onClick={() => {
+                captureCity(code, "button");
+                setLocationCode(code);
+              }}
             >
               {name}
             </button>
@@ -120,14 +140,19 @@ export function SiteFooter() {
         <FooterGlobe
           places={GLOBE_LOCATIONS}
           value={locationCode}
-          onValueChange={setLocationCode}
+          onValueChange={turnedByGlobe}
         />
         <PinThread cityCode={locationCode} tag={availability(locationCode)} isPinDown={isPinDown} />
       </div>
       <div className="footer-links">
         <div className="footer-col">
           <FooterHeading>Inquiries</FooterHeading>
-          <FooterLink href="mailto:trinjenbysaima@gmail.com">trinjenbysaima@gmail.com</FooterLink>
+          <FooterLink
+            href="mailto:trinjenbysaima@gmail.com"
+            onClick={() => posthog.capture("email_inquiry_clicked", { placement: "footer" })}
+          >
+            trinjenbysaima@gmail.com
+          </FooterLink>
         </div>
         <div className="footer-col">
           <FooterHeading>Legal</FooterHeading>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import posthog from "posthog-js";
 import {
   forwardRef,
   lazy,
@@ -58,7 +59,10 @@ const NoReader: typeof LeafThrough = forwardRef(function NoReader() {
 const loadReader = () =>
   import("leafthrough/react").then(
     (module) => ({ default: module.LeafThrough }),
-    () => ({ default: NoReader }),
+    () => {
+      posthog.logger.error("catalogue reader download failed");
+      return { default: NoReader };
+    },
   );
 const Reader = lazy(loadReader);
 
@@ -135,17 +139,31 @@ export function Magazine({ pages }: { pages: CataloguePage[] }) {
                 dispatch({ type: "ready" });
                 // Without WebGL the pages are flat, and can't riffle.
                 if (readerRef.current?.instance?.plain) close();
+                posthog.logger.info("catalogue reader ready", {
+                  page_count: pages.length,
+                  plain: Boolean(readerRef.current?.instance?.plain),
+                });
               }}
               onPageLoad={settlePage}
               onError={(error, page) => {
                 console.warn("[leafthrough]", error);
+                posthog.logger.warn("catalogue reader error", { page });
                 if (page === undefined) return;
                 close();
                 settlePage(page);
               }}
-              onPageChange={({ visiblePages }) =>
-                dispatch({ type: "turned", visiblePages })
-              }
+              onPageChange={(detail) => {
+                // Only the visitor's own turns, not the riffle or a rebuild.
+                const isOwnTurn = state.phase === "open" || state.phase === "done";
+                if (isOwnTurn && String(detail.visiblePages) !== String(visiblePages)) {
+                  posthog.capture("catalogue_page_turned", {
+                    first_visible_page: detail.visiblePages[0] + 1,
+                    page_count: pages.length,
+                    reached_end: detail.visiblePages.includes(pages.length - 1),
+                  });
+                }
+                dispatch({ type: "turned", visiblePages: detail.visiblePages });
+              }}
             />
           </Suspense>
         )}

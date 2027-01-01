@@ -1,10 +1,13 @@
+import { TrackedLink } from "@/app/_components/tracked-link";
 import { whatsappLink } from "@/app/_components/whatsapp-link";
 
 export function Consultation() {
   return (
     <section className="consultation" id="consultation">
       <h2>
-        <a
+        <TrackedLink
+          event="appointment_booking_clicked"
+          properties={{ placement: "consultation" }}
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
@@ -22,7 +25,7 @@ export function Consultation() {
               />
             </svg>
           </span>
-        </a>
+        </TrackedLink>
       </h2>
     </section>
   );
