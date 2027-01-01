@@ -1,6 +1,7 @@
 "use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
+import posthog from "posthog-js";
 import { whatsappLink } from "./whatsapp-link";
 import "./chat-bar.css";
 
@@ -19,6 +20,7 @@ export function ChatBar() {
       rel="noopener noreferrer"
       className="chat-bar"
       aria-label="Chat with us on WhatsApp"
+      onClick={() => posthog.capture("whatsapp_chat_clicked", { placement: "chat_bar" })}
     >
       Chat with us
     </a>
