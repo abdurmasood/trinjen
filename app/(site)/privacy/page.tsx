@@ -50,13 +50,15 @@ export default function PrivacyPage() {
           technical details, such as your browser, device, screen size, language and time zone, and
           the website or link that brought you here
         </li>
+        <li>your IP address, and the country and city it suggests you are in</li>
         <li>errors that happen in your browser while you use the site</li>
       </ul>
       <p>
         PostHog also records visits, so that we can play them back and see what worked and what
         didn’t. A recording shows the pages as you saw them, including their text, pictures and the
         catalogue, and how you moved, scrolled and clicked. Anything typed into a form field is
-        hidden. Recordings don’t show your WhatsApp chats or emails.
+        hidden. Recordings don’t show your WhatsApp chats or emails. We keep
+        recordings for 30 days.
       </p>
 
       <h2>Cookies and browser storage</h2>
